@@ -22,9 +22,10 @@ X account monitoring with 1-second checks
 Available values are "tweet.new", "tweet.reply", "tweet.retweet", "tweet.quote", "tweet.media", "tweet.link", "tweet.poll", "tweet.mention", "tweet.hashtag", "tweet.longform", "profile.avatar.changed", "profile.banner.changed", "profile.name.changed", "profile.username.changed", "profile.bio.changed", "profile.location.changed", "profile.url.changed", "profile.verified.changed", "profile.protected.changed", "profile.pinned_tweet.changed", "profile.unavailable.changed", "tweet.deleted", "broadcast.started", "space.started", "following.added", "following.removed", "follower.added", "follower.removed", "profile.followers.changed" and "profile.following.changed".
 - `id` (String) The ID of this resource.
 - `is_active` (Boolean)
+- `name` (String) Label that events carry as monitorName.
 - `next_billing_at` (String) Next hourly credit charge time for this account monitor.
 - `paused_at` (String) When Xquik automatically paused this monitor.
 - `paused_reason` (String) Why Xquik automatically paused this monitor.
-The only available value is "x_user_not_found".
+Available values are "insufficient_credits", "x_account_protected" and "x_user_not_found".
 - `username` (String)
 - `x_user_id` (String)

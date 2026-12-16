@@ -56,6 +56,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 									Computed:    true,
 									CustomType:  customfield.NewNestedObjectType[XSpaceSpaceAdminsAffiliatesHighlightedLabelDataSourceModel](ctx),
 									Attributes: map[string]schema.Attribute{
+										"auxiliary_labels": schema.ListNestedAttribute{Description: "Additional labels beside the affiliation.", Computed: true, CustomType: customfield.NewNestedObjectListType[UserAuxiliaryLabelModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userAuxiliaryLabelAttributes()}},
 										"badge_url": schema.StringAttribute{
 											Computed: true,
 										},
@@ -143,6 +144,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 									Computed:    true,
 									CustomType:  customfield.NewNestedObjectType[XSpaceSpaceListenersAffiliatesHighlightedLabelDataSourceModel](ctx),
 									Attributes: map[string]schema.Attribute{
+										"auxiliary_labels": schema.ListNestedAttribute{Description: "Additional labels beside the affiliation.", Computed: true, CustomType: customfield.NewNestedObjectListType[UserAuxiliaryLabelModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userAuxiliaryLabelAttributes()}},
 										"badge_url": schema.StringAttribute{
 											Computed: true,
 										},
@@ -230,6 +232,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 									Computed:    true,
 									CustomType:  customfield.NewNestedObjectType[XSpaceSpaceSpeakersAffiliatesHighlightedLabelDataSourceModel](ctx),
 									Attributes: map[string]schema.Attribute{
+										"auxiliary_labels": schema.ListNestedAttribute{Description: "Additional labels beside the affiliation.", Computed: true, CustomType: customfield.NewNestedObjectListType[UserAuxiliaryLabelModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userAuxiliaryLabelAttributes()}},
 										"badge_url": schema.StringAttribute{
 											Computed: true,
 										},
@@ -314,6 +317,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 						CustomType:  customfield.NewNestedObjectType[XSpaceSpaceCreatorDataSourceModel](ctx),
 						Attributes: map[string]schema.Attribute{
+							"work_experience": schema.ListNestedAttribute{Description: "Work history on the public profile.", Computed: true, CustomType: customfield.NewNestedObjectListType[UserWorkExperienceEntryModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userWorkExperienceEntryAttributes(ctx)}},
 							"id": schema.StringAttribute{
 								Computed: true,
 							},
@@ -374,6 +378,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								Computed:    true,
 								CustomType:  customfield.NewNestedObjectType[XSpaceSpaceCreatorAffiliatesHighlightedLabelDataSourceModel](ctx),
 								Attributes: map[string]schema.Attribute{
+									"auxiliary_labels": schema.ListNestedAttribute{Description: "Additional labels beside the affiliation.", Computed: true, CustomType: customfield.NewNestedObjectListType[UserAuxiliaryLabelModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userAuxiliaryLabelAttributes()}},
 									"badge_url": schema.StringAttribute{
 										Computed: true,
 									},
@@ -613,6 +618,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								Computed:    true,
 								CustomType:  customfield.NewNestedObjectType[XSpaceSpaceCreatorIdentityVerificationDataSourceModel](ctx),
 								Attributes: map[string]schema.Attribute{
+									"override_verified_year": schema.Int64Attribute{Description: "Verification year shown on the profile.", Computed: true},
 									"description": schema.StringAttribute{
 										Computed: true,
 									},
@@ -917,6 +923,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 									Computed:    true,
 									CustomType:  customfield.NewNestedObjectType[XSpaceSpaceSharingsSharedByDataSourceModel](ctx),
 									Attributes: map[string]schema.Attribute{
+										"work_experience": schema.ListNestedAttribute{Description: "Work history on the public profile.", Computed: true, CustomType: customfield.NewNestedObjectListType[UserWorkExperienceEntryModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userWorkExperienceEntryAttributes(ctx)}},
 										"id": schema.StringAttribute{
 											Computed: true,
 										},
@@ -977,6 +984,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 											Computed:    true,
 											CustomType:  customfield.NewNestedObjectType[XSpaceSpaceSharingsSharedByAffiliatesHighlightedLabelDataSourceModel](ctx),
 											Attributes: map[string]schema.Attribute{
+												"auxiliary_labels": schema.ListNestedAttribute{Description: "Additional labels beside the affiliation.", Computed: true, CustomType: customfield.NewNestedObjectListType[UserAuxiliaryLabelModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userAuxiliaryLabelAttributes()}},
 												"badge_url": schema.StringAttribute{
 													Computed: true,
 												},
@@ -1216,6 +1224,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 											Computed:    true,
 											CustomType:  customfield.NewNestedObjectType[XSpaceSpaceSharingsSharedByIdentityVerificationDataSourceModel](ctx),
 											Attributes: map[string]schema.Attribute{
+												"override_verified_year": schema.Int64Attribute{Description: "Verification year shown on the profile.", Computed: true},
 												"description": schema.StringAttribute{
 													Computed: true,
 												},
@@ -1508,4 +1517,49 @@ func (d *XSpaceDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 
 func (d *XSpaceDataSource) ConfigValidators(_ context.Context) []datasource.ConfigValidator {
 	return []datasource.ConfigValidator{}
+}
+
+func userAuxiliaryLabelAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"badge_url":               schema.StringAttribute{Computed: true},
+		"description":             schema.StringAttribute{Computed: true},
+		"url":                     schema.StringAttribute{Computed: true},
+		"user_label_display_type": schema.StringAttribute{Computed: true},
+		"user_label_type":         schema.StringAttribute{Computed: true},
+	}
+}
+
+func userWorkExperienceCompanyImageAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"media_id": schema.StringAttribute{Computed: true},
+		"url":      schema.StringAttribute{Computed: true},
+	}
+}
+
+func userWorkExperienceCompanyUserAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"id":                       schema.StringAttribute{Computed: true},
+		"name":                     schema.StringAttribute{Computed: true},
+		"profile_picture":          schema.StringAttribute{Computed: true},
+		"profile_picture_original": schema.StringAttribute{Computed: true},
+		"username":                 schema.StringAttribute{Computed: true},
+		"verified_type":            schema.StringAttribute{Computed: true},
+	}
+}
+
+func userWorkExperienceEntryAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"company_image":   schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[UserWorkExperienceCompanyImageModel](ctx), Attributes: userWorkExperienceCompanyImageAttributes()},
+		"company_name":    schema.StringAttribute{Computed: true},
+		"company_user":    schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[UserWorkExperienceCompanyUserModel](ctx), Attributes: userWorkExperienceCompanyUserAttributes()},
+		"description":     schema.StringAttribute{Computed: true},
+		"employment_type": schema.StringAttribute{Computed: true},
+		"end_month":       schema.Int64Attribute{Computed: true},
+		"end_year":        schema.Int64Attribute{Computed: true},
+		"id":              schema.StringAttribute{Computed: true},
+		"location":        schema.StringAttribute{Computed: true},
+		"start_month":     schema.Int64Attribute{Computed: true},
+		"start_year":      schema.Int64Attribute{Computed: true},
+		"title":           schema.StringAttribute{Computed: true},
+	}
 }

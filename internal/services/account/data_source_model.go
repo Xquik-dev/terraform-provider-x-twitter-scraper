@@ -16,6 +16,7 @@ type AccountDataSourceModel struct {
 	XUsername       types.String                                                   `tfsdk:"x_username" json:"xUsername" api:"computed"`
 	CreditInfo      customfield.NestedObject[AccountCreditInfoDataSourceModel]     `tfsdk:"credit_info" json:"creditInfo" api:"computed"`
 	MonitorBilling  customfield.NestedObject[AccountMonitorBillingDataSourceModel] `tfsdk:"monitor_billing" json:"monitorBilling" api:"computed"`
+	Subscription    customfield.NestedObject[SubscriptionModel]                    `tfsdk:"subscription" json:"subscription" api:"computed"`
 }
 
 type AccountCreditInfoDataSourceModel struct {
@@ -25,6 +26,7 @@ type AccountCreditInfoDataSourceModel struct {
 	Balance                types.String  `tfsdk:"balance" json:"balance" api:"computed"`
 	LifetimePurchased      types.String  `tfsdk:"lifetime_purchased" json:"lifetimePurchased" api:"computed"`
 	LifetimeUsed           types.String  `tfsdk:"lifetime_used" json:"lifetimeUsed" api:"computed"`
+	AutoTopupStopped       types.Bool    `tfsdk:"auto_topup_stopped" json:"autoTopupStopped" api:"computed"`
 }
 
 type AccountMonitorBillingDataSourceModel struct {
@@ -35,4 +37,11 @@ type AccountMonitorBillingDataSourceModel struct {
 	EventsIncluded              types.Bool   `tfsdk:"events_included" json:"eventsIncluded" api:"computed"`
 	InstantCheckIntervalSeconds types.Int64  `tfsdk:"instant_check_interval_seconds" json:"instantCheckIntervalSeconds" api:"computed"`
 	UnlimitedSlots              types.Bool   `tfsdk:"unlimited_slots" json:"unlimitedSlots" api:"computed"`
+}
+
+type SubscriptionModel struct {
+	CurrentPeriodEnd   types.String `tfsdk:"current_period_end" json:"currentPeriodEnd" api:"computed"`
+	CurrentPeriodStart types.String `tfsdk:"current_period_start" json:"currentPeriodStart" api:"computed"`
+	Status             types.String `tfsdk:"status" json:"status" api:"computed"`
+	Tier               types.String `tfsdk:"tier" json:"tier" api:"computed"`
 }

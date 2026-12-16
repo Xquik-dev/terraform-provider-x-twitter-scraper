@@ -26,18 +26,36 @@ X post data lookup
 
 Read-Only:
 
+- `account_based_in` (Attributes) (see [below for nested schema](#nestedatt--author--account_based_in))
+- `account_based_in_accurate` (Boolean)
+- `account_based_in_unavailable` (Boolean)
+- `advertiser_account_service_levels` (List of String)
+- `advertiser_account_type` (String)
+- `affiliate_username` (String)
 - `affiliates_highlighted_label` (Attributes) Organization affiliation label shown on an X profile. (see [below for nested schema](#nestedatt--author--affiliates_highlighted_label))
 - `automated_by` (String)
+- `birthdate` (Attributes) (see [below for nested schema](#nestedatt--author--birthdate))
 - `business_account_affiliates_count` (Number)
+- `business_profile_state` (String)
 - `community_role` (String) Community role when returned by community member reads
+- `connected_via` (String)
+- `connected_via_accurate` (Boolean)
+- `contact_info` (Attributes) (see [below for nested schema](#nestedatt--author--contact_info))
 - `cover_picture` (String)
 - `created_at` (String)
 - `creator_subscriptions_count` (Number)
+- `default_profile` (Boolean)
+- `default_profile_image` (Boolean)
 - `description` (String)
+- `email` (String)
+- `fast_followers_count` (Number)
 - `favourites_count` (Number)
 - `followers` (Number)
 - `following` (Number)
+- `geo_enabled` (Boolean)
+- `grok_translated_bio` (Map of String)
 - `has_custom_timelines` (Boolean)
+- `has_extended_profile` (Boolean)
 - `has_graduated_access` (Boolean)
 - `has_hidden_subscriptions_on_profile` (Boolean)
 - `highlights_info` (Attributes) Profile highlight availability and count metadata. (see [below for nested schema](#nestedatt--author--highlights_info))
@@ -46,44 +64,131 @@ Read-Only:
 - `is_automated` (Boolean)
 - `is_blue_verified` (Boolean) Whether X shows a blue verification badge
 - `is_profile_translatable` (Boolean)
+- `is_translation_enabled` (Boolean)
 - `is_translator` (Boolean)
 - `is_verified` (Boolean) Whether X marks the profile as verified
+- `listed_count` (Number)
 - `location` (String)
 - `media_count` (Number)
 - `name` (String)
+- `normal_followers_count` (Number)
 - `parody_commentary_fan_label` (String)
 - `pinned_tweet_ids` (List of String)
 - `possibly_sensitive` (Boolean)
+- `professional` (Map of String)
 - `profile_banner_url` (String) Original X profile banner field when available
 - `profile_bio` (Map of String) Structured profile bio with entity annotations
 - `profile_description_language` (String)
 - `profile_image_shape` (String)
 - `profile_interstitial_type` (String)
 - `profile_picture` (String)
+- `profile_picture_original` (String)
 - `profile_sort_enabled` (Boolean)
 - `profile_translator_type` (String)
 - `protected` (Boolean) Whether the profile protects its posts
+- `redirects_to_username` (String)
+- `retweeted_at` (String)
 - `statuses_count` (Number)
+- `subscribers_count` (Number)
 - `super_follow_eligible` (Boolean)
+- `super_follows_user_profile_active` (Boolean)
+- `tip_jar` (Attributes) (see [below for nested schema](#nestedatt--author--tip_jar))
 - `unavailable` (Boolean)
 - `unavailable_reason` (String)
 - `url` (String)
 - `username` (String)
+- `username_changes` (Attributes) (see [below for nested schema](#nestedatt--author--username_changes))
+- `verification_reason` (Attributes) (see [below for nested schema](#nestedatt--author--verification_reason))
 - `verified` (Boolean)
 - `verified_type` (String)
 - `withheld_in_countries` (List of String)
+- `withheld_scope` (String)
+- `work_experience` (Attributes List) Work history on the public profile. (see [below for nested schema](#nestedatt--author--work_experience))
+
+<a id="nestedatt--author--account_based_in"></a>
+### Nested Schema for `author.account_based_in`
+
+Read-Only:
+
+- `level` (String)
+- `observed_at` (String)
+- `value` (String)
+
 
 <a id="nestedatt--author--affiliates_highlighted_label"></a>
 ### Nested Schema for `author.affiliates_highlighted_label`
 
 Read-Only:
 
+- `auxiliary_labels` (Attributes List) Additional labels beside the affiliation. (see [below for nested schema](#nestedatt--author--affiliates_highlighted_label--auxiliary_labels))
 - `badge_url` (String)
 - `description` (String)
+- `long_description` (Map of String)
 - `url` (String)
 - `url_type` (String)
 - `user_label_display_type` (String)
 - `user_label_type` (String)
+
+<a id="nestedatt--author--affiliates_highlighted_label--auxiliary_labels"></a>
+### Nested Schema for `author.affiliates_highlighted_label.auxiliary_labels`
+
+Read-Only:
+
+- `badge_url` (String)
+- `description` (String)
+- `url` (String)
+- `user_label_display_type` (String)
+- `user_label_type` (String)
+
+
+<a id="nestedatt--author--birthdate"></a>
+### Nested Schema for `author.birthdate`
+
+Read-Only:
+
+- `day` (Number)
+- `month` (Number)
+- `year` (Number)
+
+
+<a id="nestedatt--author--contact_info"></a>
+### Nested Schema for `author.contact_info`
+
+Read-Only:
+
+- `emails` (Attributes List) (see [below for nested schema](#nestedatt--author--contact_info--emails))
+- `links` (Attributes List) (see [below for nested schema](#nestedatt--author--contact_info--links))
+- `phones` (Attributes List) (see [below for nested schema](#nestedatt--author--contact_info--phones))
+
+<a id="nestedatt--author--contact_info--emails"></a>
+### Nested Schema for `author.contact_info.emails`
+
+Read-Only:
+
+- `domain` (String)
+- `source` (String)
+- `value` (String)
+- `written_as` (String)
+
+
+<a id="nestedatt--author--contact_info--links"></a>
+### Nested Schema for `author.contact_info.links`
+
+Read-Only:
+
+- `network` (String)
+- `source` (String)
+- `url` (String)
+
+
+<a id="nestedatt--author--contact_info--phones"></a>
+### Nested Schema for `author.contact_info.phones`
+
+Read-Only:
+
+- `source` (String)
+- `value` (String)
+- `written_as` (String)
 
 
 <a id="nestedatt--author--highlights_info"></a>
@@ -102,8 +207,92 @@ Read-Only:
 
 - `description` (String)
 - `is_identity_verified` (Boolean)
+- `override_verified_year` (Number) Verification year shown on the profile.
 - `verified_since_msec` (String)
 
+
+<a id="nestedatt--author--tip_jar"></a>
+### Nested Schema for `author.tip_jar`
+
+Read-Only:
+
+- `bandcamp_handle` (String)
+- `bitcoin_handle` (String)
+- `cash_app_handle` (String)
+- `ethereum_handle` (String)
+- `gofundme_handle` (String)
+- `is_enabled` (Boolean)
+- `patreon_handle` (String)
+- `pay_pal_handle` (String)
+- `venmo_handle` (String)
+
+
+<a id="nestedatt--author--username_changes"></a>
+### Nested Schema for `author.username_changes`
+
+Read-Only:
+
+- `count` (Number)
+- `last_changed_at` (String)
+
+
+<a id="nestedatt--author--verification_reason"></a>
+### Nested Schema for `author.verification_reason`
+
+Read-Only:
+
+- `entities` (Attributes List) (see [below for nested schema](#nestedatt--author--verification_reason--entities))
+- `text` (String)
+
+<a id="nestedatt--author--verification_reason--entities"></a>
+### Nested Schema for `author.verification_reason.entities`
+
+Read-Only:
+
+- `from_index` (Number)
+- `to_index` (Number)
+- `url` (String)
+- `url_type` (String)
+
+
+<a id="nestedatt--author--work_experience"></a>
+### Nested Schema for `author.work_experience`
+
+Read-Only:
+
+- `company_image` (Attributes) (see [below for nested schema](#nestedatt--author--work_experience--company_image))
+- `company_name` (String)
+- `company_user` (Attributes) (see [below for nested schema](#nestedatt--author--work_experience--company_user))
+- `description` (String)
+- `employment_type` (String)
+- `end_month` (Number)
+- `end_year` (Number)
+- `id` (String)
+- `location` (String)
+- `start_month` (Number)
+- `start_year` (Number)
+- `title` (String)
+
+<a id="nestedatt--author--work_experience--company_image"></a>
+### Nested Schema for `author.work_experience.company_image`
+
+Read-Only:
+
+- `media_id` (String)
+- `url` (String)
+
+
+<a id="nestedatt--author--work_experience--company_user"></a>
+### Nested Schema for `author.work_experience.company_user`
+
+Read-Only:
+
+- `id` (String)
+- `name` (String)
+- `profile_picture` (String)
+- `profile_picture_original` (String)
+- `username` (String)
+- `verified_type` (String)
 
 
 <a id="nestedatt--tweet"></a>
@@ -113,39 +302,74 @@ Read-Only:
 
 - `article` (Attributes) Article metadata attached to a tweet. (see [below for nested schema](#nestedatt--tweet--article))
 - `author` (Attributes) Tweet author profile. The lookup route always includes follower count and verification state. Other profile fields appear when available. (see [below for nested schema](#nestedatt--tweet--author))
+- `author_unavailable` (Attributes) (see [below for nested schema](#nestedatt--tweet--author_unavailable))
 - `bookmark_count` (Number)
 - `card` (Attributes) Public card metadata attached to a tweet. (see [below for nested schema](#nestedatt--tweet--card))
+- `cashtag_attachments` (Attributes List) (see [below for nested schema](#nestedatt--tweet--cashtag_attachments))
+- `community_id` (String)
+- `community_name` (String)
 - `community_note` (Attributes) Community Note presentation metadata returned by X. (see [below for nested schema](#nestedatt--tweet--community_note))
+- `community_unavailable` (Attributes) Why X omitted the community. (see [below for nested schema](#nestedatt--tweet--community_unavailable))
 - `content_disclosure` (Attributes) Content disclosure metadata shown by X when a tweet is labeled as paid partnership content or AI-generated media. (see [below for nested schema](#nestedatt--tweet--content_disclosure))
+- `conversation_control` (Attributes) (see [below for nested schema](#nestedatt--tweet--conversation_control))
 - `conversation_id` (String) ID of the root tweet in the conversation thread
+- `coordinates` (Attributes) (see [below for nested schema](#nestedatt--tweet--coordinates))
 - `created_at` (String)
 - `display_text_range` (List of Number) Start and end offsets for rendered tweet text
 - `edit` (Attributes) Edit history metadata returned by X. (see [below for nested schema](#nestedatt--tweet--edit))
 - `entities` (Map of String) Parsed entities from the tweet text (URLs, mentions, hashtags, media)
+- `exclusive_content` (Attributes) (see [below for nested schema](#nestedatt--tweet--exclusive_content))
+- `geo` (Attributes) (see [below for nested schema](#nestedatt--tweet--geo))
+- `grok_share_attachment` (Map of String)
+- `grok_translated_post` (Map of String)
+- `has_community_notes` (Boolean)
 - `id` (String)
 - `in_reply_to_id` (String) Tweet ID being replied to
 - `in_reply_to_user_id` (String) User ID being replied to
 - `in_reply_to_username` (String) Username being replied to
+- `interstitial` (Attributes) (see [below for nested schema](#nestedatt--tweet--interstitial))
 - `is_limited_reply` (Boolean) Whether replies are limited for this tweet
 - `is_note_tweet` (Boolean) Whether this is a Note Tweet (long-form post, up to 25,000 characters)
+- `is_pinned` (Boolean)
 - `is_quote_status` (Boolean) Whether this tweet quotes another tweet
 - `is_reply` (Boolean) Whether this tweet is a reply to another tweet
+- `is_retweet` (Boolean)
 - `is_translatable` (Boolean)
+- `jetfuel_attachment` (Map of String)
 - `lang` (String) Tweet language code
 - `like_count` (Number)
+- `limited_actions` (Attributes List) (see [below for nested schema](#nestedatt--tweet--limited_actions))
+- `live_event_context` (Attributes) (see [below for nested schema](#nestedatt--tweet--live_event_context))
 - `media` (Attributes List) Attached media items, omitted when the tweet has no media (see [below for nested schema](#nestedatt--tweet--media))
 - `note_tweet` (Attributes) Complete Note Tweet content and rich-text metadata. (see [below for nested schema](#nestedatt--tweet--note_tweet))
+- `parent_tweet` (Dynamic) Parent post with its original API field names.
 - `place` (Attributes) Public place metadata attached to a tweet. (see [below for nested schema](#nestedatt--tweet--place))
 - `possibly_sensitive` (Boolean)
+- `post_cta` (Map of String)
 - `previous_counts` (Attributes) Engagement counts retained from a prior tweet edit. (see [below for nested schema](#nestedatt--tweet--previous_counts))
 - `quote_count` (Number)
 - `quoted_tweet` (Attributes) Quoted or retweeted tweet context. Every object includes id, text, and engagement metrics. A zero metric can mean X did not report the count. Author, media, and conversation fields appear when available. (see [below for nested schema](#nestedatt--tweet--quoted_tweet))
+- `quoted_tweet_id` (String)
+- `quoted_tweet_permalink` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet_permalink))
+- `quoted_tweet_unavailable` (Attributes) Why X omitted the quoted post. (see [below for nested schema](#nestedatt--tweet--quoted_tweet_unavailable))
+- `reaction_context` (Dynamic)
 - `reply_count` (Number)
 - `retweet_count` (Number)
+- `retweeted_at` (String)
 - `retweeted_tweet` (Attributes) Quoted or retweeted tweet context. Every object includes id, text, and engagement metrics. A zero metric can mean X did not report the count. Author, media, and conversation fields appear when available. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet))
+- `scopes` (Map of String)
+- `soft_intervention` (Attributes) (see [below for nested schema](#nestedatt--tweet--soft_intervention))
 - `source` (String) Client application used to post this tweet
+- `sports_context` (Attributes) (see [below for nested schema](#nestedatt--tweet--sports_context))
+- `subscriber_badge` (Attributes) (see [below for nested schema](#nestedatt--tweet--subscriber_badge))
 - `text` (String)
+- `text_highlights` (Attributes List) (see [below for nested schema](#nestedatt--tweet--text_highlights))
+- `tombstone` (Attributes) (see [below for nested schema](#nestedatt--tweet--tombstone))
 - `type` (String) Tweet result type
+- `unavailable_author_id` (String)
+- `unknown_counts` (List of String) Counts that X omitted, even when their values appear as zero.
+- `unknown_fields` (List of String) Fields that X omitted from this post.
+- `unmentioned_user_ids` (List of String)
 - `url` (String) Tweet permalink URL
 - `view_count` (Number)
 - `view_state` (String)
@@ -155,8 +379,11 @@ Read-Only:
 
 Read-Only:
 
+- `cover_media` (Map of String)
 - `cover_media_url` (String)
 - `id` (String)
+- `lifecycle_state` (Map of String)
+- `metadata` (Map of String)
 - `preview_text` (String)
 - `title` (String)
 
@@ -166,18 +393,36 @@ Read-Only:
 
 Read-Only:
 
+- `account_based_in` (Attributes) (see [below for nested schema](#nestedatt--tweet--author--account_based_in))
+- `account_based_in_accurate` (Boolean)
+- `account_based_in_unavailable` (Boolean)
+- `advertiser_account_service_levels` (List of String)
+- `advertiser_account_type` (String)
+- `affiliate_username` (String)
 - `affiliates_highlighted_label` (Attributes) Organization affiliation label shown on an X profile. (see [below for nested schema](#nestedatt--tweet--author--affiliates_highlighted_label))
 - `automated_by` (String)
+- `birthdate` (Attributes) (see [below for nested schema](#nestedatt--tweet--author--birthdate))
 - `business_account_affiliates_count` (Number)
+- `business_profile_state` (String)
 - `community_role` (String) Community role when returned by community member reads
+- `connected_via` (String)
+- `connected_via_accurate` (Boolean)
+- `contact_info` (Attributes) (see [below for nested schema](#nestedatt--tweet--author--contact_info))
 - `cover_picture` (String)
 - `created_at` (String)
 - `creator_subscriptions_count` (Number)
+- `default_profile` (Boolean)
+- `default_profile_image` (Boolean)
 - `description` (String)
+- `email` (String)
+- `fast_followers_count` (Number)
 - `favourites_count` (Number)
 - `followers` (Number)
 - `following` (Number)
+- `geo_enabled` (Boolean)
+- `grok_translated_bio` (Map of String)
 - `has_custom_timelines` (Boolean)
+- `has_extended_profile` (Boolean)
 - `has_graduated_access` (Boolean)
 - `has_hidden_subscriptions_on_profile` (Boolean)
 - `highlights_info` (Attributes) Profile highlight availability and count metadata. (see [below for nested schema](#nestedatt--tweet--author--highlights_info))
@@ -186,44 +431,131 @@ Read-Only:
 - `is_automated` (Boolean)
 - `is_blue_verified` (Boolean) Whether X shows a blue verification badge
 - `is_profile_translatable` (Boolean)
+- `is_translation_enabled` (Boolean)
 - `is_translator` (Boolean)
 - `is_verified` (Boolean) Whether X marks the profile as verified
+- `listed_count` (Number)
 - `location` (String)
 - `media_count` (Number)
 - `name` (String)
+- `normal_followers_count` (Number)
 - `parody_commentary_fan_label` (String)
 - `pinned_tweet_ids` (List of String)
 - `possibly_sensitive` (Boolean)
+- `professional` (Map of String)
 - `profile_banner_url` (String) Original X profile banner field when available
 - `profile_bio` (Map of String) Structured profile bio with entity annotations
 - `profile_description_language` (String)
 - `profile_image_shape` (String)
 - `profile_interstitial_type` (String)
 - `profile_picture` (String)
+- `profile_picture_original` (String)
 - `profile_sort_enabled` (Boolean)
 - `profile_translator_type` (String)
 - `protected` (Boolean) Whether the profile protects its posts
+- `redirects_to_username` (String)
+- `retweeted_at` (String)
 - `statuses_count` (Number)
+- `subscribers_count` (Number)
 - `super_follow_eligible` (Boolean)
+- `super_follows_user_profile_active` (Boolean)
+- `tip_jar` (Attributes) (see [below for nested schema](#nestedatt--tweet--author--tip_jar))
 - `unavailable` (Boolean)
 - `unavailable_reason` (String)
 - `url` (String)
 - `username` (String)
+- `username_changes` (Attributes) (see [below for nested schema](#nestedatt--tweet--author--username_changes))
+- `verification_reason` (Attributes) (see [below for nested schema](#nestedatt--tweet--author--verification_reason))
 - `verified` (Boolean)
 - `verified_type` (String)
 - `withheld_in_countries` (List of String)
+- `withheld_scope` (String)
+- `work_experience` (Attributes List) Work history on the public profile. (see [below for nested schema](#nestedatt--tweet--author--work_experience))
+
+<a id="nestedatt--tweet--author--account_based_in"></a>
+### Nested Schema for `tweet.author.account_based_in`
+
+Read-Only:
+
+- `level` (String)
+- `observed_at` (String)
+- `value` (String)
+
 
 <a id="nestedatt--tweet--author--affiliates_highlighted_label"></a>
 ### Nested Schema for `tweet.author.affiliates_highlighted_label`
 
 Read-Only:
 
+- `auxiliary_labels` (Attributes List) Additional labels beside the affiliation. (see [below for nested schema](#nestedatt--tweet--author--affiliates_highlighted_label--auxiliary_labels))
 - `badge_url` (String)
 - `description` (String)
+- `long_description` (Map of String)
 - `url` (String)
 - `url_type` (String)
 - `user_label_display_type` (String)
 - `user_label_type` (String)
+
+<a id="nestedatt--tweet--author--affiliates_highlighted_label--auxiliary_labels"></a>
+### Nested Schema for `tweet.author.affiliates_highlighted_label.auxiliary_labels`
+
+Read-Only:
+
+- `badge_url` (String)
+- `description` (String)
+- `url` (String)
+- `user_label_display_type` (String)
+- `user_label_type` (String)
+
+
+<a id="nestedatt--tweet--author--birthdate"></a>
+### Nested Schema for `tweet.author.birthdate`
+
+Read-Only:
+
+- `day` (Number)
+- `month` (Number)
+- `year` (Number)
+
+
+<a id="nestedatt--tweet--author--contact_info"></a>
+### Nested Schema for `tweet.author.contact_info`
+
+Read-Only:
+
+- `emails` (Attributes List) (see [below for nested schema](#nestedatt--tweet--author--contact_info--emails))
+- `links` (Attributes List) (see [below for nested schema](#nestedatt--tweet--author--contact_info--links))
+- `phones` (Attributes List) (see [below for nested schema](#nestedatt--tweet--author--contact_info--phones))
+
+<a id="nestedatt--tweet--author--contact_info--emails"></a>
+### Nested Schema for `tweet.author.contact_info.emails`
+
+Read-Only:
+
+- `domain` (String)
+- `source` (String)
+- `value` (String)
+- `written_as` (String)
+
+
+<a id="nestedatt--tweet--author--contact_info--links"></a>
+### Nested Schema for `tweet.author.contact_info.links`
+
+Read-Only:
+
+- `network` (String)
+- `source` (String)
+- `url` (String)
+
+
+<a id="nestedatt--tweet--author--contact_info--phones"></a>
+### Nested Schema for `tweet.author.contact_info.phones`
+
+Read-Only:
+
+- `source` (String)
+- `value` (String)
+- `written_as` (String)
 
 
 <a id="nestedatt--tweet--author--highlights_info"></a>
@@ -242,8 +574,101 @@ Read-Only:
 
 - `description` (String)
 - `is_identity_verified` (Boolean)
+- `override_verified_year` (Number) Verification year shown on the profile.
 - `verified_since_msec` (String)
 
+
+<a id="nestedatt--tweet--author--tip_jar"></a>
+### Nested Schema for `tweet.author.tip_jar`
+
+Read-Only:
+
+- `bandcamp_handle` (String)
+- `bitcoin_handle` (String)
+- `cash_app_handle` (String)
+- `ethereum_handle` (String)
+- `gofundme_handle` (String)
+- `is_enabled` (Boolean)
+- `patreon_handle` (String)
+- `pay_pal_handle` (String)
+- `venmo_handle` (String)
+
+
+<a id="nestedatt--tweet--author--username_changes"></a>
+### Nested Schema for `tweet.author.username_changes`
+
+Read-Only:
+
+- `count` (Number)
+- `last_changed_at` (String)
+
+
+<a id="nestedatt--tweet--author--verification_reason"></a>
+### Nested Schema for `tweet.author.verification_reason`
+
+Read-Only:
+
+- `entities` (Attributes List) (see [below for nested schema](#nestedatt--tweet--author--verification_reason--entities))
+- `text` (String)
+
+<a id="nestedatt--tweet--author--verification_reason--entities"></a>
+### Nested Schema for `tweet.author.verification_reason.entities`
+
+Read-Only:
+
+- `from_index` (Number)
+- `to_index` (Number)
+- `url` (String)
+- `url_type` (String)
+
+
+<a id="nestedatt--tweet--author--work_experience"></a>
+### Nested Schema for `tweet.author.work_experience`
+
+Read-Only:
+
+- `company_image` (Attributes) (see [below for nested schema](#nestedatt--tweet--author--work_experience--company_image))
+- `company_name` (String)
+- `company_user` (Attributes) (see [below for nested schema](#nestedatt--tweet--author--work_experience--company_user))
+- `description` (String)
+- `employment_type` (String)
+- `end_month` (Number)
+- `end_year` (Number)
+- `id` (String)
+- `location` (String)
+- `start_month` (Number)
+- `start_year` (Number)
+- `title` (String)
+
+<a id="nestedatt--tweet--author--work_experience--company_image"></a>
+### Nested Schema for `tweet.author.work_experience.company_image`
+
+Read-Only:
+
+- `media_id` (String)
+- `url` (String)
+
+
+<a id="nestedatt--tweet--author--work_experience--company_user"></a>
+### Nested Schema for `tweet.author.work_experience.company_user`
+
+Read-Only:
+
+- `id` (String)
+- `name` (String)
+- `profile_picture` (String)
+- `profile_picture_original` (String)
+- `username` (String)
+- `verified_type` (String)
+
+
+<a id="nestedatt--tweet--author_unavailable"></a>
+### Nested Schema for `tweet.author_unavailable`
+
+Read-Only:
+
+- `message` (String)
+- `reason` (String) Reason supplied by X.
 
 
 <a id="nestedatt--tweet--card"></a>
@@ -254,7 +679,31 @@ Read-Only:
 - `binding_values` (Map of String)
 - `id` (String)
 - `name` (String)
+- `platform` (Map of String)
 - `url` (String)
+- `user_reference_errors` (Attributes List) (see [below for nested schema](#nestedatt--tweet--card--user_reference_errors))
+- `user_references` (Dynamic)
+
+<a id="nestedatt--tweet--card--user_reference_errors"></a>
+### Nested Schema for `tweet.card.user_reference_errors`
+
+Read-Only:
+
+- `message` (String)
+- `reason` (String) Reason supplied by X.
+
+
+<a id="nestedatt--tweet--cashtag_attachments"></a>
+### Nested Schema for `tweet.cashtag_attachments`
+
+Read-Only:
+
+- `candle_size` (String)
+- `cashtag` (String)
+- `end_time` (String)
+- `size_variant` (Number)
+- `start_time` (String)
+- `timeframe` (String)
 
 
 <a id="nestedatt--tweet--community_note"></a>
@@ -264,11 +713,22 @@ Read-Only:
 
 - `destination_url` (String)
 - `footer` (String)
+- `footer_icon_type` (String)
+- `icon_type` (String)
 - `id` (String)
+- `metadata` (Map of String)
 - `short_title` (String)
 - `subtitle` (String)
 - `title` (String)
 - `visual_style` (String)
+
+
+<a id="nestedatt--tweet--community_unavailable"></a>
+### Nested Schema for `tweet.community_unavailable`
+
+Read-Only:
+
+- `reason` (String) Reason supplied by X.
 
 
 <a id="nestedatt--tweet--content_disclosure"></a>
@@ -296,6 +756,27 @@ Read-Only:
 - `has_ai_generated_media` (Boolean) True when X labels the tweet as containing AI-generated media.
 
 
+<a id="nestedatt--tweet--conversation_control"></a>
+### Nested Schema for `tweet.conversation_control`
+
+Read-Only:
+
+- `allowed_country_codes` (List of String)
+- `invite_via_mention` (Boolean)
+- `mode` (String)
+- `owner_id` (String)
+- `owner_username` (String)
+- `policy` (String)
+
+
+<a id="nestedatt--tweet--coordinates"></a>
+### Nested Schema for `tweet.coordinates`
+
+Read-Only:
+
+- `coordinates` (List of Number)
+- `type` (String)
+
 
 <a id="nestedatt--tweet--edit"></a>
 ### Nested Schema for `tweet.edit`
@@ -304,6 +785,92 @@ Read-Only:
 
 - `edit_tweet_ids` (List of String)
 - `editable_until_msecs` (String)
+- `initial_tweet_id` (String)
+
+
+<a id="nestedatt--tweet--exclusive_content"></a>
+### Nested Schema for `tweet.exclusive_content`
+
+Read-Only:
+
+- `creator_user_name` (String)
+- `subscribe_url` (String)
+
+
+<a id="nestedatt--tweet--geo"></a>
+### Nested Schema for `tweet.geo`
+
+Read-Only:
+
+- `coordinates` (List of Number)
+- `type` (String)
+
+
+<a id="nestedatt--tweet--interstitial"></a>
+### Nested Schema for `tweet.interstitial`
+
+Read-Only:
+
+- `display_type` (String)
+- `text` (Attributes) (see [below for nested schema](#nestedatt--tweet--interstitial--text))
+
+<a id="nestedatt--tweet--interstitial--text"></a>
+### Nested Schema for `tweet.interstitial.text`
+
+Read-Only:
+
+- `entities` (Attributes List) (see [below for nested schema](#nestedatt--tweet--interstitial--text--entities))
+- `rtl` (Boolean)
+- `text` (String)
+
+<a id="nestedatt--tweet--interstitial--text--entities"></a>
+### Nested Schema for `tweet.interstitial.text.entities`
+
+Read-Only:
+
+- `from_index` (Number)
+- `ref` (Attributes) (see [below for nested schema](#nestedatt--tweet--interstitial--text--entities--ref))
+- `to_index` (Number)
+
+<a id="nestedatt--tweet--interstitial--text--entities--ref"></a>
+### Nested Schema for `tweet.interstitial.text.entities.ref`
+
+Read-Only:
+
+- `screen_name` (String)
+- `text` (String)
+- `type` (String)
+- `url` (String)
+- `url_type` (String)
+
+
+<a id="nestedatt--tweet--limited_actions"></a>
+### Nested Schema for `tweet.limited_actions`
+
+Read-Only:
+
+- `action` (String)
+- `prompt` (Attributes) (see [below for nested schema](#nestedatt--tweet--limited_actions--prompt))
+
+<a id="nestedatt--tweet--limited_actions--prompt"></a>
+### Nested Schema for `tweet.limited_actions.prompt`
+
+Read-Only:
+
+- `cta_type` (String)
+- `headline` (String)
+- `metadata` (Map of String)
+- `subtext` (String)
+
+
+<a id="nestedatt--tweet--live_event_context"></a>
+### Nested Schema for `tweet.live_event_context`
+
+Read-Only:
+
+- `image_url` (String)
+- `title` (String)
+- `url` (String)
 
 
 <a id="nestedatt--tweet--media"></a>
@@ -311,25 +878,41 @@ Read-Only:
 
 Read-Only:
 
+- `adult_content` (Boolean)
 - `allow_download` (Boolean) Whether X permits direct media download.
 - `alt_text` (String) Accessibility text supplied for the media.
 - `aspect_ratio` (List of Number) Video aspect ratio as width and height.
+- `availability_reason` (String)
 - `availability_status` (String) Media availability state reported by X.
+- `description` (String)
 - `display_url` (String) Display-friendly media URL reported by X.
 - `duration_millis` (Number) Video duration in milliseconds.
+- `edited_with_native_editor` (Boolean)
+- `embeddable` (Boolean)
 - `expanded_url` (String) Expanded X media URL.
 - `face_rects` (Map of List of Object) Face-aware crop rectangles grouped by media size.
 - `focus_rects` (Attributes List) Suggested image crops reported by X. (see [below for nested schema](#nestedatt--tweet--media--focus_rects))
+- `graphic_violence` (Boolean)
+- `grok_image_annotation` (Attributes) (see [below for nested schema](#nestedatt--tweet--media--grok_image_annotation))
+- `grok_post_id` (String)
 - `height` (Number) Original media height.
 - `id` (String) X media entity ID.
 - `indices` (List of Number) Media entity offsets in the tweet text.
 - `media_key` (String) Stable X media key.
 - `media_url` (String) Media preview URL
 - `monetizable` (Boolean) Whether X reports the media as monetizable.
+- `other_sensitive_content` (Boolean)
 - `sizes` (Attributes Map) Named media renditions and resize modes. (see [below for nested schema](#nestedatt--tweet--media--sizes))
+- `source_status_id` (String)
+- `source_user` (String) Source profile as JSON. Use jsondecode to read its fields.
+- `source_user_id` (String)
+- `tags` (Attributes List) (see [below for nested schema](#nestedatt--tweet--media--tags))
+- `title` (String)
 - `type` (String) Available values are "photo", "video" and "animated_gif".
 - `url` (String) X media link from the tweet
 - `video_variants` (Attributes List) Available video encodings, ordered as returned (see [below for nested schema](#nestedatt--tweet--media--video_variants))
+- `visit_site_url` (String)
+- `watch_now_url` (String)
 - `width` (Number) Original media width.
 
 <a id="nestedatt--tweet--media--focus_rects"></a>
@@ -343,6 +926,15 @@ Read-Only:
 - `y` (Number)
 
 
+<a id="nestedatt--tweet--media--grok_image_annotation"></a>
+### Nested Schema for `tweet.media.grok_image_annotation`
+
+Read-Only:
+
+- `prompt` (String)
+- `upsampled_prompt` (String)
+
+
 <a id="nestedatt--tweet--media--sizes"></a>
 ### Nested Schema for `tweet.media.sizes`
 
@@ -351,6 +943,17 @@ Read-Only:
 - `h` (Number)
 - `resize` (String)
 - `w` (Number)
+
+
+<a id="nestedatt--tweet--media--tags"></a>
+### Nested Schema for `tweet.media.tags`
+
+Read-Only:
+
+- `name` (String)
+- `screen_name` (String)
+- `type` (String)
+- `user_id` (String)
 
 
 <a id="nestedatt--tweet--media--video_variants"></a>
@@ -363,7 +966,6 @@ Read-Only:
 - `url` (String)
 
 
-
 <a id="nestedatt--tweet--note_tweet"></a>
 ### Nested Schema for `tweet.note_tweet`
 
@@ -371,9 +973,20 @@ Read-Only:
 
 - `entities` (Map of String)
 - `id` (String)
+- `inline_media` (Attributes List) (see [below for nested schema](#nestedatt--tweet--note_tweet--inline_media))
 - `is_expandable` (Boolean)
+- `note_id` (String)
 - `richtext_tags` (Attributes List) (see [below for nested schema](#nestedatt--tweet--note_tweet--richtext_tags))
 - `text` (String)
+
+<a id="nestedatt--tweet--note_tweet--inline_media"></a>
+### Nested Schema for `tweet.note_tweet.inline_media`
+
+Read-Only:
+
+- `index` (Number)
+- `media_id` (String)
+
 
 <a id="nestedatt--tweet--note_tweet--richtext_tags"></a>
 ### Nested Schema for `tweet.note_tweet.richtext_tags`
@@ -383,7 +996,6 @@ Read-Only:
 - `from_index` (Number)
 - `to_index` (Number)
 - `types` (List of String)
-
 
 
 <a id="nestedatt--tweet--place"></a>
@@ -420,39 +1032,74 @@ Read-Only:
 
 - `article` (Attributes) Article metadata attached to a tweet. (see [below for nested schema](#nestedatt--tweet--quoted_tweet--article))
 - `author` (Attributes) X user profile with bio, follower counts, and verification status. (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author))
+- `author_unavailable` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author_unavailable))
 - `bookmark_count` (Number)
 - `card` (Attributes) Public card metadata attached to a tweet. (see [below for nested schema](#nestedatt--tweet--quoted_tweet--card))
+- `cashtag_attachments` (Attributes List) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--cashtag_attachments))
+- `community_id` (String)
+- `community_name` (String)
 - `community_note` (Attributes) Community Note presentation metadata returned by X. (see [below for nested schema](#nestedatt--tweet--quoted_tweet--community_note))
+- `community_unavailable` (Attributes) Why X omitted the community. (see [below for nested schema](#nestedatt--tweet--quoted_tweet--community_unavailable))
 - `content_disclosure` (Attributes) Content disclosure metadata shown by X when a tweet is labeled as paid partnership content or AI-generated media. (see [below for nested schema](#nestedatt--tweet--quoted_tweet--content_disclosure))
+- `conversation_control` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--conversation_control))
 - `conversation_id` (String)
+- `coordinates` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--coordinates))
 - `created_at` (String)
 - `display_text_range` (List of Number)
 - `edit` (Attributes) Edit history metadata returned by X. (see [below for nested schema](#nestedatt--tweet--quoted_tweet--edit))
 - `entities` (Map of String)
+- `exclusive_content` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--exclusive_content))
+- `geo` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--geo))
+- `grok_share_attachment` (Map of String)
+- `grok_translated_post` (Map of String)
+- `has_community_notes` (Boolean)
 - `id` (String)
 - `in_reply_to_id` (String)
 - `in_reply_to_user_id` (String)
 - `in_reply_to_username` (String)
+- `interstitial` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--interstitial))
 - `is_limited_reply` (Boolean)
 - `is_note_tweet` (Boolean)
+- `is_pinned` (Boolean)
 - `is_quote_status` (Boolean)
 - `is_reply` (Boolean)
+- `is_retweet` (Boolean)
 - `is_translatable` (Boolean)
+- `jetfuel_attachment` (Map of String)
 - `lang` (String)
 - `like_count` (Number)
+- `limited_actions` (Attributes List) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--limited_actions))
+- `live_event_context` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--live_event_context))
 - `media` (Attributes List) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--media))
 - `note_tweet` (Attributes) Complete Note Tweet content and rich-text metadata. (see [below for nested schema](#nestedatt--tweet--quoted_tweet--note_tweet))
+- `parent_tweet` (Dynamic) Parent post with its original API field names.
 - `place` (Attributes) Public place metadata attached to a tweet. (see [below for nested schema](#nestedatt--tweet--quoted_tweet--place))
 - `possibly_sensitive` (Boolean)
+- `post_cta` (Map of String)
 - `previous_counts` (Attributes) Engagement counts retained from a prior tweet edit. (see [below for nested schema](#nestedatt--tweet--quoted_tweet--previous_counts))
 - `quote_count` (Number)
 - `quoted_tweet` (Dynamic) Quoted or retweeted tweet context. Every object includes id, text, and engagement metrics. A zero metric can mean X did not report the count. Author, media, and conversation fields appear when available.
+- `quoted_tweet_id` (String)
+- `quoted_tweet_permalink` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--quoted_tweet_permalink))
+- `quoted_tweet_unavailable` (Attributes) Why X omitted the quoted post. (see [below for nested schema](#nestedatt--tweet--quoted_tweet--quoted_tweet_unavailable))
+- `reaction_context` (Dynamic)
 - `reply_count` (Number)
 - `retweet_count` (Number)
+- `retweeted_at` (String)
 - `retweeted_tweet` (Dynamic) Quoted or retweeted tweet context. Every object includes id, text, and engagement metrics. A zero metric can mean X did not report the count. Author, media, and conversation fields appear when available.
+- `scopes` (Map of String)
+- `soft_intervention` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--soft_intervention))
 - `source` (String)
+- `sports_context` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--sports_context))
+- `subscriber_badge` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--subscriber_badge))
 - `text` (String)
+- `text_highlights` (Attributes List) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--text_highlights))
+- `tombstone` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--tombstone))
 - `type` (String)
+- `unavailable_author_id` (String)
+- `unknown_counts` (List of String) Counts that X omitted, even when their values appear as zero.
+- `unknown_fields` (List of String) Fields that X omitted from this post.
+- `unmentioned_user_ids` (List of String)
 - `url` (String)
 - `view_count` (Number)
 - `view_state` (String)
@@ -462,8 +1109,11 @@ Read-Only:
 
 Read-Only:
 
+- `cover_media` (Map of String)
 - `cover_media_url` (String)
 - `id` (String)
+- `lifecycle_state` (Map of String)
+- `metadata` (Map of String)
 - `preview_text` (String)
 - `title` (String)
 
@@ -473,18 +1123,36 @@ Read-Only:
 
 Read-Only:
 
+- `account_based_in` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author--account_based_in))
+- `account_based_in_accurate` (Boolean)
+- `account_based_in_unavailable` (Boolean)
+- `advertiser_account_service_levels` (List of String)
+- `advertiser_account_type` (String)
+- `affiliate_username` (String)
 - `affiliates_highlighted_label` (Attributes) Organization affiliation label shown on an X profile. (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author--affiliates_highlighted_label))
 - `automated_by` (String)
+- `birthdate` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author--birthdate))
 - `business_account_affiliates_count` (Number)
+- `business_profile_state` (String)
 - `community_role` (String) Community role when returned by community member reads
+- `connected_via` (String)
+- `connected_via_accurate` (Boolean)
+- `contact_info` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author--contact_info))
 - `cover_picture` (String)
 - `created_at` (String)
 - `creator_subscriptions_count` (Number)
+- `default_profile` (Boolean)
+- `default_profile_image` (Boolean)
 - `description` (String)
+- `email` (String)
+- `fast_followers_count` (Number)
 - `favourites_count` (Number)
 - `followers` (Number)
 - `following` (Number)
+- `geo_enabled` (Boolean)
+- `grok_translated_bio` (Map of String)
 - `has_custom_timelines` (Boolean)
+- `has_extended_profile` (Boolean)
 - `has_graduated_access` (Boolean)
 - `has_hidden_subscriptions_on_profile` (Boolean)
 - `highlights_info` (Attributes) Profile highlight availability and count metadata. (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author--highlights_info))
@@ -493,44 +1161,131 @@ Read-Only:
 - `is_automated` (Boolean)
 - `is_blue_verified` (Boolean) Whether X shows a blue verification badge
 - `is_profile_translatable` (Boolean)
+- `is_translation_enabled` (Boolean)
 - `is_translator` (Boolean)
 - `is_verified` (Boolean) Whether X marks the profile as verified
+- `listed_count` (Number)
 - `location` (String)
 - `media_count` (Number)
 - `name` (String)
+- `normal_followers_count` (Number)
 - `parody_commentary_fan_label` (String)
 - `pinned_tweet_ids` (List of String)
 - `possibly_sensitive` (Boolean)
+- `professional` (Map of String)
 - `profile_banner_url` (String) Original X profile banner field when available
 - `profile_bio` (Map of String) Structured profile bio with entity annotations
 - `profile_description_language` (String)
 - `profile_image_shape` (String)
 - `profile_interstitial_type` (String)
 - `profile_picture` (String)
+- `profile_picture_original` (String)
 - `profile_sort_enabled` (Boolean)
 - `profile_translator_type` (String)
 - `protected` (Boolean) Whether the profile protects its posts
+- `redirects_to_username` (String)
+- `retweeted_at` (String)
 - `statuses_count` (Number)
+- `subscribers_count` (Number)
 - `super_follow_eligible` (Boolean)
+- `super_follows_user_profile_active` (Boolean)
+- `tip_jar` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author--tip_jar))
 - `unavailable` (Boolean)
 - `unavailable_reason` (String)
 - `url` (String)
 - `username` (String)
+- `username_changes` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author--username_changes))
+- `verification_reason` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author--verification_reason))
 - `verified` (Boolean)
 - `verified_type` (String)
 - `withheld_in_countries` (List of String)
+- `withheld_scope` (String)
+- `work_experience` (Attributes List) Work history on the public profile. (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author--work_experience))
+
+<a id="nestedatt--tweet--quoted_tweet--author--account_based_in"></a>
+### Nested Schema for `tweet.quoted_tweet.author.account_based_in`
+
+Read-Only:
+
+- `level` (String)
+- `observed_at` (String)
+- `value` (String)
+
 
 <a id="nestedatt--tweet--quoted_tweet--author--affiliates_highlighted_label"></a>
 ### Nested Schema for `tweet.quoted_tweet.author.affiliates_highlighted_label`
 
 Read-Only:
 
+- `auxiliary_labels` (Attributes List) Additional labels beside the affiliation. (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author--affiliates_highlighted_label--auxiliary_labels))
 - `badge_url` (String)
 - `description` (String)
+- `long_description` (Map of String)
 - `url` (String)
 - `url_type` (String)
 - `user_label_display_type` (String)
 - `user_label_type` (String)
+
+<a id="nestedatt--tweet--quoted_tweet--author--affiliates_highlighted_label--auxiliary_labels"></a>
+### Nested Schema for `tweet.quoted_tweet.author.affiliates_highlighted_label.auxiliary_labels`
+
+Read-Only:
+
+- `badge_url` (String)
+- `description` (String)
+- `url` (String)
+- `user_label_display_type` (String)
+- `user_label_type` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--author--birthdate"></a>
+### Nested Schema for `tweet.quoted_tweet.author.birthdate`
+
+Read-Only:
+
+- `day` (Number)
+- `month` (Number)
+- `year` (Number)
+
+
+<a id="nestedatt--tweet--quoted_tweet--author--contact_info"></a>
+### Nested Schema for `tweet.quoted_tweet.author.contact_info`
+
+Read-Only:
+
+- `emails` (Attributes List) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author--contact_info--emails))
+- `links` (Attributes List) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author--contact_info--links))
+- `phones` (Attributes List) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author--contact_info--phones))
+
+<a id="nestedatt--tweet--quoted_tweet--author--contact_info--emails"></a>
+### Nested Schema for `tweet.quoted_tweet.author.contact_info.emails`
+
+Read-Only:
+
+- `domain` (String)
+- `source` (String)
+- `value` (String)
+- `written_as` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--author--contact_info--links"></a>
+### Nested Schema for `tweet.quoted_tweet.author.contact_info.links`
+
+Read-Only:
+
+- `network` (String)
+- `source` (String)
+- `url` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--author--contact_info--phones"></a>
+### Nested Schema for `tweet.quoted_tweet.author.contact_info.phones`
+
+Read-Only:
+
+- `source` (String)
+- `value` (String)
+- `written_as` (String)
 
 
 <a id="nestedatt--tweet--quoted_tweet--author--highlights_info"></a>
@@ -549,8 +1304,101 @@ Read-Only:
 
 - `description` (String)
 - `is_identity_verified` (Boolean)
+- `override_verified_year` (Number) Verification year shown on the profile.
 - `verified_since_msec` (String)
 
+
+<a id="nestedatt--tweet--quoted_tweet--author--tip_jar"></a>
+### Nested Schema for `tweet.quoted_tweet.author.tip_jar`
+
+Read-Only:
+
+- `bandcamp_handle` (String)
+- `bitcoin_handle` (String)
+- `cash_app_handle` (String)
+- `ethereum_handle` (String)
+- `gofundme_handle` (String)
+- `is_enabled` (Boolean)
+- `patreon_handle` (String)
+- `pay_pal_handle` (String)
+- `venmo_handle` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--author--username_changes"></a>
+### Nested Schema for `tweet.quoted_tweet.author.username_changes`
+
+Read-Only:
+
+- `count` (Number)
+- `last_changed_at` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--author--verification_reason"></a>
+### Nested Schema for `tweet.quoted_tweet.author.verification_reason`
+
+Read-Only:
+
+- `entities` (Attributes List) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author--verification_reason--entities))
+- `text` (String)
+
+<a id="nestedatt--tweet--quoted_tweet--author--verification_reason--entities"></a>
+### Nested Schema for `tweet.quoted_tweet.author.verification_reason.entities`
+
+Read-Only:
+
+- `from_index` (Number)
+- `to_index` (Number)
+- `url` (String)
+- `url_type` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--author--work_experience"></a>
+### Nested Schema for `tweet.quoted_tweet.author.work_experience`
+
+Read-Only:
+
+- `company_image` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author--work_experience--company_image))
+- `company_name` (String)
+- `company_user` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--author--work_experience--company_user))
+- `description` (String)
+- `employment_type` (String)
+- `end_month` (Number)
+- `end_year` (Number)
+- `id` (String)
+- `location` (String)
+- `start_month` (Number)
+- `start_year` (Number)
+- `title` (String)
+
+<a id="nestedatt--tweet--quoted_tweet--author--work_experience--company_image"></a>
+### Nested Schema for `tweet.quoted_tweet.author.work_experience.company_image`
+
+Read-Only:
+
+- `media_id` (String)
+- `url` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--author--work_experience--company_user"></a>
+### Nested Schema for `tweet.quoted_tweet.author.work_experience.company_user`
+
+Read-Only:
+
+- `id` (String)
+- `name` (String)
+- `profile_picture` (String)
+- `profile_picture_original` (String)
+- `username` (String)
+- `verified_type` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--author_unavailable"></a>
+### Nested Schema for `tweet.quoted_tweet.author_unavailable`
+
+Read-Only:
+
+- `message` (String)
+- `reason` (String) Reason supplied by X.
 
 
 <a id="nestedatt--tweet--quoted_tweet--card"></a>
@@ -561,7 +1409,31 @@ Read-Only:
 - `binding_values` (Map of String)
 - `id` (String)
 - `name` (String)
+- `platform` (Map of String)
 - `url` (String)
+- `user_reference_errors` (Attributes List) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--card--user_reference_errors))
+- `user_references` (Dynamic)
+
+<a id="nestedatt--tweet--quoted_tweet--card--user_reference_errors"></a>
+### Nested Schema for `tweet.quoted_tweet.card.user_reference_errors`
+
+Read-Only:
+
+- `message` (String)
+- `reason` (String) Reason supplied by X.
+
+
+<a id="nestedatt--tweet--quoted_tweet--cashtag_attachments"></a>
+### Nested Schema for `tweet.quoted_tweet.cashtag_attachments`
+
+Read-Only:
+
+- `candle_size` (String)
+- `cashtag` (String)
+- `end_time` (String)
+- `size_variant` (Number)
+- `start_time` (String)
+- `timeframe` (String)
 
 
 <a id="nestedatt--tweet--quoted_tweet--community_note"></a>
@@ -571,11 +1443,22 @@ Read-Only:
 
 - `destination_url` (String)
 - `footer` (String)
+- `footer_icon_type` (String)
+- `icon_type` (String)
 - `id` (String)
+- `metadata` (Map of String)
 - `short_title` (String)
 - `subtitle` (String)
 - `title` (String)
 - `visual_style` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--community_unavailable"></a>
+### Nested Schema for `tweet.quoted_tweet.community_unavailable`
+
+Read-Only:
+
+- `reason` (String) Reason supplied by X.
 
 
 <a id="nestedatt--tweet--quoted_tweet--content_disclosure"></a>
@@ -603,6 +1486,27 @@ Read-Only:
 - `has_ai_generated_media` (Boolean) True when X labels the tweet as containing AI-generated media.
 
 
+<a id="nestedatt--tweet--quoted_tweet--conversation_control"></a>
+### Nested Schema for `tweet.quoted_tweet.conversation_control`
+
+Read-Only:
+
+- `allowed_country_codes` (List of String)
+- `invite_via_mention` (Boolean)
+- `mode` (String)
+- `owner_id` (String)
+- `owner_username` (String)
+- `policy` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--coordinates"></a>
+### Nested Schema for `tweet.quoted_tweet.coordinates`
+
+Read-Only:
+
+- `coordinates` (List of Number)
+- `type` (String)
+
 
 <a id="nestedatt--tweet--quoted_tweet--edit"></a>
 ### Nested Schema for `tweet.quoted_tweet.edit`
@@ -611,6 +1515,92 @@ Read-Only:
 
 - `edit_tweet_ids` (List of String)
 - `editable_until_msecs` (String)
+- `initial_tweet_id` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--exclusive_content"></a>
+### Nested Schema for `tweet.quoted_tweet.exclusive_content`
+
+Read-Only:
+
+- `creator_user_name` (String)
+- `subscribe_url` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--geo"></a>
+### Nested Schema for `tweet.quoted_tweet.geo`
+
+Read-Only:
+
+- `coordinates` (List of Number)
+- `type` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--interstitial"></a>
+### Nested Schema for `tweet.quoted_tweet.interstitial`
+
+Read-Only:
+
+- `display_type` (String)
+- `text` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--interstitial--text))
+
+<a id="nestedatt--tweet--quoted_tweet--interstitial--text"></a>
+### Nested Schema for `tweet.quoted_tweet.interstitial.text`
+
+Read-Only:
+
+- `entities` (Attributes List) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--interstitial--text--entities))
+- `rtl` (Boolean)
+- `text` (String)
+
+<a id="nestedatt--tweet--quoted_tweet--interstitial--text--entities"></a>
+### Nested Schema for `tweet.quoted_tweet.interstitial.text.entities`
+
+Read-Only:
+
+- `from_index` (Number)
+- `ref` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--interstitial--text--entities--ref))
+- `to_index` (Number)
+
+<a id="nestedatt--tweet--quoted_tweet--interstitial--text--entities--ref"></a>
+### Nested Schema for `tweet.quoted_tweet.interstitial.text.entities.ref`
+
+Read-Only:
+
+- `screen_name` (String)
+- `text` (String)
+- `type` (String)
+- `url` (String)
+- `url_type` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--limited_actions"></a>
+### Nested Schema for `tweet.quoted_tweet.limited_actions`
+
+Read-Only:
+
+- `action` (String)
+- `prompt` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--limited_actions--prompt))
+
+<a id="nestedatt--tweet--quoted_tweet--limited_actions--prompt"></a>
+### Nested Schema for `tweet.quoted_tweet.limited_actions.prompt`
+
+Read-Only:
+
+- `cta_type` (String)
+- `headline` (String)
+- `metadata` (Map of String)
+- `subtext` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--live_event_context"></a>
+### Nested Schema for `tweet.quoted_tweet.live_event_context`
+
+Read-Only:
+
+- `image_url` (String)
+- `title` (String)
+- `url` (String)
 
 
 <a id="nestedatt--tweet--quoted_tweet--media"></a>
@@ -618,25 +1608,41 @@ Read-Only:
 
 Read-Only:
 
+- `adult_content` (Boolean)
 - `allow_download` (Boolean) Whether X permits direct media download.
 - `alt_text` (String) Accessibility text supplied for the media.
 - `aspect_ratio` (List of Number) Video aspect ratio as width and height.
+- `availability_reason` (String)
 - `availability_status` (String) Media availability state reported by X.
+- `description` (String)
 - `display_url` (String) Display-friendly media URL reported by X.
 - `duration_millis` (Number) Video duration in milliseconds.
+- `edited_with_native_editor` (Boolean)
+- `embeddable` (Boolean)
 - `expanded_url` (String) Expanded X media URL.
 - `face_rects` (Map of List of Object) Face-aware crop rectangles grouped by media size.
 - `focus_rects` (Attributes List) Suggested image crops reported by X. (see [below for nested schema](#nestedatt--tweet--quoted_tweet--media--focus_rects))
+- `graphic_violence` (Boolean)
+- `grok_image_annotation` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--media--grok_image_annotation))
+- `grok_post_id` (String)
 - `height` (Number) Original media height.
 - `id` (String) X media entity ID.
 - `indices` (List of Number) Media entity offsets in the tweet text.
 - `media_key` (String) Stable X media key.
 - `media_url` (String) Media preview URL
 - `monetizable` (Boolean) Whether X reports the media as monetizable.
+- `other_sensitive_content` (Boolean)
 - `sizes` (Attributes Map) Named media renditions and resize modes. (see [below for nested schema](#nestedatt--tweet--quoted_tweet--media--sizes))
+- `source_status_id` (String)
+- `source_user` (String) Source profile as JSON. Use jsondecode to read its fields.
+- `source_user_id` (String)
+- `tags` (Attributes List) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--media--tags))
+- `title` (String)
 - `type` (String) Available values are "photo", "video" and "animated_gif".
 - `url` (String) X media link from the tweet
 - `video_variants` (Attributes List) Available video encodings, ordered as returned (see [below for nested schema](#nestedatt--tweet--quoted_tweet--media--video_variants))
+- `visit_site_url` (String)
+- `watch_now_url` (String)
 - `width` (Number) Original media width.
 
 <a id="nestedatt--tweet--quoted_tweet--media--focus_rects"></a>
@@ -650,6 +1656,15 @@ Read-Only:
 - `y` (Number)
 
 
+<a id="nestedatt--tweet--quoted_tweet--media--grok_image_annotation"></a>
+### Nested Schema for `tweet.quoted_tweet.media.grok_image_annotation`
+
+Read-Only:
+
+- `prompt` (String)
+- `upsampled_prompt` (String)
+
+
 <a id="nestedatt--tweet--quoted_tweet--media--sizes"></a>
 ### Nested Schema for `tweet.quoted_tweet.media.sizes`
 
@@ -658,6 +1673,17 @@ Read-Only:
 - `h` (Number)
 - `resize` (String)
 - `w` (Number)
+
+
+<a id="nestedatt--tweet--quoted_tweet--media--tags"></a>
+### Nested Schema for `tweet.quoted_tweet.media.tags`
+
+Read-Only:
+
+- `name` (String)
+- `screen_name` (String)
+- `type` (String)
+- `user_id` (String)
 
 
 <a id="nestedatt--tweet--quoted_tweet--media--video_variants"></a>
@@ -670,7 +1696,6 @@ Read-Only:
 - `url` (String)
 
 
-
 <a id="nestedatt--tweet--quoted_tweet--note_tweet"></a>
 ### Nested Schema for `tweet.quoted_tweet.note_tweet`
 
@@ -678,9 +1703,20 @@ Read-Only:
 
 - `entities` (Map of String)
 - `id` (String)
+- `inline_media` (Attributes List) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--note_tweet--inline_media))
 - `is_expandable` (Boolean)
+- `note_id` (String)
 - `richtext_tags` (Attributes List) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--note_tweet--richtext_tags))
 - `text` (String)
+
+<a id="nestedatt--tweet--quoted_tweet--note_tweet--inline_media"></a>
+### Nested Schema for `tweet.quoted_tweet.note_tweet.inline_media`
+
+Read-Only:
+
+- `index` (Number)
+- `media_id` (String)
+
 
 <a id="nestedatt--tweet--quoted_tweet--note_tweet--richtext_tags"></a>
 ### Nested Schema for `tweet.quoted_tweet.note_tweet.richtext_tags`
@@ -690,7 +1726,6 @@ Read-Only:
 - `from_index` (Number)
 - `to_index` (Number)
 - `types` (List of String)
-
 
 
 <a id="nestedatt--tweet--quoted_tweet--place"></a>
@@ -720,6 +1755,175 @@ Read-Only:
 - `retweet_count` (Number)
 
 
+<a id="nestedatt--tweet--quoted_tweet--quoted_tweet_permalink"></a>
+### Nested Schema for `tweet.quoted_tweet.quoted_tweet_permalink`
+
+Read-Only:
+
+- `display_url` (String)
+- `expanded_url` (String)
+- `url` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--quoted_tweet_unavailable"></a>
+### Nested Schema for `tweet.quoted_tweet.quoted_tweet_unavailable`
+
+Read-Only:
+
+- `reason` (String) Reason supplied by X.
+
+
+<a id="nestedatt--tweet--quoted_tweet--soft_intervention"></a>
+### Nested Schema for `tweet.quoted_tweet.soft_intervention`
+
+Read-Only:
+
+- `display_type` (String)
+- `engagement_nudge` (Boolean)
+- `text` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--soft_intervention--text))
+- `url` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--soft_intervention--url))
+
+<a id="nestedatt--tweet--quoted_tweet--soft_intervention--text"></a>
+### Nested Schema for `tweet.quoted_tweet.soft_intervention.text`
+
+Read-Only:
+
+- `entities` (Attributes List) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--soft_intervention--text--entities))
+- `rtl` (Boolean)
+- `text` (String)
+
+<a id="nestedatt--tweet--quoted_tweet--soft_intervention--text--entities"></a>
+### Nested Schema for `tweet.quoted_tweet.soft_intervention.text.entities`
+
+Read-Only:
+
+- `from_index` (Number)
+- `ref` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--soft_intervention--text--entities--ref))
+- `to_index` (Number)
+
+<a id="nestedatt--tweet--quoted_tweet--soft_intervention--text--entities--ref"></a>
+### Nested Schema for `tweet.quoted_tweet.soft_intervention.text.entities.ref`
+
+Read-Only:
+
+- `screen_name` (String)
+- `text` (String)
+- `type` (String)
+- `url` (String)
+- `url_type` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--soft_intervention--url"></a>
+### Nested Schema for `tweet.quoted_tweet.soft_intervention.url`
+
+Read-Only:
+
+- `url` (String)
+- `url_type` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--sports_context"></a>
+### Nested Schema for `tweet.quoted_tweet.sports_context`
+
+Read-Only:
+
+- `competitors` (Attributes List) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--sports_context--competitors))
+- `game_id` (String)
+- `league` (String)
+- `scheduled_at_ms` (Number)
+- `state` (String)
+- `status_text` (String)
+- `title` (String)
+- `url` (String)
+
+<a id="nestedatt--tweet--quoted_tweet--sports_context--competitors"></a>
+### Nested Schema for `tweet.quoted_tweet.sports_context.competitors`
+
+Read-Only:
+
+- `abbreviation` (String)
+- `color` (String)
+- `dark_logo_url` (String)
+- `is_active` (Boolean)
+- `is_winner` (Boolean)
+- `logo_url` (String)
+- `name` (String)
+- `score` (String)
+- `team_id` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--subscriber_badge"></a>
+### Nested Schema for `tweet.quoted_tweet.subscriber_badge`
+
+Read-Only:
+
+- `creator_id` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet--text_highlights"></a>
+### Nested Schema for `tweet.quoted_tweet.text_highlights`
+
+Read-Only:
+
+- `end_index` (Number)
+- `start_index` (Number)
+
+
+<a id="nestedatt--tweet--quoted_tweet--tombstone"></a>
+### Nested Schema for `tweet.quoted_tweet.tombstone`
+
+Read-Only:
+
+- `text` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--tombstone--text))
+- `type` (String)
+
+<a id="nestedatt--tweet--quoted_tweet--tombstone--text"></a>
+### Nested Schema for `tweet.quoted_tweet.tombstone.text`
+
+Read-Only:
+
+- `entities` (Attributes List) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--tombstone--text--entities))
+- `rtl` (Boolean)
+- `text` (String)
+
+<a id="nestedatt--tweet--quoted_tweet--tombstone--text--entities"></a>
+### Nested Schema for `tweet.quoted_tweet.tombstone.text.entities`
+
+Read-Only:
+
+- `from_index` (Number)
+- `ref` (Attributes) (see [below for nested schema](#nestedatt--tweet--quoted_tweet--tombstone--text--entities--ref))
+- `to_index` (Number)
+
+<a id="nestedatt--tweet--quoted_tweet--tombstone--text--entities--ref"></a>
+### Nested Schema for `tweet.quoted_tweet.tombstone.text.entities.ref`
+
+Read-Only:
+
+- `screen_name` (String)
+- `text` (String)
+- `type` (String)
+- `url` (String)
+- `url_type` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet_permalink"></a>
+### Nested Schema for `tweet.quoted_tweet_permalink`
+
+Read-Only:
+
+- `display_url` (String)
+- `expanded_url` (String)
+- `url` (String)
+
+
+<a id="nestedatt--tweet--quoted_tweet_unavailable"></a>
+### Nested Schema for `tweet.quoted_tweet_unavailable`
+
+Read-Only:
+
+- `reason` (String) Reason supplied by X.
+
 
 <a id="nestedatt--tweet--retweeted_tweet"></a>
 ### Nested Schema for `tweet.retweeted_tweet`
@@ -728,39 +1932,74 @@ Read-Only:
 
 - `article` (Attributes) Article metadata attached to a tweet. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--article))
 - `author` (Attributes) X user profile with bio, follower counts, and verification status. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author))
+- `author_unavailable` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author_unavailable))
 - `bookmark_count` (Number)
 - `card` (Attributes) Public card metadata attached to a tweet. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--card))
+- `cashtag_attachments` (Attributes List) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--cashtag_attachments))
+- `community_id` (String)
+- `community_name` (String)
 - `community_note` (Attributes) Community Note presentation metadata returned by X. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--community_note))
+- `community_unavailable` (Attributes) Why X omitted the community. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--community_unavailable))
 - `content_disclosure` (Attributes) Content disclosure metadata shown by X when a tweet is labeled as paid partnership content or AI-generated media. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--content_disclosure))
+- `conversation_control` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--conversation_control))
 - `conversation_id` (String)
+- `coordinates` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--coordinates))
 - `created_at` (String)
 - `display_text_range` (List of Number)
 - `edit` (Attributes) Edit history metadata returned by X. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--edit))
 - `entities` (Map of String)
+- `exclusive_content` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--exclusive_content))
+- `geo` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--geo))
+- `grok_share_attachment` (Map of String)
+- `grok_translated_post` (Map of String)
+- `has_community_notes` (Boolean)
 - `id` (String)
 - `in_reply_to_id` (String)
 - `in_reply_to_user_id` (String)
 - `in_reply_to_username` (String)
+- `interstitial` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--interstitial))
 - `is_limited_reply` (Boolean)
 - `is_note_tweet` (Boolean)
+- `is_pinned` (Boolean)
 - `is_quote_status` (Boolean)
 - `is_reply` (Boolean)
+- `is_retweet` (Boolean)
 - `is_translatable` (Boolean)
+- `jetfuel_attachment` (Map of String)
 - `lang` (String)
 - `like_count` (Number)
+- `limited_actions` (Attributes List) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--limited_actions))
+- `live_event_context` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--live_event_context))
 - `media` (Attributes List) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--media))
 - `note_tweet` (Attributes) Complete Note Tweet content and rich-text metadata. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--note_tweet))
+- `parent_tweet` (Dynamic) Parent post with its original API field names.
 - `place` (Attributes) Public place metadata attached to a tweet. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--place))
 - `possibly_sensitive` (Boolean)
+- `post_cta` (Map of String)
 - `previous_counts` (Attributes) Engagement counts retained from a prior tweet edit. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--previous_counts))
 - `quote_count` (Number)
 - `quoted_tweet` (Dynamic) Quoted or retweeted tweet context. Every object includes id, text, and engagement metrics. A zero metric can mean X did not report the count. Author, media, and conversation fields appear when available.
+- `quoted_tweet_id` (String)
+- `quoted_tweet_permalink` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--quoted_tweet_permalink))
+- `quoted_tweet_unavailable` (Attributes) Why X omitted the quoted post. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--quoted_tweet_unavailable))
+- `reaction_context` (Dynamic)
 - `reply_count` (Number)
 - `retweet_count` (Number)
+- `retweeted_at` (String)
 - `retweeted_tweet` (Dynamic) Quoted or retweeted tweet context. Every object includes id, text, and engagement metrics. A zero metric can mean X did not report the count. Author, media, and conversation fields appear when available.
+- `scopes` (Map of String)
+- `soft_intervention` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--soft_intervention))
 - `source` (String)
+- `sports_context` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--sports_context))
+- `subscriber_badge` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--subscriber_badge))
 - `text` (String)
+- `text_highlights` (Attributes List) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--text_highlights))
+- `tombstone` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--tombstone))
 - `type` (String)
+- `unavailable_author_id` (String)
+- `unknown_counts` (List of String) Counts that X omitted, even when their values appear as zero.
+- `unknown_fields` (List of String) Fields that X omitted from this post.
+- `unmentioned_user_ids` (List of String)
 - `url` (String)
 - `view_count` (Number)
 - `view_state` (String)
@@ -770,8 +2009,11 @@ Read-Only:
 
 Read-Only:
 
+- `cover_media` (Map of String)
 - `cover_media_url` (String)
 - `id` (String)
+- `lifecycle_state` (Map of String)
+- `metadata` (Map of String)
 - `preview_text` (String)
 - `title` (String)
 
@@ -781,18 +2023,36 @@ Read-Only:
 
 Read-Only:
 
+- `account_based_in` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author--account_based_in))
+- `account_based_in_accurate` (Boolean)
+- `account_based_in_unavailable` (Boolean)
+- `advertiser_account_service_levels` (List of String)
+- `advertiser_account_type` (String)
+- `affiliate_username` (String)
 - `affiliates_highlighted_label` (Attributes) Organization affiliation label shown on an X profile. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author--affiliates_highlighted_label))
 - `automated_by` (String)
+- `birthdate` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author--birthdate))
 - `business_account_affiliates_count` (Number)
+- `business_profile_state` (String)
 - `community_role` (String) Community role when returned by community member reads
+- `connected_via` (String)
+- `connected_via_accurate` (Boolean)
+- `contact_info` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author--contact_info))
 - `cover_picture` (String)
 - `created_at` (String)
 - `creator_subscriptions_count` (Number)
+- `default_profile` (Boolean)
+- `default_profile_image` (Boolean)
 - `description` (String)
+- `email` (String)
+- `fast_followers_count` (Number)
 - `favourites_count` (Number)
 - `followers` (Number)
 - `following` (Number)
+- `geo_enabled` (Boolean)
+- `grok_translated_bio` (Map of String)
 - `has_custom_timelines` (Boolean)
+- `has_extended_profile` (Boolean)
 - `has_graduated_access` (Boolean)
 - `has_hidden_subscriptions_on_profile` (Boolean)
 - `highlights_info` (Attributes) Profile highlight availability and count metadata. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author--highlights_info))
@@ -801,44 +2061,131 @@ Read-Only:
 - `is_automated` (Boolean)
 - `is_blue_verified` (Boolean) Whether X shows a blue verification badge
 - `is_profile_translatable` (Boolean)
+- `is_translation_enabled` (Boolean)
 - `is_translator` (Boolean)
 - `is_verified` (Boolean) Whether X marks the profile as verified
+- `listed_count` (Number)
 - `location` (String)
 - `media_count` (Number)
 - `name` (String)
+- `normal_followers_count` (Number)
 - `parody_commentary_fan_label` (String)
 - `pinned_tweet_ids` (List of String)
 - `possibly_sensitive` (Boolean)
+- `professional` (Map of String)
 - `profile_banner_url` (String) Original X profile banner field when available
 - `profile_bio` (Map of String) Structured profile bio with entity annotations
 - `profile_description_language` (String)
 - `profile_image_shape` (String)
 - `profile_interstitial_type` (String)
 - `profile_picture` (String)
+- `profile_picture_original` (String)
 - `profile_sort_enabled` (Boolean)
 - `profile_translator_type` (String)
 - `protected` (Boolean) Whether the profile protects its posts
+- `redirects_to_username` (String)
+- `retweeted_at` (String)
 - `statuses_count` (Number)
+- `subscribers_count` (Number)
 - `super_follow_eligible` (Boolean)
+- `super_follows_user_profile_active` (Boolean)
+- `tip_jar` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author--tip_jar))
 - `unavailable` (Boolean)
 - `unavailable_reason` (String)
 - `url` (String)
 - `username` (String)
+- `username_changes` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author--username_changes))
+- `verification_reason` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author--verification_reason))
 - `verified` (Boolean)
 - `verified_type` (String)
 - `withheld_in_countries` (List of String)
+- `withheld_scope` (String)
+- `work_experience` (Attributes List) Work history on the public profile. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author--work_experience))
+
+<a id="nestedatt--tweet--retweeted_tweet--author--account_based_in"></a>
+### Nested Schema for `tweet.retweeted_tweet.author.account_based_in`
+
+Read-Only:
+
+- `level` (String)
+- `observed_at` (String)
+- `value` (String)
+
 
 <a id="nestedatt--tweet--retweeted_tweet--author--affiliates_highlighted_label"></a>
 ### Nested Schema for `tweet.retweeted_tweet.author.affiliates_highlighted_label`
 
 Read-Only:
 
+- `auxiliary_labels` (Attributes List) Additional labels beside the affiliation. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author--affiliates_highlighted_label--auxiliary_labels))
 - `badge_url` (String)
 - `description` (String)
+- `long_description` (Map of String)
 - `url` (String)
 - `url_type` (String)
 - `user_label_display_type` (String)
 - `user_label_type` (String)
+
+<a id="nestedatt--tweet--retweeted_tweet--author--affiliates_highlighted_label--auxiliary_labels"></a>
+### Nested Schema for `tweet.retweeted_tweet.author.affiliates_highlighted_label.auxiliary_labels`
+
+Read-Only:
+
+- `badge_url` (String)
+- `description` (String)
+- `url` (String)
+- `user_label_display_type` (String)
+- `user_label_type` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--author--birthdate"></a>
+### Nested Schema for `tweet.retweeted_tweet.author.birthdate`
+
+Read-Only:
+
+- `day` (Number)
+- `month` (Number)
+- `year` (Number)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--author--contact_info"></a>
+### Nested Schema for `tweet.retweeted_tweet.author.contact_info`
+
+Read-Only:
+
+- `emails` (Attributes List) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author--contact_info--emails))
+- `links` (Attributes List) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author--contact_info--links))
+- `phones` (Attributes List) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author--contact_info--phones))
+
+<a id="nestedatt--tweet--retweeted_tweet--author--contact_info--emails"></a>
+### Nested Schema for `tweet.retweeted_tweet.author.contact_info.emails`
+
+Read-Only:
+
+- `domain` (String)
+- `source` (String)
+- `value` (String)
+- `written_as` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--author--contact_info--links"></a>
+### Nested Schema for `tweet.retweeted_tweet.author.contact_info.links`
+
+Read-Only:
+
+- `network` (String)
+- `source` (String)
+- `url` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--author--contact_info--phones"></a>
+### Nested Schema for `tweet.retweeted_tweet.author.contact_info.phones`
+
+Read-Only:
+
+- `source` (String)
+- `value` (String)
+- `written_as` (String)
 
 
 <a id="nestedatt--tweet--retweeted_tweet--author--highlights_info"></a>
@@ -857,8 +2204,101 @@ Read-Only:
 
 - `description` (String)
 - `is_identity_verified` (Boolean)
+- `override_verified_year` (Number) Verification year shown on the profile.
 - `verified_since_msec` (String)
 
+
+<a id="nestedatt--tweet--retweeted_tweet--author--tip_jar"></a>
+### Nested Schema for `tweet.retweeted_tweet.author.tip_jar`
+
+Read-Only:
+
+- `bandcamp_handle` (String)
+- `bitcoin_handle` (String)
+- `cash_app_handle` (String)
+- `ethereum_handle` (String)
+- `gofundme_handle` (String)
+- `is_enabled` (Boolean)
+- `patreon_handle` (String)
+- `pay_pal_handle` (String)
+- `venmo_handle` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--author--username_changes"></a>
+### Nested Schema for `tweet.retweeted_tweet.author.username_changes`
+
+Read-Only:
+
+- `count` (Number)
+- `last_changed_at` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--author--verification_reason"></a>
+### Nested Schema for `tweet.retweeted_tweet.author.verification_reason`
+
+Read-Only:
+
+- `entities` (Attributes List) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author--verification_reason--entities))
+- `text` (String)
+
+<a id="nestedatt--tweet--retweeted_tweet--author--verification_reason--entities"></a>
+### Nested Schema for `tweet.retweeted_tweet.author.verification_reason.entities`
+
+Read-Only:
+
+- `from_index` (Number)
+- `to_index` (Number)
+- `url` (String)
+- `url_type` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--author--work_experience"></a>
+### Nested Schema for `tweet.retweeted_tweet.author.work_experience`
+
+Read-Only:
+
+- `company_image` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author--work_experience--company_image))
+- `company_name` (String)
+- `company_user` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--author--work_experience--company_user))
+- `description` (String)
+- `employment_type` (String)
+- `end_month` (Number)
+- `end_year` (Number)
+- `id` (String)
+- `location` (String)
+- `start_month` (Number)
+- `start_year` (Number)
+- `title` (String)
+
+<a id="nestedatt--tweet--retweeted_tweet--author--work_experience--company_image"></a>
+### Nested Schema for `tweet.retweeted_tweet.author.work_experience.company_image`
+
+Read-Only:
+
+- `media_id` (String)
+- `url` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--author--work_experience--company_user"></a>
+### Nested Schema for `tweet.retweeted_tweet.author.work_experience.company_user`
+
+Read-Only:
+
+- `id` (String)
+- `name` (String)
+- `profile_picture` (String)
+- `profile_picture_original` (String)
+- `username` (String)
+- `verified_type` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--author_unavailable"></a>
+### Nested Schema for `tweet.retweeted_tweet.author_unavailable`
+
+Read-Only:
+
+- `message` (String)
+- `reason` (String) Reason supplied by X.
 
 
 <a id="nestedatt--tweet--retweeted_tweet--card"></a>
@@ -869,7 +2309,31 @@ Read-Only:
 - `binding_values` (Map of String)
 - `id` (String)
 - `name` (String)
+- `platform` (Map of String)
 - `url` (String)
+- `user_reference_errors` (Attributes List) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--card--user_reference_errors))
+- `user_references` (Dynamic)
+
+<a id="nestedatt--tweet--retweeted_tweet--card--user_reference_errors"></a>
+### Nested Schema for `tweet.retweeted_tweet.card.user_reference_errors`
+
+Read-Only:
+
+- `message` (String)
+- `reason` (String) Reason supplied by X.
+
+
+<a id="nestedatt--tweet--retweeted_tweet--cashtag_attachments"></a>
+### Nested Schema for `tweet.retweeted_tweet.cashtag_attachments`
+
+Read-Only:
+
+- `candle_size` (String)
+- `cashtag` (String)
+- `end_time` (String)
+- `size_variant` (Number)
+- `start_time` (String)
+- `timeframe` (String)
 
 
 <a id="nestedatt--tweet--retweeted_tweet--community_note"></a>
@@ -879,11 +2343,22 @@ Read-Only:
 
 - `destination_url` (String)
 - `footer` (String)
+- `footer_icon_type` (String)
+- `icon_type` (String)
 - `id` (String)
+- `metadata` (Map of String)
 - `short_title` (String)
 - `subtitle` (String)
 - `title` (String)
 - `visual_style` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--community_unavailable"></a>
+### Nested Schema for `tweet.retweeted_tweet.community_unavailable`
+
+Read-Only:
+
+- `reason` (String) Reason supplied by X.
 
 
 <a id="nestedatt--tweet--retweeted_tweet--content_disclosure"></a>
@@ -911,6 +2386,27 @@ Read-Only:
 - `has_ai_generated_media` (Boolean) True when X labels the tweet as containing AI-generated media.
 
 
+<a id="nestedatt--tweet--retweeted_tweet--conversation_control"></a>
+### Nested Schema for `tweet.retweeted_tweet.conversation_control`
+
+Read-Only:
+
+- `allowed_country_codes` (List of String)
+- `invite_via_mention` (Boolean)
+- `mode` (String)
+- `owner_id` (String)
+- `owner_username` (String)
+- `policy` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--coordinates"></a>
+### Nested Schema for `tweet.retweeted_tweet.coordinates`
+
+Read-Only:
+
+- `coordinates` (List of Number)
+- `type` (String)
+
 
 <a id="nestedatt--tweet--retweeted_tweet--edit"></a>
 ### Nested Schema for `tweet.retweeted_tweet.edit`
@@ -919,6 +2415,92 @@ Read-Only:
 
 - `edit_tweet_ids` (List of String)
 - `editable_until_msecs` (String)
+- `initial_tweet_id` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--exclusive_content"></a>
+### Nested Schema for `tweet.retweeted_tweet.exclusive_content`
+
+Read-Only:
+
+- `creator_user_name` (String)
+- `subscribe_url` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--geo"></a>
+### Nested Schema for `tweet.retweeted_tweet.geo`
+
+Read-Only:
+
+- `coordinates` (List of Number)
+- `type` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--interstitial"></a>
+### Nested Schema for `tweet.retweeted_tweet.interstitial`
+
+Read-Only:
+
+- `display_type` (String)
+- `text` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--interstitial--text))
+
+<a id="nestedatt--tweet--retweeted_tweet--interstitial--text"></a>
+### Nested Schema for `tweet.retweeted_tweet.interstitial.text`
+
+Read-Only:
+
+- `entities` (Attributes List) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--interstitial--text--entities))
+- `rtl` (Boolean)
+- `text` (String)
+
+<a id="nestedatt--tweet--retweeted_tweet--interstitial--text--entities"></a>
+### Nested Schema for `tweet.retweeted_tweet.interstitial.text.entities`
+
+Read-Only:
+
+- `from_index` (Number)
+- `ref` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--interstitial--text--entities--ref))
+- `to_index` (Number)
+
+<a id="nestedatt--tweet--retweeted_tweet--interstitial--text--entities--ref"></a>
+### Nested Schema for `tweet.retweeted_tweet.interstitial.text.entities.ref`
+
+Read-Only:
+
+- `screen_name` (String)
+- `text` (String)
+- `type` (String)
+- `url` (String)
+- `url_type` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--limited_actions"></a>
+### Nested Schema for `tweet.retweeted_tweet.limited_actions`
+
+Read-Only:
+
+- `action` (String)
+- `prompt` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--limited_actions--prompt))
+
+<a id="nestedatt--tweet--retweeted_tweet--limited_actions--prompt"></a>
+### Nested Schema for `tweet.retweeted_tweet.limited_actions.prompt`
+
+Read-Only:
+
+- `cta_type` (String)
+- `headline` (String)
+- `metadata` (Map of String)
+- `subtext` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--live_event_context"></a>
+### Nested Schema for `tweet.retweeted_tweet.live_event_context`
+
+Read-Only:
+
+- `image_url` (String)
+- `title` (String)
+- `url` (String)
 
 
 <a id="nestedatt--tweet--retweeted_tweet--media"></a>
@@ -926,25 +2508,41 @@ Read-Only:
 
 Read-Only:
 
+- `adult_content` (Boolean)
 - `allow_download` (Boolean) Whether X permits direct media download.
 - `alt_text` (String) Accessibility text supplied for the media.
 - `aspect_ratio` (List of Number) Video aspect ratio as width and height.
+- `availability_reason` (String)
 - `availability_status` (String) Media availability state reported by X.
+- `description` (String)
 - `display_url` (String) Display-friendly media URL reported by X.
 - `duration_millis` (Number) Video duration in milliseconds.
+- `edited_with_native_editor` (Boolean)
+- `embeddable` (Boolean)
 - `expanded_url` (String) Expanded X media URL.
 - `face_rects` (Map of List of Object) Face-aware crop rectangles grouped by media size.
 - `focus_rects` (Attributes List) Suggested image crops reported by X. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--media--focus_rects))
+- `graphic_violence` (Boolean)
+- `grok_image_annotation` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--media--grok_image_annotation))
+- `grok_post_id` (String)
 - `height` (Number) Original media height.
 - `id` (String) X media entity ID.
 - `indices` (List of Number) Media entity offsets in the tweet text.
 - `media_key` (String) Stable X media key.
 - `media_url` (String) Media preview URL
 - `monetizable` (Boolean) Whether X reports the media as monetizable.
+- `other_sensitive_content` (Boolean)
 - `sizes` (Attributes Map) Named media renditions and resize modes. (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--media--sizes))
+- `source_status_id` (String)
+- `source_user` (String) Source profile as JSON. Use jsondecode to read its fields.
+- `source_user_id` (String)
+- `tags` (Attributes List) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--media--tags))
+- `title` (String)
 - `type` (String) Available values are "photo", "video" and "animated_gif".
 - `url` (String) X media link from the tweet
 - `video_variants` (Attributes List) Available video encodings, ordered as returned (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--media--video_variants))
+- `visit_site_url` (String)
+- `watch_now_url` (String)
 - `width` (Number) Original media width.
 
 <a id="nestedatt--tweet--retweeted_tweet--media--focus_rects"></a>
@@ -958,6 +2556,15 @@ Read-Only:
 - `y` (Number)
 
 
+<a id="nestedatt--tweet--retweeted_tweet--media--grok_image_annotation"></a>
+### Nested Schema for `tweet.retweeted_tweet.media.grok_image_annotation`
+
+Read-Only:
+
+- `prompt` (String)
+- `upsampled_prompt` (String)
+
+
 <a id="nestedatt--tweet--retweeted_tweet--media--sizes"></a>
 ### Nested Schema for `tweet.retweeted_tweet.media.sizes`
 
@@ -966,6 +2573,17 @@ Read-Only:
 - `h` (Number)
 - `resize` (String)
 - `w` (Number)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--media--tags"></a>
+### Nested Schema for `tweet.retweeted_tweet.media.tags`
+
+Read-Only:
+
+- `name` (String)
+- `screen_name` (String)
+- `type` (String)
+- `user_id` (String)
 
 
 <a id="nestedatt--tweet--retweeted_tweet--media--video_variants"></a>
@@ -978,7 +2596,6 @@ Read-Only:
 - `url` (String)
 
 
-
 <a id="nestedatt--tweet--retweeted_tweet--note_tweet"></a>
 ### Nested Schema for `tweet.retweeted_tweet.note_tweet`
 
@@ -986,9 +2603,20 @@ Read-Only:
 
 - `entities` (Map of String)
 - `id` (String)
+- `inline_media` (Attributes List) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--note_tweet--inline_media))
 - `is_expandable` (Boolean)
+- `note_id` (String)
 - `richtext_tags` (Attributes List) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--note_tweet--richtext_tags))
 - `text` (String)
+
+<a id="nestedatt--tweet--retweeted_tweet--note_tweet--inline_media"></a>
+### Nested Schema for `tweet.retweeted_tweet.note_tweet.inline_media`
+
+Read-Only:
+
+- `index` (Number)
+- `media_id` (String)
+
 
 <a id="nestedatt--tweet--retweeted_tweet--note_tweet--richtext_tags"></a>
 ### Nested Schema for `tweet.retweeted_tweet.note_tweet.richtext_tags`
@@ -998,7 +2626,6 @@ Read-Only:
 - `from_index` (Number)
 - `to_index` (Number)
 - `types` (List of String)
-
 
 
 <a id="nestedatt--tweet--retweeted_tweet--place"></a>
@@ -1026,3 +2653,289 @@ Read-Only:
 - `quote_count` (Number)
 - `reply_count` (Number)
 - `retweet_count` (Number)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--quoted_tweet_permalink"></a>
+### Nested Schema for `tweet.retweeted_tweet.quoted_tweet_permalink`
+
+Read-Only:
+
+- `display_url` (String)
+- `expanded_url` (String)
+- `url` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--quoted_tweet_unavailable"></a>
+### Nested Schema for `tweet.retweeted_tweet.quoted_tweet_unavailable`
+
+Read-Only:
+
+- `reason` (String) Reason supplied by X.
+
+
+<a id="nestedatt--tweet--retweeted_tweet--soft_intervention"></a>
+### Nested Schema for `tweet.retweeted_tweet.soft_intervention`
+
+Read-Only:
+
+- `display_type` (String)
+- `engagement_nudge` (Boolean)
+- `text` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--soft_intervention--text))
+- `url` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--soft_intervention--url))
+
+<a id="nestedatt--tweet--retweeted_tweet--soft_intervention--text"></a>
+### Nested Schema for `tweet.retweeted_tweet.soft_intervention.text`
+
+Read-Only:
+
+- `entities` (Attributes List) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--soft_intervention--text--entities))
+- `rtl` (Boolean)
+- `text` (String)
+
+<a id="nestedatt--tweet--retweeted_tweet--soft_intervention--text--entities"></a>
+### Nested Schema for `tweet.retweeted_tweet.soft_intervention.text.entities`
+
+Read-Only:
+
+- `from_index` (Number)
+- `ref` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--soft_intervention--text--entities--ref))
+- `to_index` (Number)
+
+<a id="nestedatt--tweet--retweeted_tweet--soft_intervention--text--entities--ref"></a>
+### Nested Schema for `tweet.retweeted_tweet.soft_intervention.text.entities.ref`
+
+Read-Only:
+
+- `screen_name` (String)
+- `text` (String)
+- `type` (String)
+- `url` (String)
+- `url_type` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--soft_intervention--url"></a>
+### Nested Schema for `tweet.retweeted_tweet.soft_intervention.url`
+
+Read-Only:
+
+- `url` (String)
+- `url_type` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--sports_context"></a>
+### Nested Schema for `tweet.retweeted_tweet.sports_context`
+
+Read-Only:
+
+- `competitors` (Attributes List) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--sports_context--competitors))
+- `game_id` (String)
+- `league` (String)
+- `scheduled_at_ms` (Number)
+- `state` (String)
+- `status_text` (String)
+- `title` (String)
+- `url` (String)
+
+<a id="nestedatt--tweet--retweeted_tweet--sports_context--competitors"></a>
+### Nested Schema for `tweet.retweeted_tweet.sports_context.competitors`
+
+Read-Only:
+
+- `abbreviation` (String)
+- `color` (String)
+- `dark_logo_url` (String)
+- `is_active` (Boolean)
+- `is_winner` (Boolean)
+- `logo_url` (String)
+- `name` (String)
+- `score` (String)
+- `team_id` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--subscriber_badge"></a>
+### Nested Schema for `tweet.retweeted_tweet.subscriber_badge`
+
+Read-Only:
+
+- `creator_id` (String)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--text_highlights"></a>
+### Nested Schema for `tweet.retweeted_tweet.text_highlights`
+
+Read-Only:
+
+- `end_index` (Number)
+- `start_index` (Number)
+
+
+<a id="nestedatt--tweet--retweeted_tweet--tombstone"></a>
+### Nested Schema for `tweet.retweeted_tweet.tombstone`
+
+Read-Only:
+
+- `text` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--tombstone--text))
+- `type` (String)
+
+<a id="nestedatt--tweet--retweeted_tweet--tombstone--text"></a>
+### Nested Schema for `tweet.retweeted_tweet.tombstone.text`
+
+Read-Only:
+
+- `entities` (Attributes List) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--tombstone--text--entities))
+- `rtl` (Boolean)
+- `text` (String)
+
+<a id="nestedatt--tweet--retweeted_tweet--tombstone--text--entities"></a>
+### Nested Schema for `tweet.retweeted_tweet.tombstone.text.entities`
+
+Read-Only:
+
+- `from_index` (Number)
+- `ref` (Attributes) (see [below for nested schema](#nestedatt--tweet--retweeted_tweet--tombstone--text--entities--ref))
+- `to_index` (Number)
+
+<a id="nestedatt--tweet--retweeted_tweet--tombstone--text--entities--ref"></a>
+### Nested Schema for `tweet.retweeted_tweet.tombstone.text.entities.ref`
+
+Read-Only:
+
+- `screen_name` (String)
+- `text` (String)
+- `type` (String)
+- `url` (String)
+- `url_type` (String)
+
+
+<a id="nestedatt--tweet--soft_intervention"></a>
+### Nested Schema for `tweet.soft_intervention`
+
+Read-Only:
+
+- `display_type` (String)
+- `engagement_nudge` (Boolean)
+- `text` (Attributes) (see [below for nested schema](#nestedatt--tweet--soft_intervention--text))
+- `url` (Attributes) (see [below for nested schema](#nestedatt--tweet--soft_intervention--url))
+
+<a id="nestedatt--tweet--soft_intervention--text"></a>
+### Nested Schema for `tweet.soft_intervention.text`
+
+Read-Only:
+
+- `entities` (Attributes List) (see [below for nested schema](#nestedatt--tweet--soft_intervention--text--entities))
+- `rtl` (Boolean)
+- `text` (String)
+
+<a id="nestedatt--tweet--soft_intervention--text--entities"></a>
+### Nested Schema for `tweet.soft_intervention.text.entities`
+
+Read-Only:
+
+- `from_index` (Number)
+- `ref` (Attributes) (see [below for nested schema](#nestedatt--tweet--soft_intervention--text--entities--ref))
+- `to_index` (Number)
+
+<a id="nestedatt--tweet--soft_intervention--text--entities--ref"></a>
+### Nested Schema for `tweet.soft_intervention.text.entities.ref`
+
+Read-Only:
+
+- `screen_name` (String)
+- `text` (String)
+- `type` (String)
+- `url` (String)
+- `url_type` (String)
+
+
+<a id="nestedatt--tweet--soft_intervention--url"></a>
+### Nested Schema for `tweet.soft_intervention.url`
+
+Read-Only:
+
+- `url` (String)
+- `url_type` (String)
+
+
+<a id="nestedatt--tweet--sports_context"></a>
+### Nested Schema for `tweet.sports_context`
+
+Read-Only:
+
+- `competitors` (Attributes List) (see [below for nested schema](#nestedatt--tweet--sports_context--competitors))
+- `game_id` (String)
+- `league` (String)
+- `scheduled_at_ms` (Number)
+- `state` (String)
+- `status_text` (String)
+- `title` (String)
+- `url` (String)
+
+<a id="nestedatt--tweet--sports_context--competitors"></a>
+### Nested Schema for `tweet.sports_context.competitors`
+
+Read-Only:
+
+- `abbreviation` (String)
+- `color` (String)
+- `dark_logo_url` (String)
+- `is_active` (Boolean)
+- `is_winner` (Boolean)
+- `logo_url` (String)
+- `name` (String)
+- `score` (String)
+- `team_id` (String)
+
+
+<a id="nestedatt--tweet--subscriber_badge"></a>
+### Nested Schema for `tweet.subscriber_badge`
+
+Read-Only:
+
+- `creator_id` (String)
+
+
+<a id="nestedatt--tweet--text_highlights"></a>
+### Nested Schema for `tweet.text_highlights`
+
+Read-Only:
+
+- `end_index` (Number)
+- `start_index` (Number)
+
+
+<a id="nestedatt--tweet--tombstone"></a>
+### Nested Schema for `tweet.tombstone`
+
+Read-Only:
+
+- `text` (Attributes) (see [below for nested schema](#nestedatt--tweet--tombstone--text))
+- `type` (String)
+
+<a id="nestedatt--tweet--tombstone--text"></a>
+### Nested Schema for `tweet.tombstone.text`
+
+Read-Only:
+
+- `entities` (Attributes List) (see [below for nested schema](#nestedatt--tweet--tombstone--text--entities))
+- `rtl` (Boolean)
+- `text` (String)
+
+<a id="nestedatt--tweet--tombstone--text--entities"></a>
+### Nested Schema for `tweet.tombstone.text.entities`
+
+Read-Only:
+
+- `from_index` (Number)
+- `ref` (Attributes) (see [below for nested schema](#nestedatt--tweet--tombstone--text--entities--ref))
+- `to_index` (Number)
+
+<a id="nestedatt--tweet--tombstone--text--entities--ref"></a>
+### Nested Schema for `tweet.tombstone.text.entities.ref`
+
+Read-Only:
+
+- `screen_name` (String)
+- `text` (String)
+- `type` (String)
+- `url` (String)
+- `url_type` (String)

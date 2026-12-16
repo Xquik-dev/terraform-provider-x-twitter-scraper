@@ -28,11 +28,17 @@ Available values are "post.reply.new", "post.quote.new", "post.likes.changed", "
 
 ### Read-Only
 
+- `author_affiliate` (Attributes) Organization badge beside the author. (see [below for nested schema](#nestedatt--author_affiliate))
+- `author_avatar_url` (String) Public profile image of the author.
 - `author_id` (String) Permanent X user ID of the post's author.
 - `author_name` (String)
 - `author_username` (String)
+- `author_verified` (String) Verification badge on the author profile.
+- `baseline` (Attributes) Counts when tracking began. (see [below for nested schema](#nestedatt--baseline))
 - `created_at` (String)
 - `id` (String) The ID of this resource.
+- `media` (Attributes List) Media in the order X displays it. (see [below for nested schema](#nestedatt--media))
+- `metrics` (Attributes) Current counts and changes since tracking began. (see [below for nested schema](#nestedatt--metrics))
 - `next_billing_at` (String) Next hourly credit charge time for this post monitor.
 - `paused_at` (String) When Xquik paused this post monitor.
 - `paused_reason` (String) Why Xquik paused this post monitor, such as insufficient_credits or x_post_deleted.
@@ -40,3 +46,101 @@ Available values are "post.reply.new", "post.quote.new", "post.likes.changed", "
 - `post_url` (String)
 - `posted_at` (String)
 - `text` (String) Text of the newest version Xquik read.
+
+<a id="nestedatt--author_affiliate"></a>
+### Nested Schema for `author_affiliate`
+
+Read-Only:
+
+- `badge_url` (String)
+- `description` (String)
+- `url` (String)
+
+
+<a id="nestedatt--baseline"></a>
+### Nested Schema for `baseline`
+
+Read-Only:
+
+- `at` (String)
+- `bookmarks` (Number)
+- `likes` (Number)
+- `quotes` (Number)
+- `replies` (Number)
+- `retweets` (Number)
+- `views` (Number)
+
+
+<a id="nestedatt--media"></a>
+### Nested Schema for `media`
+
+Read-Only:
+
+- `kind` (String)
+- `url` (String)
+
+
+<a id="nestedatt--metrics"></a>
+### Nested Schema for `metrics`
+
+Read-Only:
+
+- `bookmarks` (Attributes) (see [below for nested schema](#nestedatt--metrics--bookmarks))
+- `likes` (Attributes) (see [below for nested schema](#nestedatt--metrics--likes))
+- `quotes` (Attributes) (see [below for nested schema](#nestedatt--metrics--quotes))
+- `replies` (Attributes) (see [below for nested schema](#nestedatt--metrics--replies))
+- `retweets` (Attributes) (see [below for nested schema](#nestedatt--metrics--retweets))
+- `views` (Attributes) (see [below for nested schema](#nestedatt--metrics--views))
+
+<a id="nestedatt--metrics--bookmarks"></a>
+### Nested Schema for `metrics.bookmarks`
+
+Read-Only:
+
+- `current` (Number)
+- `gain` (Number)
+
+
+<a id="nestedatt--metrics--likes"></a>
+### Nested Schema for `metrics.likes`
+
+Read-Only:
+
+- `current` (Number)
+- `gain` (Number)
+
+
+<a id="nestedatt--metrics--quotes"></a>
+### Nested Schema for `metrics.quotes`
+
+Read-Only:
+
+- `current` (Number)
+- `gain` (Number)
+
+
+<a id="nestedatt--metrics--replies"></a>
+### Nested Schema for `metrics.replies`
+
+Read-Only:
+
+- `current` (Number)
+- `gain` (Number)
+
+
+<a id="nestedatt--metrics--retweets"></a>
+### Nested Schema for `metrics.retweets`
+
+Read-Only:
+
+- `current` (Number)
+- `gain` (Number)
+
+
+<a id="nestedatt--metrics--views"></a>
+### Nested Schema for `metrics.views`
+
+Read-Only:
+
+- `current` (Number)
+- `gain` (Number)

@@ -1,0 +1,10 @@
+{
+  "id": "12",
+  "username": "example",
+  "name": "Launch",
+  "isActive": false,
+  "eventTypes": [
+    "tweet.new"
+  ],
+  "pausedReason": "x_account_protected"
+}

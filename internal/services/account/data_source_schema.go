@@ -20,6 +20,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 	return schema.Schema{
 		MarkdownDescription: "Account info and settings",
 		Attributes: map[string]schema.Attribute{
+			"subscription": schema.SingleNestedAttribute{Description: "Current subscription status and billing period.", Computed: true, CustomType: customfield.NewNestedObjectType[SubscriptionModel](ctx), Attributes: subscriptionAttributes()},
 			"monitors_allowed": schema.Int64Attribute{
 				Description:        "Deprecated. Monitor slots are unlimited, so this is always Number.MAX_SAFE_INTEGER.",
 				Computed:           true,
@@ -43,6 +44,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				Computed:   true,
 				CustomType: customfield.NewNestedObjectType[AccountCreditInfoDataSourceModel](ctx),
 				Attributes: map[string]schema.Attribute{
+					"auto_topup_stopped": schema.BoolAttribute{Description: "Whether automatic top-ups have stopped.", Computed: true},
 					"auto_topup_amount_dollars": schema.Float64Attribute{
 						Description: "Dollar amount charged when automatic top-up runs.",
 						Computed:    true,
@@ -112,4 +114,13 @@ func (d *AccountDataSource) Schema(ctx context.Context, req datasource.SchemaReq
 
 func (d *AccountDataSource) ConfigValidators(_ context.Context) []datasource.ConfigValidator {
 	return []datasource.ConfigValidator{}
+}
+
+func subscriptionAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"current_period_end":   schema.StringAttribute{Computed: true},
+		"current_period_start": schema.StringAttribute{Computed: true},
+		"status":               schema.StringAttribute{Computed: true},
+		"tier":                 schema.StringAttribute{Computed: true},
+	}
 }

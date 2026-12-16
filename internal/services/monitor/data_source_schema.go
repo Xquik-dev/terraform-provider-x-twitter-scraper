@@ -24,6 +24,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 	return schema.Schema{
 		MarkdownDescription: "X account monitoring with 1-second checks",
 		Attributes: map[string]schema.Attribute{
+			"name": schema.StringAttribute{Description: "Label that events carry as monitorName.", Computed: true},
 			"id": schema.StringAttribute{
 				Required: true,
 			},
@@ -45,10 +46,10 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				CustomType:  timetypes.RFC3339Type{},
 			},
 			"paused_reason": schema.StringAttribute{
-				Description: "Why Xquik automatically paused this monitor.\nThe only available value is \"x_user_not_found\".",
+				Description: "Why Xquik automatically paused this monitor.\nAvailable values are \"insufficient_credits\", \"x_account_protected\" and \"x_user_not_found\".",
 				Computed:    true,
 				Validators: []validator.String{
-					stringvalidator.OneOfCaseInsensitive("x_user_not_found"),
+					stringvalidator.OneOf("insufficient_credits", "x_account_protected", "x_user_not_found"),
 				},
 			},
 			"username": schema.StringAttribute{

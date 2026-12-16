@@ -14,6 +14,9 @@
         "entities": {
           "urls": []
         }
+      },
+      "communityUnavailable": {
+        "reason": "Deleted"
       }
     },
     "retweeted_tweet": {
@@ -29,6 +32,45 @@
           "urls": []
         }
       }
+    },
+    "communityUnavailable": {
+      "reason": "Suspended"
+    },
+    "parentTweet": {
+      "communityUnavailable": {
+        "reason": "Private"
+      }
+    },
+    "isRetweet": true,
+    "unknownCounts": [
+      "likeCount"
+    ],
+    "media": [
+      {
+        "otherSensitiveContent": false,
+        "tags": [
+          {
+            "user_id": "12"
+          }
+        ]
+      }
+    ]
+  },
+  "author": {
+    "workExperience": [
+      {
+        "companyName": "Example"
+      }
+    ],
+    "affiliatesHighlightedLabel": {
+      "auxiliaryLabels": [
+        {
+          "description": "Automated"
+        }
+      ]
+    },
+    "identityVerification": {
+      "overrideVerifiedYear": 2020
     }
   }
 }

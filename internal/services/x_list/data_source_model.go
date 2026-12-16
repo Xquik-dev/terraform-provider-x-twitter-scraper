@@ -166,6 +166,7 @@ type XListListOwnerDataSourceModel struct {
 	VerifiedType                    types.String                                                                      `tfsdk:"verified_type" json:"verifiedType" api:"computed"`
 	WithheldInCountries             customfield.List[types.String]                                                    `tfsdk:"withheld_in_countries" json:"withheldInCountries" api:"computed"`
 	WithheldScope                   types.String                                                                      `tfsdk:"withheld_scope" json:"withheldScope" api:"computed"`
+	WorkExperience                  customfield.NestedObjectList[UserWorkExperienceEntryModel]                        `tfsdk:"work_experience" json:"workExperience" api:"computed"`
 }
 
 type XListListOwnerAccountBasedInDataSourceModel struct {
@@ -175,13 +176,14 @@ type XListListOwnerAccountBasedInDataSourceModel struct {
 }
 
 type XListListOwnerAffiliatesHighlightedLabelDataSourceModel struct {
-	BadgeURL             types.String                          `tfsdk:"badge_url" json:"badgeUrl" api:"computed"`
-	Description          types.String                          `tfsdk:"description" json:"description" api:"computed"`
-	LongDescription      customfield.Map[jsontypes.Normalized] `tfsdk:"long_description" json:"longDescription" api:"computed"`
-	URL                  types.String                          `tfsdk:"url" json:"url" api:"computed"`
-	URLType              types.String                          `tfsdk:"url_type" json:"urlType" api:"computed"`
-	UserLabelDisplayType types.String                          `tfsdk:"user_label_display_type" json:"userLabelDisplayType" api:"computed"`
-	UserLabelType        types.String                          `tfsdk:"user_label_type" json:"userLabelType" api:"computed"`
+	BadgeURL             types.String                                          `tfsdk:"badge_url" json:"badgeUrl" api:"computed"`
+	Description          types.String                                          `tfsdk:"description" json:"description" api:"computed"`
+	LongDescription      customfield.Map[jsontypes.Normalized]                 `tfsdk:"long_description" json:"longDescription" api:"computed"`
+	URL                  types.String                                          `tfsdk:"url" json:"url" api:"computed"`
+	URLType              types.String                                          `tfsdk:"url_type" json:"urlType" api:"computed"`
+	UserLabelDisplayType types.String                                          `tfsdk:"user_label_display_type" json:"userLabelDisplayType" api:"computed"`
+	UserLabelType        types.String                                          `tfsdk:"user_label_type" json:"userLabelType" api:"computed"`
+	AuxiliaryLabels      customfield.NestedObjectList[UserAuxiliaryLabelModel] `tfsdk:"auxiliary_labels" json:"auxiliaryLabels" api:"computed"`
 }
 
 type XListListOwnerBirthdateDataSourceModel struct {
@@ -221,9 +223,10 @@ type XListListOwnerHighlightsInfoDataSourceModel struct {
 }
 
 type XListListOwnerIdentityVerificationDataSourceModel struct {
-	Description        types.String `tfsdk:"description" json:"description" api:"computed"`
-	IsIdentityVerified types.Bool   `tfsdk:"is_identity_verified" json:"isIdentityVerified" api:"computed"`
-	VerifiedSinceMsec  types.String `tfsdk:"verified_since_msec" json:"verifiedSinceMsec" api:"computed"`
+	Description          types.String `tfsdk:"description" json:"description" api:"computed"`
+	IsIdentityVerified   types.Bool   `tfsdk:"is_identity_verified" json:"isIdentityVerified" api:"computed"`
+	VerifiedSinceMsec    types.String `tfsdk:"verified_since_msec" json:"verifiedSinceMsec" api:"computed"`
+	OverrideVerifiedYear types.Int64  `tfsdk:"override_verified_year" json:"overrideVerifiedYear" api:"computed"`
 }
 
 type XListListOwnerTipJarDataSourceModel struct {
@@ -253,4 +256,41 @@ type XListListOwnerVerificationReasonEntitiesDataSourceModel struct {
 	ToIndex   types.Int64  `tfsdk:"to_index" json:"toIndex" api:"computed"`
 	URL       types.String `tfsdk:"url" json:"url" api:"computed"`
 	URLType   types.String `tfsdk:"url_type" json:"urlType" api:"computed"`
+}
+
+type UserWorkExperienceCompanyImageModel struct {
+	MediaID types.String `tfsdk:"media_id" json:"mediaId" api:"computed"`
+	URL     types.String `tfsdk:"url" json:"url" api:"computed"`
+}
+
+type UserWorkExperienceCompanyUserModel struct {
+	ID                     types.String `tfsdk:"id" json:"id" api:"computed"`
+	Name                   types.String `tfsdk:"name" json:"name" api:"computed"`
+	ProfilePicture         types.String `tfsdk:"profile_picture" json:"profilePicture" api:"computed"`
+	ProfilePictureOriginal types.String `tfsdk:"profile_picture_original" json:"profilePictureOriginal" api:"computed"`
+	Username               types.String `tfsdk:"username" json:"username" api:"computed"`
+	VerifiedType           types.String `tfsdk:"verified_type" json:"verifiedType" api:"computed"`
+}
+
+type UserWorkExperienceEntryModel struct {
+	CompanyImage   customfield.NestedObject[UserWorkExperienceCompanyImageModel] `tfsdk:"company_image" json:"companyImage" api:"computed"`
+	CompanyName    types.String                                                  `tfsdk:"company_name" json:"companyName" api:"computed"`
+	CompanyUser    customfield.NestedObject[UserWorkExperienceCompanyUserModel]  `tfsdk:"company_user" json:"companyUser" api:"computed"`
+	Description    types.String                                                  `tfsdk:"description" json:"description" api:"computed"`
+	EmploymentType types.String                                                  `tfsdk:"employment_type" json:"employmentType" api:"computed"`
+	EndMonth       types.Int64                                                   `tfsdk:"end_month" json:"endMonth" api:"computed"`
+	EndYear        types.Int64                                                   `tfsdk:"end_year" json:"endYear" api:"computed"`
+	ID             types.String                                                  `tfsdk:"id" json:"id" api:"computed"`
+	Location       types.String                                                  `tfsdk:"location" json:"location" api:"computed"`
+	StartMonth     types.Int64                                                   `tfsdk:"start_month" json:"startMonth" api:"computed"`
+	StartYear      types.Int64                                                   `tfsdk:"start_year" json:"startYear" api:"computed"`
+	Title          types.String                                                  `tfsdk:"title" json:"title" api:"computed"`
+}
+
+type UserAuxiliaryLabelModel struct {
+	BadgeURL             types.String `tfsdk:"badge_url" json:"badgeUrl" api:"computed"`
+	Description          types.String `tfsdk:"description" json:"description" api:"computed"`
+	URL                  types.String `tfsdk:"url" json:"url" api:"computed"`
+	UserLabelDisplayType types.String `tfsdk:"user_label_display_type" json:"userLabelDisplayType" api:"computed"`
+	UserLabelType        types.String `tfsdk:"user_label_type" json:"userLabelType" api:"computed"`
 }
