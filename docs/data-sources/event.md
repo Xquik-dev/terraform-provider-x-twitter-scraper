@@ -3,12 +3,12 @@
 page_title: "x-twitter-scraper_event Data Source - X Twitter Scraper"
 subcategory: ""
 description: |-
-  Activity events from monitored accounts
+  Read an event from an account, keyword or post monitor.
 ---
 
 # x-twitter-scraper_event (Data Source)
 
-Activity events from monitored accounts
+Read an event from an account, keyword or post monitor.
 
 
 
@@ -17,10 +17,19 @@ Activity events from monitored accounts
 
 ### Read-Only
 
+- `author_id` (String) Permanent X user ID of the monitored post’s author.
+- `author_username` (String) Current username of the monitored post’s author.
 - `data` (Map of String)
 - `id` (String) The ID of this resource.
+- `keyword_monitor_id` (String) ID of the keyword monitor.
 - `monitor_id` (String)
+- `monitor_name` (String) Label when Xquik created the event. Renaming a monitor leaves earlier labels intact.
+- `monitor_type` (String) The source monitor watches an account, a keyword query or a post.
 - `occurred_at` (String)
+- `post_id` (String) ID of the monitored post.
+- `post_url` (String) Link to the monitored post.
+- `query` (String) Search query that matched the post.
 - `type` (String) Available values are "tweet.new", "tweet.reply", "tweet.retweet", "tweet.quote", "tweet.media", "tweet.link", "tweet.poll", "tweet.mention", "tweet.hashtag", "tweet.longform", "profile.avatar.changed", "profile.banner.changed", "profile.name.changed", "profile.username.changed", "profile.bio.changed", "profile.location.changed", "profile.url.changed", "profile.verified.changed", "profile.protected.changed", "profile.pinned_tweet.changed", "profile.unavailable.changed", "tweet.deleted", "broadcast.started", "space.started", "following.added", "following.removed", "follower.added", "follower.removed", "profile.followers.changed", "profile.following.changed", "post.reply.new", "post.quote.new", "post.likes.changed", "post.retweets.changed", "post.replies.changed", "post.quotes.changed", "post.bookmarks.changed", "post.views.changed", "post.edited" and "post.deleted".
 - `username` (String)
 - `x_event_id` (String)
+- `x_user_id` (String) Permanent X user ID of the monitored account.

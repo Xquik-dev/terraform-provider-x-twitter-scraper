@@ -6,13 +6,12 @@ package monitorpost
 
 import (
 	"context"
-	"fmt"
 	"regexp"
 	"strings"
-	"unicode/utf16"
 
 	"github.com/Xquik-dev/terraform-provider-x-twitter-scraper/internal/apienum"
 	"github.com/Xquik-dev/terraform-provider-x-twitter-scraper/internal/customfield"
+	"github.com/Xquik-dev/terraform-provider-x-twitter-scraper/internal/customvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -51,10 +50,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 			"name": schema.StringAttribute{
 				Description: "Your own label for the post monitor. Its events carry it as monitorName. Use 1 to 80 characters with single spaces between words.",
 				Optional:    true,
-				Validators: []validator.String{
-					utf16LengthBetween{min: 1, max: 80},
-					stringvalidator.RegexMatches(singleSpacedWords, "must separate words with 1 plain space and have no other whitespace"),
-				},
+				Validators:  customvalidator.MonitorText(80),
 			},
 			"event_types": schema.ListAttribute{
 				Description: "Post event types to send. Without it, a monitor sends new replies, new quotes, like & retweet changes, edits & deletion.\n" + apienum.Describe(apienum.PostEventType),
@@ -132,8 +128,6 @@ func (r *MonitorPostResource) ConfigValidators(_ context.Context) []resource.Con
 	return []resource.ConfigValidator{}
 }
 
-var singleSpacedWords = regexp.MustCompile(`^[^\t-\r\p{Z}\x{feff}]+(?: [^\t-\r\p{Z}\x{feff}]+)*$`)
-
 var postStatusID = regexp.MustCompile(`^(\d+)$|/status(?:es)?/(\d+)(?:[/?#]|$)`)
 
 func requiresReplaceForAnotherPost(ctx context.Context, req planmodifier.StringRequest, resp *stringplanmodifier.RequiresReplaceIfFuncResponse) {
@@ -141,25 +135,4 @@ func requiresReplaceForAnotherPost(ctx context.Context, req planmodifier.StringR
 	resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("post_id"), &postID)...)
 	match := postStatusID.FindStringSubmatch(strings.TrimSpace(req.PlanValue.ValueString()))
 	resp.RequiresReplace = match == nil || match[1]+match[2] != postID.ValueString()
-}
-
-type utf16LengthBetween struct {
-	min, max int
-}
-
-func (v utf16LengthBetween) Description(context.Context) string {
-	return fmt.Sprintf("must have %d to %d characters, where an emoji counts as 2", v.min, v.max)
-}
-
-func (v utf16LengthBetween) MarkdownDescription(ctx context.Context) string {
-	return v.Description(ctx)
-}
-
-func (v utf16LengthBetween) ValidateString(ctx context.Context, req validator.StringRequest, resp *validator.StringResponse) {
-	if req.ConfigValue.IsNull() || req.ConfigValue.IsUnknown() {
-		return
-	}
-	if length := len(utf16.Encode([]rune(req.ConfigValue.ValueString()))); length < v.min || length > v.max {
-		resp.Diagnostics.AddAttributeError(req.Path, "Invalid name length", fmt.Sprintf("Use %d to %d characters, and count each emoji as 2. This name has %d.", v.min, v.max, length))
-	}
 }

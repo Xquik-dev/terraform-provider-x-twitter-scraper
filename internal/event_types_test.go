@@ -11,8 +11,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Xquik-dev/terraform-provider-x-twitter-scraper/internal/apienum"
 	"github.com/Xquik-dev/terraform-provider-x-twitter-scraper/internal/services/event"
 	"github.com/Xquik-dev/terraform-provider-x-twitter-scraper/internal/services/monitor"
+	"github.com/Xquik-dev/terraform-provider-x-twitter-scraper/internal/services/monitor_keyword"
 	"github.com/Xquik-dev/terraform-provider-x-twitter-scraper/internal/services/monitor_post"
 	"github.com/Xquik-dev/terraform-provider-x-twitter-scraper/internal/services/webhook"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
@@ -63,9 +65,11 @@ func validates(ctx context.Context, t *testing.T, attribute describedAttribute) 
 func TestEventTypeAttributesTakeEveryAPIEventType(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
-	account := []string{
+	keyword := []string{
 		"tweet.new", "tweet.reply", "tweet.retweet", "tweet.quote", "tweet.media",
 		"tweet.link", "tweet.poll", "tweet.mention", "tweet.hashtag", "tweet.longform",
+	}
+	accountOnly := []string{
 		"profile.avatar.changed", "profile.banner.changed", "profile.name.changed",
 		"profile.username.changed", "profile.bio.changed", "profile.location.changed",
 		"profile.url.changed", "profile.verified.changed", "profile.protected.changed",
@@ -74,17 +78,21 @@ func TestEventTypeAttributesTakeEveryAPIEventType(t *testing.T) {
 		"following.removed", "follower.added", "follower.removed",
 		"profile.followers.changed", "profile.following.changed",
 	}
+	account := slices.Concat(keyword, accountOnly)
 	post := []string{
 		"post.reply.new", "post.quote.new", "post.likes.changed", "post.retweets.changed",
 		"post.replies.changed", "post.quotes.changed", "post.bookmarks.changed",
 		"post.views.changed", "post.edited", "post.deleted",
 	}
+	invalidKeyword := slices.Concat(accountOnly, post, []string{"TWEET.NEW"})
 	for _, test := range []struct {
 		name      string
 		attribute describedAttribute
 		takes     []string
 		refuses   []string
 	}{
+		{"monitor_keyword resource", monitorkeyword.ResourceSchema(ctx).Attributes["event_types"], keyword, invalidKeyword},
+		{"monitor_keyword data source", monitorkeyword.DataSourceSchema(ctx).Attributes["event_types"], keyword, invalidKeyword},
 		{"monitor resource", monitor.ResourceSchema(ctx).Attributes["event_types"], account, []string{"follower.gained", "post.reply.new"}},
 		{"monitor data source", monitor.DataSourceSchema(ctx).Attributes["event_types"], account, []string{"follower.gained", "post.reply.new"}},
 		{"webhook resource", webhook.ResourceSchema(ctx).Attributes["event_types"], slices.Concat(account, post), []string{"follower.gained", "follower.lost"}},
@@ -113,5 +121,44 @@ func TestEventTypeAttributesTakeEveryAPIEventType(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestKeywordMonitorLimits(t *testing.T) {
+	t.Parallel()
+	ctx := t.Context()
+	attributes := monitorkeyword.ResourceSchema(ctx).Attributes
+	for name, limit := range map[string]int{"name": 80, "query": 512} {
+		valid := validates(ctx, t, attributes[name])
+		if valid("") || valid("  ") || valid(strings.Repeat("🚀", limit/2+1)) || !valid("x") || !valid(strings.Repeat("x", limit)) || valid(strings.Repeat("x", limit+1)) {
+			t.Errorf("%s must take between 1 and %d characters", name, limit)
+		}
+	}
+	attribute, ok := attributes["event_types"].(interface{ ListValidators() []validator.List })
+	if !ok {
+		t.Fatal("event_types must have list validators")
+	}
+	for _, test := range []struct {
+		events []string
+		valid  bool
+	}{
+		{nil, false},
+		{[]string{"tweet.new"}, true},
+		{[]string{"tweet.new", "tweet.new"}, false},
+		{apienum.KeywordEventType, true},
+		{slices.Concat(apienum.KeywordEventType, []string{"tweet.new"}), false},
+	} {
+		events := make([]attr.Value, len(test.events))
+		for i, name := range test.events {
+			events[i] = types.StringValue(name)
+		}
+		req := validator.ListRequest{Path: path.Root("event_types"), ConfigValue: types.ListValueMust(types.StringType, events)}
+		var resp validator.ListResponse
+		for _, check := range attribute.ListValidators() {
+			check.ValidateList(ctx, req, &resp)
+		}
+		if resp.Diagnostics.HasError() == test.valid {
+			t.Errorf("wrong validation result for %q", test.events)
+		}
 	}
 }

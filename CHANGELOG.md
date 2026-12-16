@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+* The `event` data source returns the monitor label and type, account ID, keyword query and monitor ID, and the monitored post and author details when present.
+* The `monitor_keyword` resource and data source expose the label and pause details. Remove `name` from the configuration to clear the label.
+* Keyword monitors accept the ten supported tweet events. Terraform flags profile events, duplicate events and invalid query or label lengths before sending a request.
+* Terraform rejects `is_active = false` on new keyword monitors because the API always starts them active. You can still pause existing monitors.
+* Builds require Go 1.27.5 and use `golang.org/x/net` 0.64.0 to fix eight audit findings.
+
 ## 0.10.0 (2026-11-18)
 
 [Full changelog from v0.9.0 to v0.10.0](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper/compare/v0.9.0...v0.10.0)

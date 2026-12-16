@@ -15,6 +15,9 @@ type MonitorKeywordDataSourceModel struct {
 	CreatedAt     timetypes.RFC3339              `tfsdk:"created_at" json:"createdAt" api:"computed" format:"date-time"`
 	IsActive      types.Bool                     `tfsdk:"is_active" json:"isActive" api:"computed"`
 	NextBillingAt timetypes.RFC3339              `tfsdk:"next_billing_at" json:"nextBillingAt" api:"computed" format:"date-time"`
+	Name          types.String                   `tfsdk:"name" json:"name" api:"computed"`
+	PausedAt      timetypes.RFC3339              `tfsdk:"paused_at" json:"pausedAt" api:"computed" format:"date-time"`
+	PausedReason  types.String                   `tfsdk:"paused_reason" json:"pausedReason" api:"computed"`
 	Query         types.String                   `tfsdk:"query" json:"query" api:"computed"`
 	EventTypes    customfield.List[types.String] `tfsdk:"event_types" json:"eventTypes" api:"computed"`
 }

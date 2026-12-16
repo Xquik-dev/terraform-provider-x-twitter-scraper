@@ -1,0 +1,13 @@
+{
+  "monitorType": "post",
+  "monitorName": "Launch",
+  "postId": "42",
+  "postUrl": "https://x.com/example/status/42",
+  "authorId": "123",
+  "authorUsername": "example",
+  "type": "post.reply.new",
+  "id": "9",
+  "monitorId": "21",
+  "occurredAt": "2026-01-01T12:00:00Z",
+  "data": {}
+}
