@@ -38,6 +38,33 @@ func TestDataSourcesReadTheSpecExamples(t *testing.T) {
 		fixture  string
 		want     map[string]stateWant
 	}{
+		{"x-twitter-scraper_event", "9", "/api/v1/events/9", "event_post.json", map[string]stateWant{
+			"monitor_type":    wantText("post"),
+			"monitor_name":    wantText("Launch"),
+			"post_id":         wantText("42"),
+			"post_url":        wantText("https://x.com/example/status/42"),
+			"author_id":       wantText("123"),
+			"author_username": wantText("example"),
+			"x_user_id":       wantNull{},
+		}},
+		{"x-twitter-scraper_event", "9", "/api/v1/events/9", "event_account.json", map[string]stateWant{
+			"x_user_id":    wantText("321"),
+			"monitor_type": wantText("account"),
+			"author_id":    wantNull{},
+			"post_url":     wantNull{},
+		}},
+		{"x-twitter-scraper_event", "9", "/api/v1/events/9", "event_keyword.json", map[string]stateWant{
+			"keyword_monitor_id": wantText("21"),
+			"query":              wantText("launch"),
+			"monitor_type":       wantText("keyword"),
+			"monitor_name":       wantNull{},
+		}},
+		{"x-twitter-scraper_monitor_keyword", "21", "/api/v1/monitors/keywords/21", "monitor_keyword_paused.json", map[string]stateWant{
+			"name":          wantText("Launch"),
+			"paused_at":     wantText("2026-01-01T13:00:00Z"),
+			"paused_reason": wantText("insufficient_credits"),
+			"event_types.0": wantText("tweet.link"),
+		}},
 		{"x-twitter-scraper_x_list", "4143408", "/api/v1/x/lists/4143408", "x_list.json", map[string]stateWant{
 			"id":                    wantText("4143408"),
 			"list.id":               wantText("4143408"),

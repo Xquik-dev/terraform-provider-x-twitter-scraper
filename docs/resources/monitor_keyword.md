@@ -3,12 +3,12 @@
 page_title: "x-twitter-scraper_monitor_keyword Resource - X Twitter Scraper"
 subcategory: ""
 description: |-
-  X account monitoring with 1-second checks
+  Watch public posts that match an X search query.
 ---
 
 # x-twitter-scraper_monitor_keyword (Resource)
 
-X account monitoring with 1-second checks
+Watch public posts that match an X search query.
 
 
 
@@ -17,15 +17,18 @@ X account monitoring with 1-second checks
 
 ### Required
 
-- `event_types` (List of String) Array of event types to subscribe to.
-- `query` (String) X search query to monitor. Whitespace is normalized.
+- `event_types` (List of String) Choose 1 to 10 distinct keyword events. Available values are "tweet.new", "tweet.quote", "tweet.reply", "tweet.retweet", "tweet.media", "tweet.link", "tweet.poll", "tweet.mention", "tweet.hashtag" and "tweet.longform".
+- `query` (String) X search query. Use 1 to 512 characters with single spaces between words.
 
 ### Optional
 
-- `is_active` (Boolean)
+- `is_active` (Boolean) New keyword monitors start active. Set this to false to pause an existing monitor or true to resume it.
+- `name` (String) Label that appears on new events from this monitor. Use 1 to 80 characters with single spaces between words. Remove the label to clear it.
 
 ### Read-Only
 
 - `created_at` (String)
 - `id` (String) The ID of this resource.
 - `next_billing_at` (String) Next hourly credit charge time for this keyword query monitor.
+- `paused_at` (String) When Xquik paused this monitor.
+- `paused_reason` (String) Xquik reports insufficient_credits when the balance cannot cover the next hour.

@@ -39,6 +39,19 @@ var EventType = []string{
 	"profile.following.changed",
 }
 
+var KeywordEventType = []string{
+	"tweet.new",
+	"tweet.quote",
+	"tweet.reply",
+	"tweet.retweet",
+	"tweet.media",
+	"tweet.link",
+	"tweet.poll",
+	"tweet.mention",
+	"tweet.hashtag",
+	"tweet.longform",
+}
+
 var PostEventType = []string{
 	"post.reply.new",
 	"post.quote.new",
@@ -53,6 +66,7 @@ var PostEventType = []string{
 }
 
 var Spec = map[string][]string{
-	"EventType":     EventType,
-	"PostEventType": PostEventType,
+	"EventType":        EventType,
+	"KeywordEventType": KeywordEventType,
+	"PostEventType":    PostEventType,
 }

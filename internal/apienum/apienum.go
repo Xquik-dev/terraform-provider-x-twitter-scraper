@@ -6,7 +6,7 @@
 // against, and describes their values for the Terraform Registry docs.
 package apienum
 
-//go:generate go run ../../cmd/api-enums EventType PostEventType
+//go:generate go run ../../cmd/api-enums EventType KeywordEventType PostEventType
 
 import (
 	"strconv"

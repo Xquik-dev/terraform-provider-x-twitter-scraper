@@ -1,0 +1,13 @@
+{
+  "id": "21",
+  "query": "launch",
+  "name": "Launch",
+  "isActive": false,
+  "eventTypes": [
+    "tweet.link"
+  ],
+  "createdAt": "2026-01-01T12:00:00Z",
+  "nextBillingAt": "2026-01-01T13:00:00Z",
+  "pausedAt": "2026-01-01T13:00:00Z",
+  "pausedReason": "insufficient_credits"
+}

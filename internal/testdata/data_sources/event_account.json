@@ -1,0 +1,10 @@
+{
+  "monitorType": "account",
+  "xUserId": "321",
+  "username": "test",
+  "type": "tweet.new",
+  "id": "9",
+  "monitorId": "21",
+  "occurredAt": "2026-01-01T12:00:00Z",
+  "data": {}
+}
