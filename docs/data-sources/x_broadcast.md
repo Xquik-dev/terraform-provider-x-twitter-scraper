@@ -133,6 +133,7 @@ Read-Only:
 - `verified_type` (String)
 - `withheld_in_countries` (List of String)
 - `withheld_scope` (String) Whether X withholds a post or user
+- `work_experience` (Attributes List) Work history on the public profile. (see [below for nested schema](#nestedatt--broadcast--creator--work_experience))
 
 <a id="nestedatt--broadcast--creator--account_based_in"></a>
 ### Nested Schema for `broadcast.creator.account_based_in`
@@ -149,11 +150,23 @@ Read-Only:
 
 Read-Only:
 
+- `auxiliary_labels` (Attributes List) Additional labels beside the affiliation. (see [below for nested schema](#nestedatt--broadcast--creator--affiliates_highlighted_label--auxiliary_labels))
 - `badge_url` (String)
 - `description` (String)
 - `long_description` (Map of String) Public text, ranges, references, and mention data.
 - `url` (String)
 - `url_type` (String)
+- `user_label_display_type` (String)
+- `user_label_type` (String)
+
+<a id="nestedatt--broadcast--creator--affiliates_highlighted_label--auxiliary_labels"></a>
+### Nested Schema for `broadcast.creator.affiliates_highlighted_label.auxiliary_labels`
+
+Read-Only:
+
+- `badge_url` (String)
+- `description` (String)
+- `url` (String)
 - `user_label_display_type` (String)
 - `user_label_type` (String)
 
@@ -211,7 +224,6 @@ Available values are "bio", "name", "location" and "url".
 - `written_as` (String) The account's own spelling of the number.
 
 
-
 <a id="nestedatt--broadcast--creator--highlights_info"></a>
 ### Nested Schema for `broadcast.creator.highlights_info`
 
@@ -228,6 +240,7 @@ Read-Only:
 
 - `description` (String)
 - `is_identity_verified` (Boolean) Whether the owner verified their ID with X.
+- `override_verified_year` (Number) Verification year shown on the profile.
 - `verified_since_msec` (String) When X verified the account, in milliseconds since 1970, as text.
 
 
@@ -275,6 +288,44 @@ Read-Only:
 - `url_type` (String)
 
 
+<a id="nestedatt--broadcast--creator--work_experience"></a>
+### Nested Schema for `broadcast.creator.work_experience`
+
+Read-Only:
+
+- `company_image` (Attributes) (see [below for nested schema](#nestedatt--broadcast--creator--work_experience--company_image))
+- `company_name` (String)
+- `company_user` (Attributes) (see [below for nested schema](#nestedatt--broadcast--creator--work_experience--company_user))
+- `description` (String)
+- `employment_type` (String)
+- `end_month` (Number)
+- `end_year` (Number)
+- `id` (String)
+- `location` (String)
+- `start_month` (Number)
+- `start_year` (Number)
+- `title` (String)
+
+<a id="nestedatt--broadcast--creator--work_experience--company_image"></a>
+### Nested Schema for `broadcast.creator.work_experience.company_image`
+
+Read-Only:
+
+- `media_id` (String)
+- `url` (String)
+
+
+<a id="nestedatt--broadcast--creator--work_experience--company_user"></a>
+### Nested Schema for `broadcast.creator.work_experience.company_user`
+
+Read-Only:
+
+- `id` (String)
+- `name` (String)
+- `profile_picture` (String)
+- `profile_picture_original` (String)
+- `username` (String)
+- `verified_type` (String)
 
 
 <a id="nestedatt--broadcast--periscope_user"></a>

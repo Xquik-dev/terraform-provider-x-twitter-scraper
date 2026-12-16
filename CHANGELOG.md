@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+* `account` shows subscription status, billing dates and whether automatic top-ups stopped.
+* `monitor` accepts account labels and reports all 3 pause reasons. New account monitors start active.
+* `monitor_post` returns the author's badge, media, baseline counts and changes since tracking began.
+* `x_tweet` includes community details, missing counts, parent posts, media and author fields.
+* Profile lookups show work history, affiliation labels and the verification year.
+
 * The `event` data source returns the monitor label and type, account ID, keyword query and monitor ID, and the monitored post and author details when present.
 * The `monitor_keyword` resource and data source expose the label and pause details. Remove `name` from the configuration to clear the label.
 * Keyword monitors accept the ten supported tweet events. Terraform flags profile events, duplicate events and invalid query or label lengths before sending a request.

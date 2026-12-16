@@ -22,6 +22,7 @@ Account info and settings
 - `monitors_allowed` (Number, Deprecated) Deprecated. Monitor slots are unlimited, so this is always Number.MAX_SAFE_INTEGER.
 - `monitors_used` (Number)
 - `plan` (String) Available values are "active" and "inactive".
+- `subscription` (Attributes) Current subscription status and billing period. (see [below for nested schema](#nestedatt--subscription))
 - `x_username` (String) Linked X username, omitted when no X account is connected.
 
 <a id="nestedatt--credit_info"></a>
@@ -31,6 +32,7 @@ Read-Only:
 
 - `auto_topup_amount_dollars` (Number) Dollar amount charged when automatic top-up runs.
 - `auto_topup_enabled` (Boolean)
+- `auto_topup_stopped` (Boolean) Whether automatic top-ups have stopped.
 - `auto_topup_threshold` (String) Bigint string threshold that triggers automatic top-up when enabled.
 - `balance` (String) Bigint string to preserve precision above Number.MAX_SAFE_INTEGER.
 - `lifetime_purchased` (String) Total purchased credits as a bigint string.
@@ -49,3 +51,14 @@ Read-Only:
 - `events_included` (Boolean) Webhook and event deliveries are included in monitor billing.
 - `instant_check_interval_seconds` (Number) Active monitors check every 1 second.
 - `unlimited_slots` (Boolean) Monitor slot count is unlimited.
+
+
+<a id="nestedatt--subscription"></a>
+### Nested Schema for `subscription`
+
+Read-Only:
+
+- `current_period_end` (String)
+- `current_period_start` (String)
+- `status` (String)
+- `tier` (String)

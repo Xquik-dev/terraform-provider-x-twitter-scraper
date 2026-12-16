@@ -162,3 +162,19 @@ func TestKeywordMonitorLimits(t *testing.T) {
 		}
 	}
 }
+
+func TestAccountMonitorLabelsAndPauseReasons(t *testing.T) {
+	t.Parallel()
+	ctx := t.Context()
+	resource := monitor.ResourceSchema(ctx).Attributes
+	valid := validates(ctx, t, resource["name"])
+	if valid("") || valid(" two spaces") || !valid(strings.Repeat("x", 80)) || valid(strings.Repeat("x", 81)) {
+		t.Error("account labels must use 1 to 80 characters with normalized spaces")
+	}
+	for _, attr := range []describedAttribute{resource["paused_reason"], monitor.DataSourceSchema(ctx).Attributes["paused_reason"]} {
+		accepts := validates(ctx, t, attr)
+		if !accepts("insufficient_credits") || !accepts("x_account_protected") || !accepts("x_user_not_found") || accepts("x_post_deleted") {
+			t.Error("account monitor pause reasons differ from the API")
+		}
+	}
+}

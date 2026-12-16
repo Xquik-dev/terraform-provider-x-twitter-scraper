@@ -1,0 +1,11 @@
+{
+  "plan": "active",
+  "subscription": {
+    "status": "active",
+    "tier": "pro",
+    "currentPeriodEnd": "2026-10-01T00:00:00Z"
+  },
+  "creditInfo": {
+    "autoTopupStopped": false
+  }
+}

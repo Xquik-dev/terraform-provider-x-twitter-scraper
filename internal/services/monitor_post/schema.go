@@ -32,6 +32,12 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 	return schema.Schema{
 		MarkdownDescription: "Watches 1 post's replies, quotes, counts, edits & deletion",
 		Attributes: map[string]schema.Attribute{
+			"author_affiliate":  schema.SingleNestedAttribute{Description: "Organization badge beside the author.", Computed: true, CustomType: customfield.NewNestedObjectType[AuthorAffiliateModel](ctx), Attributes: authorAffiliateAttributes()},
+			"author_avatar_url": schema.StringAttribute{Description: "Public profile image of the author.", Computed: true},
+			"author_verified":   schema.StringAttribute{Description: "Verification badge on the author profile.", Computed: true},
+			"baseline":          schema.SingleNestedAttribute{Description: "Counts when tracking began.", Computed: true, CustomType: customfield.NewNestedObjectType[BaselineModel](ctx), Attributes: baselineAttributes()},
+			"media":             schema.ListNestedAttribute{Description: "Media in the order X displays it.", Computed: true, CustomType: customfield.NewNestedObjectListType[MediaModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: mediaAttributes()}},
+			"metrics":           schema.SingleNestedAttribute{Description: "Current counts and changes since tracking began.", Computed: true, CustomType: customfield.NewNestedObjectType[PostMetricsModel](ctx), Attributes: postMetricsAttributes(ctx)},
 			"id": schema.StringAttribute{
 				Computed:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.UseNonNullStateForUnknown()},
@@ -135,4 +141,49 @@ func requiresReplaceForAnotherPost(ctx context.Context, req planmodifier.StringR
 	resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("post_id"), &postID)...)
 	match := postStatusID.FindStringSubmatch(strings.TrimSpace(req.PlanValue.ValueString()))
 	resp.RequiresReplace = match == nil || match[1]+match[2] != postID.ValueString()
+}
+
+func authorAffiliateAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"badge_url":   schema.StringAttribute{Computed: true},
+		"description": schema.StringAttribute{Computed: true},
+		"url":         schema.StringAttribute{Computed: true},
+	}
+}
+
+func baselineAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"at":        schema.StringAttribute{Computed: true},
+		"bookmarks": schema.Int64Attribute{Computed: true},
+		"likes":     schema.Int64Attribute{Computed: true},
+		"quotes":    schema.Int64Attribute{Computed: true},
+		"replies":   schema.Int64Attribute{Computed: true},
+		"retweets":  schema.Int64Attribute{Computed: true},
+		"views":     schema.Int64Attribute{Computed: true},
+	}
+}
+
+func mediaAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"kind": schema.StringAttribute{Computed: true},
+		"url":  schema.StringAttribute{Computed: true},
+	}
+}
+
+func postMetricReadingAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"current": schema.Int64Attribute{Computed: true},
+		"gain":    schema.Int64Attribute{Computed: true},
+	}
+}
+
+func postMetricsAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"bookmarks": schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[PostMetricReadingModel](ctx), Attributes: postMetricReadingAttributes()},
+		"likes":     schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[PostMetricReadingModel](ctx), Attributes: postMetricReadingAttributes()},
+		"quotes":    schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[PostMetricReadingModel](ctx), Attributes: postMetricReadingAttributes()},
+		"replies":   schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[PostMetricReadingModel](ctx), Attributes: postMetricReadingAttributes()},
+		"retweets":  schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[PostMetricReadingModel](ctx), Attributes: postMetricReadingAttributes()},
+		"views":     schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[PostMetricReadingModel](ctx), Attributes: postMetricReadingAttributes()},
+	}
 }

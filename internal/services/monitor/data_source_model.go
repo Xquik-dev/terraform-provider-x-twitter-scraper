@@ -20,4 +20,5 @@ type MonitorDataSourceModel struct {
 	Username      types.String                   `tfsdk:"username" json:"username" api:"computed"`
 	XUserID       types.String                   `tfsdk:"x_user_id" json:"xUserId" api:"computed"`
 	EventTypes    customfield.List[types.String] `tfsdk:"event_types" json:"eventTypes" api:"computed"`
+	Name          types.String                   `tfsdk:"name" json:"name" api:"computed"`
 }

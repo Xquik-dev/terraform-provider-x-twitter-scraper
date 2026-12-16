@@ -42,6 +42,11 @@ func TestCreateWithoutEventTypesOrIsActiveKeepsTheAPIDefaults(t *testing.T) {
 
 	assertXquikWrites(t, fake, `POST /api/v1/monitors/posts {"post":"https://x.com/NASA/status/2104984505677430978"}`)
 	assertAttribute(t, created, "id", text(monitorID))
+	assertAttribute(t, created, "author_verified", text("government"))
+	metrics := attributesOf(t, created)["metrics"]
+	likes := attributesOf(t, metrics)["likes"]
+	assertAttribute(t, likes, "gain", tftypes.NewValue(tftypes.Number, -1))
+	assertAttribute(t, attributesOf(t, created)["baseline"], "views", tftypes.NewValue(tftypes.Number, nil))
 	assertAttribute(t, created, "post_id", text(postID))
 	assertAttribute(t, created, "event_types", texts(
 		"post.reply.new",
@@ -251,6 +256,9 @@ func storedMonitor() map[string]json.RawMessage {
 		"postUrl":        json.RawMessage(`"` + postLink + `"`),
 		"authorId":       json.RawMessage(`"11348282"`),
 		"authorUsername": json.RawMessage(`"NASA"`),
+		"authorVerified": json.RawMessage(`"government"`),
+		"metrics":        json.RawMessage(`{"likes":{"current":9,"gain":-1}}`),
+		"baseline":       json.RawMessage(`{"views":null,"likes":10}`),
 		"authorName":     json.RawMessage(`"NASA"`),
 		"text":           json.RawMessage(`"Liftoff for the next crew mission."`),
 		"postedAt":       json.RawMessage(`"2026-09-29T17:19:49.000Z"`),

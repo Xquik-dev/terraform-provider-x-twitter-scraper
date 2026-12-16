@@ -31,6 +31,38 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				Computed:    true,
 				CustomType:  customfield.NewNestedObjectType[XTweetAuthorDataSourceModel](ctx),
 				Attributes: map[string]schema.Attribute{
+					"account_based_in":                  schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[AccountBasedInModel](ctx), Attributes: accountBasedInAttributes()},
+					"account_based_in_accurate":         schema.BoolAttribute{Computed: true},
+					"account_based_in_unavailable":      schema.BoolAttribute{Computed: true},
+					"advertiser_account_service_levels": schema.ListAttribute{Computed: true, CustomType: customfield.NewListType[types.String](ctx), ElementType: types.StringType},
+					"advertiser_account_type":           schema.StringAttribute{Computed: true},
+					"affiliate_username":                schema.StringAttribute{Computed: true},
+					"birthdate":                         schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[BirthdateModel](ctx), Attributes: birthdateAttributes()},
+					"business_profile_state":            schema.StringAttribute{Computed: true},
+					"connected_via":                     schema.StringAttribute{Computed: true},
+					"connected_via_accurate":            schema.BoolAttribute{Computed: true},
+					"contact_info":                      schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[ProfileContactInfoModel](ctx), Attributes: profileContactInfoAttributes(ctx)},
+					"default_profile":                   schema.BoolAttribute{Computed: true},
+					"default_profile_image":             schema.BoolAttribute{Computed: true},
+					"email":                             schema.StringAttribute{Computed: true},
+					"fast_followers_count":              schema.Int64Attribute{Computed: true},
+					"geo_enabled":                       schema.BoolAttribute{Computed: true},
+					"grok_translated_bio":               schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+					"has_extended_profile":              schema.BoolAttribute{Computed: true},
+					"is_translation_enabled":            schema.BoolAttribute{Computed: true},
+					"listed_count":                      schema.Int64Attribute{Computed: true},
+					"normal_followers_count":            schema.Int64Attribute{Computed: true},
+					"professional":                      schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+					"profile_picture_original":          schema.StringAttribute{Computed: true},
+					"redirects_to_username":             schema.StringAttribute{Computed: true},
+					"retweeted_at":                      schema.StringAttribute{Computed: true},
+					"subscribers_count":                 schema.Int64Attribute{Computed: true},
+					"super_follows_user_profile_active": schema.BoolAttribute{Computed: true},
+					"tip_jar":                           schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[UserTipJarModel](ctx), Attributes: userTipJarAttributes()},
+					"username_changes":                  schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[UsernameChangesModel](ctx), Attributes: usernameChangesAttributes()},
+					"verification_reason":               schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[VerificationReasonModel](ctx), Attributes: verificationReasonAttributes(ctx)},
+					"withheld_scope":                    schema.StringAttribute{Computed: true},
+					"work_experience":                   schema.ListNestedAttribute{Description: "Work history on the public profile.", Computed: true, CustomType: customfield.NewNestedObjectListType[UserWorkExperienceEntryModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userWorkExperienceEntryAttributes(ctx)}},
 					"id": schema.StringAttribute{
 						Computed: true,
 					},
@@ -45,6 +77,8 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 						CustomType:  customfield.NewNestedObjectType[XTweetAuthorAffiliatesHighlightedLabelDataSourceModel](ctx),
 						Attributes: map[string]schema.Attribute{
+							"auxiliary_labels": schema.ListNestedAttribute{Description: "Additional labels beside the affiliation.", Computed: true, CustomType: customfield.NewNestedObjectListType[UserAuxiliaryLabelModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userAuxiliaryLabelAttributes()}},
+							"long_description": schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
 							"badge_url": schema.StringAttribute{
 								Computed: true,
 							},
@@ -123,6 +157,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 						CustomType:  customfield.NewNestedObjectType[XTweetAuthorIdentityVerificationDataSourceModel](ctx),
 						Attributes: map[string]schema.Attribute{
+							"override_verified_year": schema.Int64Attribute{Description: "Verification year shown on the profile.", Computed: true},
 							"description": schema.StringAttribute{
 								Computed: true,
 							},
@@ -233,6 +268,41 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				Computed:    true,
 				CustomType:  customfield.NewNestedObjectType[XTweetTweetDataSourceModel](ctx),
 				Attributes: map[string]schema.Attribute{
+					"author_unavailable":       schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetAuthorUnavailableModel](ctx), Attributes: tweetAuthorUnavailableAttributes()},
+					"cashtag_attachments":      schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[CashtagAttachmentsModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: cashtagAttachmentsAttributes()}},
+					"community_id":             schema.StringAttribute{Computed: true},
+					"community_name":           schema.StringAttribute{Computed: true},
+					"community_unavailable":    schema.SingleNestedAttribute{Description: "Why X omitted the community.", Computed: true, CustomType: customfield.NewNestedObjectType[UnavailableReasonModel](ctx), Attributes: unavailableReasonAttributes()},
+					"conversation_control":     schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[ConversationControlModel](ctx), Attributes: conversationControlAttributes(ctx)},
+					"coordinates":              schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetPointModel](ctx), Attributes: tweetPointAttributes(ctx)},
+					"exclusive_content":        schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetExclusiveContentModel](ctx), Attributes: tweetExclusiveContentAttributes()},
+					"geo":                      schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetPointModel](ctx), Attributes: tweetPointAttributes(ctx)},
+					"grok_share_attachment":    schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+					"grok_translated_post":     schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+					"has_community_notes":      schema.BoolAttribute{Computed: true},
+					"interstitial":             schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetInterstitialModel](ctx), Attributes: tweetInterstitialAttributes(ctx)},
+					"is_pinned":                schema.BoolAttribute{Computed: true},
+					"is_retweet":               schema.BoolAttribute{Computed: true},
+					"jetfuel_attachment":       schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+					"limited_actions":          schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[LimitedActionsModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: limitedActionsAttributes(ctx)}},
+					"live_event_context":       schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[LiveEventContextModel](ctx), Attributes: liveEventContextAttributes()},
+					"parent_tweet":             schema.DynamicAttribute{Description: "Parent post with its original API field names.", Computed: true, CustomType: customfield.NormalizedDynamicType{}},
+					"post_cta":                 schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+					"quoted_tweet_id":          schema.StringAttribute{Computed: true},
+					"quoted_tweet_permalink":   schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[QuotedTweetPermalinkModel](ctx), Attributes: quotedTweetPermalinkAttributes()},
+					"quoted_tweet_unavailable": schema.SingleNestedAttribute{Description: "Why X omitted the quoted post.", Computed: true, CustomType: customfield.NewNestedObjectType[UnavailableReasonModel](ctx), Attributes: unavailableReasonAttributes()},
+					"reaction_context":         schema.DynamicAttribute{Computed: true, CustomType: customfield.NormalizedDynamicType{}},
+					"retweeted_at":             schema.StringAttribute{Computed: true},
+					"scopes":                   schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+					"soft_intervention":        schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[SoftInterventionModel](ctx), Attributes: softInterventionAttributes(ctx)},
+					"sports_context":           schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[SportsContextModel](ctx), Attributes: sportsContextAttributes(ctx)},
+					"subscriber_badge":         schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetSubscriberBadgeModel](ctx), Attributes: tweetSubscriberBadgeAttributes()},
+					"text_highlights":          schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[TextHighlightsModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: textHighlightsAttributes()}},
+					"tombstone":                schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetTombstoneModel](ctx), Attributes: tweetTombstoneAttributes(ctx)},
+					"unavailable_author_id":    schema.StringAttribute{Computed: true},
+					"unknown_counts":           schema.ListAttribute{Description: "Counts that X omitted, even when their values appear as zero.", Computed: true, CustomType: customfield.NewListType[types.String](ctx), ElementType: types.StringType},
+					"unknown_fields":           schema.ListAttribute{Description: "Fields that X omitted from this post.", Computed: true, CustomType: customfield.NewListType[types.String](ctx), ElementType: types.StringType},
+					"unmentioned_user_ids":     schema.ListAttribute{Computed: true, CustomType: customfield.NewListType[types.String](ctx), ElementType: types.StringType},
 					"id": schema.StringAttribute{
 						Computed: true,
 					},
@@ -262,6 +332,9 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 						CustomType:  customfield.NewNestedObjectType[XTweetTweetArticleDataSourceModel](ctx),
 						Attributes: map[string]schema.Attribute{
+							"cover_media":     schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+							"lifecycle_state": schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+							"metadata":        schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
 							"id": schema.StringAttribute{
 								Computed: true,
 							},
@@ -281,6 +354,38 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 						CustomType:  customfield.NewNestedObjectType[XTweetTweetAuthorDataSourceModel](ctx),
 						Attributes: map[string]schema.Attribute{
+							"account_based_in":                  schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[AccountBasedInModel](ctx), Attributes: accountBasedInAttributes()},
+							"account_based_in_accurate":         schema.BoolAttribute{Computed: true},
+							"account_based_in_unavailable":      schema.BoolAttribute{Computed: true},
+							"advertiser_account_service_levels": schema.ListAttribute{Computed: true, CustomType: customfield.NewListType[types.String](ctx), ElementType: types.StringType},
+							"advertiser_account_type":           schema.StringAttribute{Computed: true},
+							"affiliate_username":                schema.StringAttribute{Computed: true},
+							"birthdate":                         schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[BirthdateModel](ctx), Attributes: birthdateAttributes()},
+							"business_profile_state":            schema.StringAttribute{Computed: true},
+							"connected_via":                     schema.StringAttribute{Computed: true},
+							"connected_via_accurate":            schema.BoolAttribute{Computed: true},
+							"contact_info":                      schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[ProfileContactInfoModel](ctx), Attributes: profileContactInfoAttributes(ctx)},
+							"default_profile":                   schema.BoolAttribute{Computed: true},
+							"default_profile_image":             schema.BoolAttribute{Computed: true},
+							"email":                             schema.StringAttribute{Computed: true},
+							"fast_followers_count":              schema.Int64Attribute{Computed: true},
+							"geo_enabled":                       schema.BoolAttribute{Computed: true},
+							"grok_translated_bio":               schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+							"has_extended_profile":              schema.BoolAttribute{Computed: true},
+							"is_translation_enabled":            schema.BoolAttribute{Computed: true},
+							"listed_count":                      schema.Int64Attribute{Computed: true},
+							"normal_followers_count":            schema.Int64Attribute{Computed: true},
+							"professional":                      schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+							"profile_picture_original":          schema.StringAttribute{Computed: true},
+							"redirects_to_username":             schema.StringAttribute{Computed: true},
+							"retweeted_at":                      schema.StringAttribute{Computed: true},
+							"subscribers_count":                 schema.Int64Attribute{Computed: true},
+							"super_follows_user_profile_active": schema.BoolAttribute{Computed: true},
+							"tip_jar":                           schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[UserTipJarModel](ctx), Attributes: userTipJarAttributes()},
+							"username_changes":                  schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[UsernameChangesModel](ctx), Attributes: usernameChangesAttributes()},
+							"verification_reason":               schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[VerificationReasonModel](ctx), Attributes: verificationReasonAttributes(ctx)},
+							"withheld_scope":                    schema.StringAttribute{Computed: true},
+							"work_experience":                   schema.ListNestedAttribute{Description: "Work history on the public profile.", Computed: true, CustomType: customfield.NewNestedObjectListType[UserWorkExperienceEntryModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userWorkExperienceEntryAttributes(ctx)}},
 							"id": schema.StringAttribute{
 								Computed: true,
 							},
@@ -295,6 +400,8 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								Computed:    true,
 								CustomType:  customfield.NewNestedObjectType[XTweetTweetAuthorAffiliatesHighlightedLabelDataSourceModel](ctx),
 								Attributes: map[string]schema.Attribute{
+									"auxiliary_labels": schema.ListNestedAttribute{Description: "Additional labels beside the affiliation.", Computed: true, CustomType: customfield.NewNestedObjectListType[UserAuxiliaryLabelModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userAuxiliaryLabelAttributes()}},
+									"long_description": schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
 									"badge_url": schema.StringAttribute{
 										Computed: true,
 									},
@@ -373,6 +480,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								Computed:    true,
 								CustomType:  customfield.NewNestedObjectType[XTweetTweetAuthorIdentityVerificationDataSourceModel](ctx),
 								Attributes: map[string]schema.Attribute{
+									"override_verified_year": schema.Int64Attribute{Description: "Verification year shown on the profile.", Computed: true},
 									"description": schema.StringAttribute{
 										Computed: true,
 									},
@@ -483,6 +591,9 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 						CustomType:  customfield.NewNestedObjectType[XTweetTweetCardDataSourceModel](ctx),
 						Attributes: map[string]schema.Attribute{
+							"platform":              schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+							"user_reference_errors": schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[UserReferenceErrorsModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userReferenceErrorsAttributes()}},
+							"user_references":       schema.DynamicAttribute{Computed: true, CustomType: customfield.NormalizedDynamicType{}},
 							"id": schema.StringAttribute{
 								Computed: true,
 							},
@@ -504,6 +615,9 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 						CustomType:  customfield.NewNestedObjectType[XTweetTweetCommunityNoteDataSourceModel](ctx),
 						Attributes: map[string]schema.Attribute{
+							"footer_icon_type": schema.StringAttribute{Computed: true},
+							"icon_type":        schema.StringAttribute{Computed: true},
+							"metadata":         schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
 							"id": schema.StringAttribute{
 								Computed: true,
 							},
@@ -576,6 +690,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 						CustomType:  customfield.NewNestedObjectType[XTweetTweetEditDataSourceModel](ctx),
 						Attributes: map[string]schema.Attribute{
+							"initial_tweet_id": schema.StringAttribute{Computed: true},
 							"editable_until_msecs": schema.StringAttribute{
 								Computed: true,
 							},
@@ -633,6 +748,22 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						CustomType:  customfield.NewNestedObjectListType[XTweetTweetMediaDataSourceModel](ctx),
 						NestedObject: schema.NestedAttributeObject{
 							Attributes: map[string]schema.Attribute{
+								"adult_content":             schema.BoolAttribute{Computed: true},
+								"availability_reason":       schema.StringAttribute{Computed: true},
+								"description":               schema.StringAttribute{Computed: true},
+								"edited_with_native_editor": schema.BoolAttribute{Computed: true},
+								"embeddable":                schema.BoolAttribute{Computed: true},
+								"graphic_violence":          schema.BoolAttribute{Computed: true},
+								"grok_image_annotation":     schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[GrokImageAnnotationModel](ctx), Attributes: grokImageAnnotationAttributes()},
+								"grok_post_id":              schema.StringAttribute{Computed: true},
+								"other_sensitive_content":   schema.BoolAttribute{Computed: true},
+								"source_status_id":          schema.StringAttribute{Computed: true},
+								"source_user":               schema.StringAttribute{Description: "Source profile as JSON. Use jsondecode to read its fields.", Computed: true, CustomType: jsontypes.NormalizedType{}},
+								"source_user_id":            schema.StringAttribute{Computed: true},
+								"tags":                      schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[TagsModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: tagsAttributes()}},
+								"title":                     schema.StringAttribute{Computed: true},
+								"visit_site_url":            schema.StringAttribute{Computed: true},
+								"watch_now_url":             schema.StringAttribute{Computed: true},
 								"media_url": schema.StringAttribute{
 									Description: "Media preview URL",
 									Computed:    true,
@@ -791,6 +922,8 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 						CustomType:  customfield.NewNestedObjectType[XTweetTweetNoteTweetDataSourceModel](ctx),
 						Attributes: map[string]schema.Attribute{
+							"inline_media": schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[InlineMediaModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: inlineMediaAttributes()}},
+							"note_id":      schema.StringAttribute{Computed: true},
 							"text": schema.StringAttribute{
 								Computed: true,
 							},
@@ -889,6 +1022,41 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 						CustomType:  customfield.NewNestedObjectType[XTweetTweetQuotedTweetDataSourceModel](ctx),
 						Attributes: map[string]schema.Attribute{
+							"author_unavailable":       schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetAuthorUnavailableModel](ctx), Attributes: tweetAuthorUnavailableAttributes()},
+							"cashtag_attachments":      schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[CashtagAttachmentsModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: cashtagAttachmentsAttributes()}},
+							"community_id":             schema.StringAttribute{Computed: true},
+							"community_name":           schema.StringAttribute{Computed: true},
+							"community_unavailable":    schema.SingleNestedAttribute{Description: "Why X omitted the community.", Computed: true, CustomType: customfield.NewNestedObjectType[UnavailableReasonModel](ctx), Attributes: unavailableReasonAttributes()},
+							"conversation_control":     schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[ConversationControlModel](ctx), Attributes: conversationControlAttributes(ctx)},
+							"coordinates":              schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetPointModel](ctx), Attributes: tweetPointAttributes(ctx)},
+							"exclusive_content":        schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetExclusiveContentModel](ctx), Attributes: tweetExclusiveContentAttributes()},
+							"geo":                      schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetPointModel](ctx), Attributes: tweetPointAttributes(ctx)},
+							"grok_share_attachment":    schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+							"grok_translated_post":     schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+							"has_community_notes":      schema.BoolAttribute{Computed: true},
+							"interstitial":             schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetInterstitialModel](ctx), Attributes: tweetInterstitialAttributes(ctx)},
+							"is_pinned":                schema.BoolAttribute{Computed: true},
+							"is_retweet":               schema.BoolAttribute{Computed: true},
+							"jetfuel_attachment":       schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+							"limited_actions":          schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[LimitedActionsModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: limitedActionsAttributes(ctx)}},
+							"live_event_context":       schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[LiveEventContextModel](ctx), Attributes: liveEventContextAttributes()},
+							"parent_tweet":             schema.DynamicAttribute{Description: "Parent post with its original API field names.", Computed: true, CustomType: customfield.NormalizedDynamicType{}},
+							"post_cta":                 schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+							"quoted_tweet_id":          schema.StringAttribute{Computed: true},
+							"quoted_tweet_permalink":   schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[QuotedTweetPermalinkModel](ctx), Attributes: quotedTweetPermalinkAttributes()},
+							"quoted_tweet_unavailable": schema.SingleNestedAttribute{Description: "Why X omitted the quoted post.", Computed: true, CustomType: customfield.NewNestedObjectType[UnavailableReasonModel](ctx), Attributes: unavailableReasonAttributes()},
+							"reaction_context":         schema.DynamicAttribute{Computed: true, CustomType: customfield.NormalizedDynamicType{}},
+							"retweeted_at":             schema.StringAttribute{Computed: true},
+							"scopes":                   schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+							"soft_intervention":        schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[SoftInterventionModel](ctx), Attributes: softInterventionAttributes(ctx)},
+							"sports_context":           schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[SportsContextModel](ctx), Attributes: sportsContextAttributes(ctx)},
+							"subscriber_badge":         schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetSubscriberBadgeModel](ctx), Attributes: tweetSubscriberBadgeAttributes()},
+							"text_highlights":          schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[TextHighlightsModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: textHighlightsAttributes()}},
+							"tombstone":                schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetTombstoneModel](ctx), Attributes: tweetTombstoneAttributes(ctx)},
+							"unavailable_author_id":    schema.StringAttribute{Computed: true},
+							"unknown_counts":           schema.ListAttribute{Description: "Counts that X omitted, even when their values appear as zero.", Computed: true, CustomType: customfield.NewListType[types.String](ctx), ElementType: types.StringType},
+							"unknown_fields":           schema.ListAttribute{Description: "Fields that X omitted from this post.", Computed: true, CustomType: customfield.NewListType[types.String](ctx), ElementType: types.StringType},
+							"unmentioned_user_ids":     schema.ListAttribute{Computed: true, CustomType: customfield.NewListType[types.String](ctx), ElementType: types.StringType},
 							"id": schema.StringAttribute{
 								Computed: true,
 							},
@@ -918,6 +1086,9 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								Computed:    true,
 								CustomType:  customfield.NewNestedObjectType[XTweetTweetQuotedTweetArticleDataSourceModel](ctx),
 								Attributes: map[string]schema.Attribute{
+									"cover_media":     schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+									"lifecycle_state": schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+									"metadata":        schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
 									"id": schema.StringAttribute{
 										Computed: true,
 									},
@@ -937,6 +1108,38 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								Computed:    true,
 								CustomType:  customfield.NewNestedObjectType[XTweetTweetQuotedTweetAuthorDataSourceModel](ctx),
 								Attributes: map[string]schema.Attribute{
+									"account_based_in":                  schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[AccountBasedInModel](ctx), Attributes: accountBasedInAttributes()},
+									"account_based_in_accurate":         schema.BoolAttribute{Computed: true},
+									"account_based_in_unavailable":      schema.BoolAttribute{Computed: true},
+									"advertiser_account_service_levels": schema.ListAttribute{Computed: true, CustomType: customfield.NewListType[types.String](ctx), ElementType: types.StringType},
+									"advertiser_account_type":           schema.StringAttribute{Computed: true},
+									"affiliate_username":                schema.StringAttribute{Computed: true},
+									"birthdate":                         schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[BirthdateModel](ctx), Attributes: birthdateAttributes()},
+									"business_profile_state":            schema.StringAttribute{Computed: true},
+									"connected_via":                     schema.StringAttribute{Computed: true},
+									"connected_via_accurate":            schema.BoolAttribute{Computed: true},
+									"contact_info":                      schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[ProfileContactInfoModel](ctx), Attributes: profileContactInfoAttributes(ctx)},
+									"default_profile":                   schema.BoolAttribute{Computed: true},
+									"default_profile_image":             schema.BoolAttribute{Computed: true},
+									"email":                             schema.StringAttribute{Computed: true},
+									"fast_followers_count":              schema.Int64Attribute{Computed: true},
+									"geo_enabled":                       schema.BoolAttribute{Computed: true},
+									"grok_translated_bio":               schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+									"has_extended_profile":              schema.BoolAttribute{Computed: true},
+									"is_translation_enabled":            schema.BoolAttribute{Computed: true},
+									"listed_count":                      schema.Int64Attribute{Computed: true},
+									"normal_followers_count":            schema.Int64Attribute{Computed: true},
+									"professional":                      schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+									"profile_picture_original":          schema.StringAttribute{Computed: true},
+									"redirects_to_username":             schema.StringAttribute{Computed: true},
+									"retweeted_at":                      schema.StringAttribute{Computed: true},
+									"subscribers_count":                 schema.Int64Attribute{Computed: true},
+									"super_follows_user_profile_active": schema.BoolAttribute{Computed: true},
+									"tip_jar":                           schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[UserTipJarModel](ctx), Attributes: userTipJarAttributes()},
+									"username_changes":                  schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[UsernameChangesModel](ctx), Attributes: usernameChangesAttributes()},
+									"verification_reason":               schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[VerificationReasonModel](ctx), Attributes: verificationReasonAttributes(ctx)},
+									"withheld_scope":                    schema.StringAttribute{Computed: true},
+									"work_experience":                   schema.ListNestedAttribute{Description: "Work history on the public profile.", Computed: true, CustomType: customfield.NewNestedObjectListType[UserWorkExperienceEntryModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userWorkExperienceEntryAttributes(ctx)}},
 									"id": schema.StringAttribute{
 										Computed: true,
 									},
@@ -951,6 +1154,8 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 										Computed:    true,
 										CustomType:  customfield.NewNestedObjectType[XTweetTweetQuotedTweetAuthorAffiliatesHighlightedLabelDataSourceModel](ctx),
 										Attributes: map[string]schema.Attribute{
+											"auxiliary_labels": schema.ListNestedAttribute{Description: "Additional labels beside the affiliation.", Computed: true, CustomType: customfield.NewNestedObjectListType[UserAuxiliaryLabelModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userAuxiliaryLabelAttributes()}},
+											"long_description": schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
 											"badge_url": schema.StringAttribute{
 												Computed: true,
 											},
@@ -1029,6 +1234,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 										Computed:    true,
 										CustomType:  customfield.NewNestedObjectType[XTweetTweetQuotedTweetAuthorIdentityVerificationDataSourceModel](ctx),
 										Attributes: map[string]schema.Attribute{
+											"override_verified_year": schema.Int64Attribute{Description: "Verification year shown on the profile.", Computed: true},
 											"description": schema.StringAttribute{
 												Computed: true,
 											},
@@ -1139,6 +1345,9 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								Computed:    true,
 								CustomType:  customfield.NewNestedObjectType[XTweetTweetQuotedTweetCardDataSourceModel](ctx),
 								Attributes: map[string]schema.Attribute{
+									"platform":              schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+									"user_reference_errors": schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[UserReferenceErrorsModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userReferenceErrorsAttributes()}},
+									"user_references":       schema.DynamicAttribute{Computed: true, CustomType: customfield.NormalizedDynamicType{}},
 									"id": schema.StringAttribute{
 										Computed: true,
 									},
@@ -1160,6 +1369,9 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								Computed:    true,
 								CustomType:  customfield.NewNestedObjectType[XTweetTweetQuotedTweetCommunityNoteDataSourceModel](ctx),
 								Attributes: map[string]schema.Attribute{
+									"footer_icon_type": schema.StringAttribute{Computed: true},
+									"icon_type":        schema.StringAttribute{Computed: true},
+									"metadata":         schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
 									"id": schema.StringAttribute{
 										Computed: true,
 									},
@@ -1230,6 +1442,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								Computed:    true,
 								CustomType:  customfield.NewNestedObjectType[XTweetTweetQuotedTweetEditDataSourceModel](ctx),
 								Attributes: map[string]schema.Attribute{
+									"initial_tweet_id": schema.StringAttribute{Computed: true},
 									"editable_until_msecs": schema.StringAttribute{
 										Computed: true,
 									},
@@ -1277,6 +1490,22 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								CustomType: customfield.NewNestedObjectListType[XTweetTweetQuotedTweetMediaDataSourceModel](ctx),
 								NestedObject: schema.NestedAttributeObject{
 									Attributes: map[string]schema.Attribute{
+										"adult_content":             schema.BoolAttribute{Computed: true},
+										"availability_reason":       schema.StringAttribute{Computed: true},
+										"description":               schema.StringAttribute{Computed: true},
+										"edited_with_native_editor": schema.BoolAttribute{Computed: true},
+										"embeddable":                schema.BoolAttribute{Computed: true},
+										"graphic_violence":          schema.BoolAttribute{Computed: true},
+										"grok_image_annotation":     schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[GrokImageAnnotationModel](ctx), Attributes: grokImageAnnotationAttributes()},
+										"grok_post_id":              schema.StringAttribute{Computed: true},
+										"other_sensitive_content":   schema.BoolAttribute{Computed: true},
+										"source_status_id":          schema.StringAttribute{Computed: true},
+										"source_user":               schema.StringAttribute{Description: "Source profile as JSON. Use jsondecode to read its fields.", Computed: true, CustomType: jsontypes.NormalizedType{}},
+										"source_user_id":            schema.StringAttribute{Computed: true},
+										"tags":                      schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[TagsModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: tagsAttributes()}},
+										"title":                     schema.StringAttribute{Computed: true},
+										"visit_site_url":            schema.StringAttribute{Computed: true},
+										"watch_now_url":             schema.StringAttribute{Computed: true},
 										"media_url": schema.StringAttribute{
 											Description: "Media preview URL",
 											Computed:    true,
@@ -1435,6 +1664,8 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								Computed:    true,
 								CustomType:  customfield.NewNestedObjectType[XTweetTweetQuotedTweetNoteTweetDataSourceModel](ctx),
 								Attributes: map[string]schema.Attribute{
+									"inline_media": schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[InlineMediaModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: inlineMediaAttributes()}},
+									"note_id":      schema.StringAttribute{Computed: true},
 									"text": schema.StringAttribute{
 										Computed: true,
 									},
@@ -1557,6 +1788,41 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 						CustomType:  customfield.NewNestedObjectType[XTweetTweetRetweetedTweetDataSourceModel](ctx),
 						Attributes: map[string]schema.Attribute{
+							"author_unavailable":       schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetAuthorUnavailableModel](ctx), Attributes: tweetAuthorUnavailableAttributes()},
+							"cashtag_attachments":      schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[CashtagAttachmentsModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: cashtagAttachmentsAttributes()}},
+							"community_id":             schema.StringAttribute{Computed: true},
+							"community_name":           schema.StringAttribute{Computed: true},
+							"community_unavailable":    schema.SingleNestedAttribute{Description: "Why X omitted the community.", Computed: true, CustomType: customfield.NewNestedObjectType[UnavailableReasonModel](ctx), Attributes: unavailableReasonAttributes()},
+							"conversation_control":     schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[ConversationControlModel](ctx), Attributes: conversationControlAttributes(ctx)},
+							"coordinates":              schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetPointModel](ctx), Attributes: tweetPointAttributes(ctx)},
+							"exclusive_content":        schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetExclusiveContentModel](ctx), Attributes: tweetExclusiveContentAttributes()},
+							"geo":                      schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetPointModel](ctx), Attributes: tweetPointAttributes(ctx)},
+							"grok_share_attachment":    schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+							"grok_translated_post":     schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+							"has_community_notes":      schema.BoolAttribute{Computed: true},
+							"interstitial":             schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetInterstitialModel](ctx), Attributes: tweetInterstitialAttributes(ctx)},
+							"is_pinned":                schema.BoolAttribute{Computed: true},
+							"is_retweet":               schema.BoolAttribute{Computed: true},
+							"jetfuel_attachment":       schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+							"limited_actions":          schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[LimitedActionsModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: limitedActionsAttributes(ctx)}},
+							"live_event_context":       schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[LiveEventContextModel](ctx), Attributes: liveEventContextAttributes()},
+							"parent_tweet":             schema.DynamicAttribute{Description: "Parent post with its original API field names.", Computed: true, CustomType: customfield.NormalizedDynamicType{}},
+							"post_cta":                 schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+							"quoted_tweet_id":          schema.StringAttribute{Computed: true},
+							"quoted_tweet_permalink":   schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[QuotedTweetPermalinkModel](ctx), Attributes: quotedTweetPermalinkAttributes()},
+							"quoted_tweet_unavailable": schema.SingleNestedAttribute{Description: "Why X omitted the quoted post.", Computed: true, CustomType: customfield.NewNestedObjectType[UnavailableReasonModel](ctx), Attributes: unavailableReasonAttributes()},
+							"reaction_context":         schema.DynamicAttribute{Computed: true, CustomType: customfield.NormalizedDynamicType{}},
+							"retweeted_at":             schema.StringAttribute{Computed: true},
+							"scopes":                   schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+							"soft_intervention":        schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[SoftInterventionModel](ctx), Attributes: softInterventionAttributes(ctx)},
+							"sports_context":           schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[SportsContextModel](ctx), Attributes: sportsContextAttributes(ctx)},
+							"subscriber_badge":         schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetSubscriberBadgeModel](ctx), Attributes: tweetSubscriberBadgeAttributes()},
+							"text_highlights":          schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[TextHighlightsModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: textHighlightsAttributes()}},
+							"tombstone":                schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetTombstoneModel](ctx), Attributes: tweetTombstoneAttributes(ctx)},
+							"unavailable_author_id":    schema.StringAttribute{Computed: true},
+							"unknown_counts":           schema.ListAttribute{Description: "Counts that X omitted, even when their values appear as zero.", Computed: true, CustomType: customfield.NewListType[types.String](ctx), ElementType: types.StringType},
+							"unknown_fields":           schema.ListAttribute{Description: "Fields that X omitted from this post.", Computed: true, CustomType: customfield.NewListType[types.String](ctx), ElementType: types.StringType},
+							"unmentioned_user_ids":     schema.ListAttribute{Computed: true, CustomType: customfield.NewListType[types.String](ctx), ElementType: types.StringType},
 							"id": schema.StringAttribute{
 								Computed: true,
 							},
@@ -1586,6 +1852,9 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								Computed:    true,
 								CustomType:  customfield.NewNestedObjectType[XTweetTweetRetweetedTweetArticleDataSourceModel](ctx),
 								Attributes: map[string]schema.Attribute{
+									"cover_media":     schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+									"lifecycle_state": schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+									"metadata":        schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
 									"id": schema.StringAttribute{
 										Computed: true,
 									},
@@ -1605,6 +1874,38 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								Computed:    true,
 								CustomType:  customfield.NewNestedObjectType[XTweetTweetRetweetedTweetAuthorDataSourceModel](ctx),
 								Attributes: map[string]schema.Attribute{
+									"account_based_in":                  schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[AccountBasedInModel](ctx), Attributes: accountBasedInAttributes()},
+									"account_based_in_accurate":         schema.BoolAttribute{Computed: true},
+									"account_based_in_unavailable":      schema.BoolAttribute{Computed: true},
+									"advertiser_account_service_levels": schema.ListAttribute{Computed: true, CustomType: customfield.NewListType[types.String](ctx), ElementType: types.StringType},
+									"advertiser_account_type":           schema.StringAttribute{Computed: true},
+									"affiliate_username":                schema.StringAttribute{Computed: true},
+									"birthdate":                         schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[BirthdateModel](ctx), Attributes: birthdateAttributes()},
+									"business_profile_state":            schema.StringAttribute{Computed: true},
+									"connected_via":                     schema.StringAttribute{Computed: true},
+									"connected_via_accurate":            schema.BoolAttribute{Computed: true},
+									"contact_info":                      schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[ProfileContactInfoModel](ctx), Attributes: profileContactInfoAttributes(ctx)},
+									"default_profile":                   schema.BoolAttribute{Computed: true},
+									"default_profile_image":             schema.BoolAttribute{Computed: true},
+									"email":                             schema.StringAttribute{Computed: true},
+									"fast_followers_count":              schema.Int64Attribute{Computed: true},
+									"geo_enabled":                       schema.BoolAttribute{Computed: true},
+									"grok_translated_bio":               schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+									"has_extended_profile":              schema.BoolAttribute{Computed: true},
+									"is_translation_enabled":            schema.BoolAttribute{Computed: true},
+									"listed_count":                      schema.Int64Attribute{Computed: true},
+									"normal_followers_count":            schema.Int64Attribute{Computed: true},
+									"professional":                      schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+									"profile_picture_original":          schema.StringAttribute{Computed: true},
+									"redirects_to_username":             schema.StringAttribute{Computed: true},
+									"retweeted_at":                      schema.StringAttribute{Computed: true},
+									"subscribers_count":                 schema.Int64Attribute{Computed: true},
+									"super_follows_user_profile_active": schema.BoolAttribute{Computed: true},
+									"tip_jar":                           schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[UserTipJarModel](ctx), Attributes: userTipJarAttributes()},
+									"username_changes":                  schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[UsernameChangesModel](ctx), Attributes: usernameChangesAttributes()},
+									"verification_reason":               schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[VerificationReasonModel](ctx), Attributes: verificationReasonAttributes(ctx)},
+									"withheld_scope":                    schema.StringAttribute{Computed: true},
+									"work_experience":                   schema.ListNestedAttribute{Description: "Work history on the public profile.", Computed: true, CustomType: customfield.NewNestedObjectListType[UserWorkExperienceEntryModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userWorkExperienceEntryAttributes(ctx)}},
 									"id": schema.StringAttribute{
 										Computed: true,
 									},
@@ -1619,6 +1920,8 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 										Computed:    true,
 										CustomType:  customfield.NewNestedObjectType[XTweetTweetRetweetedTweetAuthorAffiliatesHighlightedLabelDataSourceModel](ctx),
 										Attributes: map[string]schema.Attribute{
+											"auxiliary_labels": schema.ListNestedAttribute{Description: "Additional labels beside the affiliation.", Computed: true, CustomType: customfield.NewNestedObjectListType[UserAuxiliaryLabelModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userAuxiliaryLabelAttributes()}},
+											"long_description": schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
 											"badge_url": schema.StringAttribute{
 												Computed: true,
 											},
@@ -1697,6 +2000,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 										Computed:    true,
 										CustomType:  customfield.NewNestedObjectType[XTweetTweetRetweetedTweetAuthorIdentityVerificationDataSourceModel](ctx),
 										Attributes: map[string]schema.Attribute{
+											"override_verified_year": schema.Int64Attribute{Description: "Verification year shown on the profile.", Computed: true},
 											"description": schema.StringAttribute{
 												Computed: true,
 											},
@@ -1807,6 +2111,9 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								Computed:    true,
 								CustomType:  customfield.NewNestedObjectType[XTweetTweetRetweetedTweetCardDataSourceModel](ctx),
 								Attributes: map[string]schema.Attribute{
+									"platform":              schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+									"user_reference_errors": schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[UserReferenceErrorsModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: userReferenceErrorsAttributes()}},
+									"user_references":       schema.DynamicAttribute{Computed: true, CustomType: customfield.NormalizedDynamicType{}},
 									"id": schema.StringAttribute{
 										Computed: true,
 									},
@@ -1828,6 +2135,9 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								Computed:    true,
 								CustomType:  customfield.NewNestedObjectType[XTweetTweetRetweetedTweetCommunityNoteDataSourceModel](ctx),
 								Attributes: map[string]schema.Attribute{
+									"footer_icon_type": schema.StringAttribute{Computed: true},
+									"icon_type":        schema.StringAttribute{Computed: true},
+									"metadata":         schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
 									"id": schema.StringAttribute{
 										Computed: true,
 									},
@@ -1898,6 +2208,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								Computed:    true,
 								CustomType:  customfield.NewNestedObjectType[XTweetTweetRetweetedTweetEditDataSourceModel](ctx),
 								Attributes: map[string]schema.Attribute{
+									"initial_tweet_id": schema.StringAttribute{Computed: true},
 									"editable_until_msecs": schema.StringAttribute{
 										Computed: true,
 									},
@@ -1945,6 +2256,22 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								CustomType: customfield.NewNestedObjectListType[XTweetTweetRetweetedTweetMediaDataSourceModel](ctx),
 								NestedObject: schema.NestedAttributeObject{
 									Attributes: map[string]schema.Attribute{
+										"adult_content":             schema.BoolAttribute{Computed: true},
+										"availability_reason":       schema.StringAttribute{Computed: true},
+										"description":               schema.StringAttribute{Computed: true},
+										"edited_with_native_editor": schema.BoolAttribute{Computed: true},
+										"embeddable":                schema.BoolAttribute{Computed: true},
+										"graphic_violence":          schema.BoolAttribute{Computed: true},
+										"grok_image_annotation":     schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[GrokImageAnnotationModel](ctx), Attributes: grokImageAnnotationAttributes()},
+										"grok_post_id":              schema.StringAttribute{Computed: true},
+										"other_sensitive_content":   schema.BoolAttribute{Computed: true},
+										"source_status_id":          schema.StringAttribute{Computed: true},
+										"source_user":               schema.StringAttribute{Description: "Source profile as JSON. Use jsondecode to read its fields.", Computed: true, CustomType: jsontypes.NormalizedType{}},
+										"source_user_id":            schema.StringAttribute{Computed: true},
+										"tags":                      schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[TagsModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: tagsAttributes()}},
+										"title":                     schema.StringAttribute{Computed: true},
+										"visit_site_url":            schema.StringAttribute{Computed: true},
+										"watch_now_url":             schema.StringAttribute{Computed: true},
 										"media_url": schema.StringAttribute{
 											Description: "Media preview URL",
 											Computed:    true,
@@ -2103,6 +2430,8 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								Computed:    true,
 								CustomType:  customfield.NewNestedObjectType[XTweetTweetRetweetedTweetNoteTweetDataSourceModel](ctx),
 								Attributes: map[string]schema.Attribute{
+									"inline_media": schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[InlineMediaModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: inlineMediaAttributes()}},
+									"note_id":      schema.StringAttribute{Computed: true},
 									"text": schema.StringAttribute{
 										Computed: true,
 									},
@@ -2247,4 +2576,394 @@ func (d *XTweetDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 
 func (d *XTweetDataSource) ConfigValidators(_ context.Context) []datasource.ConfigValidator {
 	return []datasource.ConfigValidator{}
+}
+
+func accountBasedInAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"level":       schema.StringAttribute{Computed: true},
+		"observed_at": schema.StringAttribute{Computed: true},
+		"value":       schema.StringAttribute{Computed: true},
+	}
+}
+
+func birthdateAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"day":   schema.Int64Attribute{Computed: true},
+		"month": schema.Int64Attribute{Computed: true},
+		"year":  schema.Int64Attribute{Computed: true},
+	}
+}
+
+func profileContactInfoEmailsAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"domain":     schema.StringAttribute{Computed: true},
+		"source":     schema.StringAttribute{Computed: true},
+		"value":      schema.StringAttribute{Computed: true},
+		"written_as": schema.StringAttribute{Computed: true},
+	}
+}
+
+func profileContactInfoLinksAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"network": schema.StringAttribute{Computed: true},
+		"source":  schema.StringAttribute{Computed: true},
+		"url":     schema.StringAttribute{Computed: true},
+	}
+}
+
+func profileContactInfoPhonesAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"source":     schema.StringAttribute{Computed: true},
+		"value":      schema.StringAttribute{Computed: true},
+		"written_as": schema.StringAttribute{Computed: true},
+	}
+}
+
+func profileContactInfoAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"emails": schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[ProfileContactInfoEmailsModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: profileContactInfoEmailsAttributes()}},
+		"links":  schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[ProfileContactInfoLinksModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: profileContactInfoLinksAttributes()}},
+		"phones": schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[ProfileContactInfoPhonesModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: profileContactInfoPhonesAttributes()}},
+	}
+}
+
+func userTipJarAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"bandcamp_handle": schema.StringAttribute{Computed: true},
+		"bitcoin_handle":  schema.StringAttribute{Computed: true},
+		"cash_app_handle": schema.StringAttribute{Computed: true},
+		"ethereum_handle": schema.StringAttribute{Computed: true},
+		"gofundme_handle": schema.StringAttribute{Computed: true},
+		"is_enabled":      schema.BoolAttribute{Computed: true},
+		"patreon_handle":  schema.StringAttribute{Computed: true},
+		"pay_pal_handle":  schema.StringAttribute{Computed: true},
+		"venmo_handle":    schema.StringAttribute{Computed: true},
+	}
+}
+
+func usernameChangesAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"count":           schema.Int64Attribute{Computed: true},
+		"last_changed_at": schema.StringAttribute{Computed: true},
+	}
+}
+
+func verificationReasonEntitiesAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"from_index": schema.Int64Attribute{Computed: true},
+		"to_index":   schema.Int64Attribute{Computed: true},
+		"url":        schema.StringAttribute{Computed: true},
+		"url_type":   schema.StringAttribute{Computed: true},
+	}
+}
+
+func verificationReasonAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"entities": schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[VerificationReasonEntitiesModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: verificationReasonEntitiesAttributes()}},
+		"text":     schema.StringAttribute{Computed: true},
+	}
+}
+
+func userWorkExperienceCompanyImageAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"media_id": schema.StringAttribute{Computed: true},
+		"url":      schema.StringAttribute{Computed: true},
+	}
+}
+
+func userWorkExperienceCompanyUserAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"id":                       schema.StringAttribute{Computed: true},
+		"name":                     schema.StringAttribute{Computed: true},
+		"profile_picture":          schema.StringAttribute{Computed: true},
+		"profile_picture_original": schema.StringAttribute{Computed: true},
+		"username":                 schema.StringAttribute{Computed: true},
+		"verified_type":            schema.StringAttribute{Computed: true},
+	}
+}
+
+func userWorkExperienceEntryAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"company_image":   schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[UserWorkExperienceCompanyImageModel](ctx), Attributes: userWorkExperienceCompanyImageAttributes()},
+		"company_name":    schema.StringAttribute{Computed: true},
+		"company_user":    schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[UserWorkExperienceCompanyUserModel](ctx), Attributes: userWorkExperienceCompanyUserAttributes()},
+		"description":     schema.StringAttribute{Computed: true},
+		"employment_type": schema.StringAttribute{Computed: true},
+		"end_month":       schema.Int64Attribute{Computed: true},
+		"end_year":        schema.Int64Attribute{Computed: true},
+		"id":              schema.StringAttribute{Computed: true},
+		"location":        schema.StringAttribute{Computed: true},
+		"start_month":     schema.Int64Attribute{Computed: true},
+		"start_year":      schema.Int64Attribute{Computed: true},
+		"title":           schema.StringAttribute{Computed: true},
+	}
+}
+
+func userAuxiliaryLabelAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"badge_url":               schema.StringAttribute{Computed: true},
+		"description":             schema.StringAttribute{Computed: true},
+		"url":                     schema.StringAttribute{Computed: true},
+		"user_label_display_type": schema.StringAttribute{Computed: true},
+		"user_label_type":         schema.StringAttribute{Computed: true},
+	}
+}
+
+func tweetAuthorUnavailableAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"message": schema.StringAttribute{Computed: true},
+		"reason":  schema.StringAttribute{Description: "Reason supplied by X.", Computed: true},
+	}
+}
+
+func cashtagAttachmentsAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"candle_size":  schema.StringAttribute{Computed: true},
+		"cashtag":      schema.StringAttribute{Computed: true},
+		"end_time":     schema.StringAttribute{Computed: true},
+		"size_variant": schema.Int64Attribute{Computed: true},
+		"start_time":   schema.StringAttribute{Computed: true},
+		"timeframe":    schema.StringAttribute{Computed: true},
+	}
+}
+
+func unavailableReasonAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"reason": schema.StringAttribute{Description: "Reason supplied by X.", Computed: true},
+	}
+}
+
+func conversationControlAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"allowed_country_codes": schema.ListAttribute{Computed: true, CustomType: customfield.NewListType[types.String](ctx), ElementType: types.StringType},
+		"invite_via_mention":    schema.BoolAttribute{Computed: true},
+		"mode":                  schema.StringAttribute{Computed: true},
+		"owner_id":              schema.StringAttribute{Computed: true},
+		"owner_username":        schema.StringAttribute{Computed: true},
+		"policy":                schema.StringAttribute{Computed: true},
+	}
+}
+
+func tweetPointAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"coordinates": schema.ListAttribute{Computed: true, CustomType: customfield.NewListType[types.Float64](ctx), ElementType: types.Float64Type},
+		"type":        schema.StringAttribute{Computed: true},
+	}
+}
+
+func tweetExclusiveContentAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"creator_user_name": schema.StringAttribute{Computed: true},
+		"subscribe_url":     schema.StringAttribute{Computed: true},
+	}
+}
+
+func tweetInterstitialTextEntitiesRefAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"screen_name": schema.StringAttribute{Computed: true},
+		"text":        schema.StringAttribute{Computed: true},
+		"type":        schema.StringAttribute{Computed: true},
+		"url":         schema.StringAttribute{Computed: true},
+		"url_type":    schema.StringAttribute{Computed: true},
+	}
+}
+
+func tweetInterstitialTextEntitiesAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"from_index": schema.Int64Attribute{Computed: true},
+		"ref":        schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetInterstitialTextEntitiesRefModel](ctx), Attributes: tweetInterstitialTextEntitiesRefAttributes()},
+		"to_index":   schema.Int64Attribute{Computed: true},
+	}
+}
+
+func tweetInterstitialTextAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"entities": schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[TweetInterstitialTextEntitiesModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: tweetInterstitialTextEntitiesAttributes(ctx)}},
+		"rtl":      schema.BoolAttribute{Computed: true},
+		"text":     schema.StringAttribute{Computed: true},
+	}
+}
+
+func tweetInterstitialAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"display_type": schema.StringAttribute{Computed: true},
+		"text":         schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetInterstitialTextModel](ctx), Attributes: tweetInterstitialTextAttributes(ctx)},
+	}
+}
+
+func limitedActionsPromptAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"cta_type": schema.StringAttribute{Computed: true},
+		"headline": schema.StringAttribute{Computed: true},
+		"metadata": schema.MapAttribute{Computed: true, CustomType: customfield.NewMapType[jsontypes.Normalized](ctx), ElementType: jsontypes.NormalizedType{}},
+		"subtext":  schema.StringAttribute{Computed: true},
+	}
+}
+
+func limitedActionsAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"action": schema.StringAttribute{Computed: true},
+		"prompt": schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[LimitedActionsPromptModel](ctx), Attributes: limitedActionsPromptAttributes(ctx)},
+	}
+}
+
+func liveEventContextAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"image_url": schema.StringAttribute{Computed: true},
+		"title":     schema.StringAttribute{Computed: true},
+		"url":       schema.StringAttribute{Computed: true},
+	}
+}
+
+func quotedTweetPermalinkAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"display_url":  schema.StringAttribute{Computed: true},
+		"expanded_url": schema.StringAttribute{Computed: true},
+		"url":          schema.StringAttribute{Computed: true},
+	}
+}
+
+func softInterventionTextEntitiesRefAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"screen_name": schema.StringAttribute{Computed: true},
+		"text":        schema.StringAttribute{Computed: true},
+		"type":        schema.StringAttribute{Computed: true},
+		"url":         schema.StringAttribute{Computed: true},
+		"url_type":    schema.StringAttribute{Computed: true},
+	}
+}
+
+func softInterventionTextEntitiesAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"from_index": schema.Int64Attribute{Computed: true},
+		"ref":        schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[SoftInterventionTextEntitiesRefModel](ctx), Attributes: softInterventionTextEntitiesRefAttributes()},
+		"to_index":   schema.Int64Attribute{Computed: true},
+	}
+}
+
+func softInterventionTextAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"entities": schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[SoftInterventionTextEntitiesModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: softInterventionTextEntitiesAttributes(ctx)}},
+		"rtl":      schema.BoolAttribute{Computed: true},
+		"text":     schema.StringAttribute{Computed: true},
+	}
+}
+
+func softInterventionURLAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"url":      schema.StringAttribute{Computed: true},
+		"url_type": schema.StringAttribute{Computed: true},
+	}
+}
+
+func softInterventionAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"display_type":     schema.StringAttribute{Computed: true},
+		"engagement_nudge": schema.BoolAttribute{Computed: true},
+		"text":             schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[SoftInterventionTextModel](ctx), Attributes: softInterventionTextAttributes(ctx)},
+		"url":              schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[SoftInterventionURLModel](ctx), Attributes: softInterventionURLAttributes()},
+	}
+}
+
+func sportsContextCompetitorsAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"abbreviation":  schema.StringAttribute{Computed: true},
+		"color":         schema.StringAttribute{Computed: true},
+		"dark_logo_url": schema.StringAttribute{Computed: true},
+		"is_active":     schema.BoolAttribute{Computed: true},
+		"is_winner":     schema.BoolAttribute{Computed: true},
+		"logo_url":      schema.StringAttribute{Computed: true},
+		"name":          schema.StringAttribute{Computed: true},
+		"score":         schema.StringAttribute{Computed: true},
+		"team_id":       schema.StringAttribute{Computed: true},
+	}
+}
+
+func sportsContextAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"competitors":     schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[SportsContextCompetitorsModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: sportsContextCompetitorsAttributes()}},
+		"game_id":         schema.StringAttribute{Computed: true},
+		"league":          schema.StringAttribute{Computed: true},
+		"scheduled_at_ms": schema.Float64Attribute{Computed: true},
+		"state":           schema.StringAttribute{Computed: true},
+		"status_text":     schema.StringAttribute{Computed: true},
+		"title":           schema.StringAttribute{Computed: true},
+		"url":             schema.StringAttribute{Computed: true},
+	}
+}
+
+func tweetSubscriberBadgeAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"creator_id": schema.StringAttribute{Computed: true},
+	}
+}
+
+func textHighlightsAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"end_index":   schema.Int64Attribute{Computed: true},
+		"start_index": schema.Int64Attribute{Computed: true},
+	}
+}
+
+func tweetTombstoneTextEntitiesRefAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"screen_name": schema.StringAttribute{Computed: true},
+		"text":        schema.StringAttribute{Computed: true},
+		"type":        schema.StringAttribute{Computed: true},
+		"url":         schema.StringAttribute{Computed: true},
+		"url_type":    schema.StringAttribute{Computed: true},
+	}
+}
+
+func tweetTombstoneTextEntitiesAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"from_index": schema.Int64Attribute{Computed: true},
+		"ref":        schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetTombstoneTextEntitiesRefModel](ctx), Attributes: tweetTombstoneTextEntitiesRefAttributes()},
+		"to_index":   schema.Int64Attribute{Computed: true},
+	}
+}
+
+func tweetTombstoneTextAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"entities": schema.ListNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectListType[TweetTombstoneTextEntitiesModel](ctx), NestedObject: schema.NestedAttributeObject{Attributes: tweetTombstoneTextEntitiesAttributes(ctx)}},
+		"rtl":      schema.BoolAttribute{Computed: true},
+		"text":     schema.StringAttribute{Computed: true},
+	}
+}
+
+func tweetTombstoneAttributes(ctx context.Context) map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"text": schema.SingleNestedAttribute{Computed: true, CustomType: customfield.NewNestedObjectType[TweetTombstoneTextModel](ctx), Attributes: tweetTombstoneTextAttributes(ctx)},
+		"type": schema.StringAttribute{Computed: true},
+	}
+}
+
+func userReferenceErrorsAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"message": schema.StringAttribute{Computed: true},
+		"reason":  schema.StringAttribute{Description: "Reason supplied by X.", Computed: true},
+	}
+}
+
+func grokImageAnnotationAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"prompt":           schema.StringAttribute{Computed: true},
+		"upsampled_prompt": schema.StringAttribute{Computed: true},
+	}
+}
+
+func tagsAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"name":        schema.StringAttribute{Computed: true},
+		"screen_name": schema.StringAttribute{Computed: true},
+		"type":        schema.StringAttribute{Computed: true},
+		"user_id":     schema.StringAttribute{Computed: true},
+	}
+}
+
+func inlineMediaAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"index":    schema.Int64Attribute{Computed: true},
+		"media_id": schema.StringAttribute{Computed: true},
+	}
 }

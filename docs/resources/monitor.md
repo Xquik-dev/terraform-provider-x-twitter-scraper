@@ -23,7 +23,8 @@ Available values are "tweet.new", "tweet.reply", "tweet.retweet", "tweet.quote",
 
 ### Optional
 
-- `is_active` (Boolean)
+- `is_active` (Boolean) New account monitors start active. Set this to false to pause an existing monitor.
+- `name` (String) Use 1 to 80 characters. Remove name to clear the label.
 
 ### Read-Only
 
@@ -32,5 +33,5 @@ Available values are "tweet.new", "tweet.reply", "tweet.retweet", "tweet.quote",
 - `next_billing_at` (String) Next hourly credit charge time for this account monitor.
 - `paused_at` (String) When Xquik automatically paused this monitor.
 - `paused_reason` (String) Why Xquik automatically paused this monitor.
-The only available value is "x_user_not_found".
+Available values are "insufficient_credits", "x_account_protected" and "x_user_not_found".
 - `x_user_id` (String)

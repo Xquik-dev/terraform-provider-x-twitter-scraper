@@ -38,6 +38,14 @@ func TestDataSourcesReadTheSpecExamples(t *testing.T) {
 		fixture  string
 		want     map[string]stateWant
 	}{
+		{"x-twitter-scraper_account", "", "/api/v1/account", "account.json", map[string]stateWant{
+			"subscription.status": wantText("active"), "subscription.tier": wantText("pro"),
+			"subscription.current_period_end": wantText("2026-10-01T00:00:00Z"),
+			"credit_info.auto_topup_stopped":  wantBool(false),
+		}},
+		{"x-twitter-scraper_monitor", "12", "/api/v1/monitors/12", "monitor.json", map[string]stateWant{
+			"name": wantText("Launch"), "paused_reason": wantText("x_account_protected"),
+		}},
 		{"x-twitter-scraper_event", "9", "/api/v1/events/9", "event_post.json", map[string]stateWant{
 			"monitor_type":    wantText("post"),
 			"monitor_name":    wantText("Launch"),
@@ -138,6 +146,17 @@ func TestDataSourcesReadTheSpecExamples(t *testing.T) {
 			"connected_at": wantNull{},
 		}},
 		{"x-twitter-scraper_x_tweet", "2031735300000000000", "/api/v1/x/tweets/2031735300000000000", "x_tweet.json", map[string]stateWant{
+			"tweet.community_unavailable.reason":                                 wantText("Suspended"),
+			"tweet.quoted_tweet.community_unavailable.reason":                    wantText("Deleted"),
+			"tweet.retweeted_tweet.community_unavailable":                        wantNull{},
+			"tweet.parent_tweet.communityUnavailable.reason":                     wantText("Private"),
+			"tweet.unknown_counts.0":                                             wantText("likeCount"),
+			"tweet.media.0.other_sensitive_content":                              wantBool(false),
+			"tweet.media.0.tags.0.user_id":                                       wantText("12"),
+			"tweet.is_retweet":                                                   wantBool(true),
+			"author.work_experience.0.company_name":                              wantText("Example"),
+			"author.affiliates_highlighted_label.auxiliary_labels.0.description": wantText("Automated"),
+			"author.identity_verification.override_verified_year":                wantNumber(2020),
 			"tweet.id":                                   wantText("2031735300000000000"),
 			"tweet.quoted_tweet.quoted_tweet.text":       wantText("Quoted quote"),
 			"tweet.quoted_tweet.retweeted_tweet.text":    wantText("Quoted retweet"),
