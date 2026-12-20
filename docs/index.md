@@ -1,10 +1,10 @@
 ---
-page_title: "X API & Twitter API Terraform provider by Xquik"
+page_title: "Terraform Twitter Monitor, X API & Twitter API Provider by Xquik"
 description: |-
-  X API & Twitter API Terraform provider by Xquik for monitors, signed webhooks & durable X actions. Not affiliated with X Corp.
+  X API & Twitter API Terraform provider by Xquik for Twitter monitors & Twitter webhooks. Not affiliated with X Corp.
 ---
 
-# X API & Twitter API Terraform provider by Xquik
+# Terraform Twitter Monitor, X API & Twitter API Provider by Xquik
 
 Use this X API & Twitter API Terraform provider to manage X automation as code.
 It turns Xquik monitors, signed webhooks, drafts & X actions into Terraform resources.

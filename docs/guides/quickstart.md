@@ -1,4 +1,4 @@
-# Xquik Terraform provider quickstart
+# Xquik Terraform Provider Quickstart
 
 Manage X API monitors, signed webhooks, and durable write actions with Terraform.
 
@@ -61,7 +61,7 @@ Store the returned HMAC secret in a secure secret manager.
 
 ## Publish a tweet
 
-Give each intended write one stable idempotency key.
+Give each intended write 1 stable idempotency key.
 
 ```hcl
 resource "x-twitter-scraper_x_tweet" "announcement" {

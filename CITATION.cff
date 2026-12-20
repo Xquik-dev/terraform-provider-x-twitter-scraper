@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: If you use Xquik Terraform provider for Twitter monitors & webhooks, cite it using this metadata.
-title: Xquik Terraform provider for Twitter monitors & webhooks
+message: Cite the Xquik X API & Twitter API Terraform provider with this metadata.
+title: Xquik Terraform Twitter Monitor, X API & Twitter API Provider
 type: software
 abstract: >-
   Terraform Twitter provider for Xquik. Manage Twitter monitors, signed

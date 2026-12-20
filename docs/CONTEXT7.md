@@ -1,4 +1,4 @@
-# Context7 guide for the Xquik Terraform provider
+# Context7 Guide for the Xquik Terraform Provider
 
 Use this guide for the provider contract. Terraform manages X API monitors,
 webhooks, content workflows, and approved X actions. Use the REST API for
@@ -67,9 +67,9 @@ resource "x-twitter-scraper_x_tweet" "announcement" {
 }
 ```
 
-Give each intended request one stable idempotency key. Changing the request
+Give each intended request 1 stable idempotency key. Changing the request
 replaces the resource, so give the new write a new key. The provider waits for
-a verified terminal state and never blindly retries an uncertain dispatch.
+a terminal state and never retries an uncertain dispatch.
 
 ## Resource map
 
