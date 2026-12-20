@@ -3,13 +3,12 @@
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This Terraform Twitter provider calls the Xquik X API & Twitter API.
+This Terraform Twitter provider calls the Xquik REST API.
 
 Monitor Twitter accounts, monitor Twitter for keywords & run signed Twitter webhooks as code.
 Provision X (Twitter) monitors, drafts & durable actions as Terraform resources.
 
-Xquik is the world's fastest and cheapest X (Twitter) scraper service.
-It returns the most complete X (Twitter) data as a cheap Twitter API.
+Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 Xquik is independent and not affiliated with X Corp.
@@ -112,10 +111,10 @@ Uncertain retries keep the same idempotency key.
 - `x_write_action` for durable write status
 - `support_ticket` for support requests
 
-## Scrape Twitter & export Twitter followers outside Terraform
+## Run Twitter search & export Twitter followers outside Terraform
 
-Use the [Xquik REST API](https://docs.xquik.com/api-reference/overview) to scrape Twitter, scrape tweets & export Twitter followers.
-Use an Xquik SDK for application code.
+Use the [Xquik REST API](https://docs.xquik.com/api-reference/overview) to run Twitter search and scrape tweets.
+Scrape Twitter profiles & export Twitter followers with an Xquik SDK.
 
 ## Authenticate
 
@@ -148,9 +147,9 @@ Report vulnerabilities through [GitHub private reporting](SECURITY.md).
 
 ## Questions
 
-### Do I need an X API developer account?
+### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik X API key.
+No. Public reads need only an Xquik API key.
 Private reads & account actions need a connected X (Twitter) account.
 
 ### Is this an X API alternative & Twitter API alternative?

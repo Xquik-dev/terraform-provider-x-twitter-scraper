@@ -12,8 +12,7 @@ Scrape Twitter search, timelines & followers with the [Xquik REST API](https://d
 That API works as a Twitter scraper & tweet scraper for your apps.
 The provider is a Twitter API alternative built on that same API.
 
-Xquik is the world's fastest and cheapest X (Twitter) scraper service.
-It returns the most complete X (Twitter) data as a cheap Twitter API.
+Xquik is the world's fastest and cheapest X Twitter scraper service with the most complete X data.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 
 > Xquik is an independent third-party service. Not affiliated with X Corp.
