@@ -1,15 +1,15 @@
-# Terraform X (Twitter) Monitor & API Provider by Xquik
+# Terraform Twitter Monitor, X API & Twitter API Provider by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This Terraform provider calls the Xquik X (Twitter) API.
+This Terraform Twitter provider calls the Xquik X API & Twitter API.
 
-Manage Twitter monitors & signed Twitter webhooks as code with this Terraform provider.
-Provision X (Twitter) account monitors, keyword monitors, drafts & durable actions as Terraform resources.
+Monitor Twitter accounts, monitor Twitter for keywords & run signed Twitter webhooks as code.
+Provision X (Twitter) monitors, drafts & durable actions as Terraform resources.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service.
-It returns the most complete X (Twitter) data.
+It returns the most complete X (Twitter) data as a cheap Twitter API.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 Xquik is independent and not affiliated with X Corp.
@@ -48,7 +48,7 @@ Then run `terraform init`.
 
 ## Create a Twitter monitor & Twitter webhook
 
-A monitor watches 1 account. The webhook receives each HMAC-signed post & reply.
+A Twitter monitor watches 1 account. The Twitter webhook receives each HMAC-signed post & reply.
 
 ```hcl
 resource "x-twitter-scraper_monitor" "founder" {
@@ -82,7 +82,7 @@ Checked on 2026-12-07. See each number with its date & source on [xquik.com/en/b
 
 <!-- trust:end -->
 
-## Manage durable X (Twitter) automation
+## Monitor Twitter accounts, keywords & durable X (Twitter) automation
 
 | Workflow | Resources |
 | --- | --- |
@@ -112,9 +112,9 @@ Uncertain retries keep the same idempotency key.
 - `x_write_action` for durable write status
 - `support_ticket` for support requests
 
-## Run Twitter search outside Terraform
+## Scrape Twitter & export Twitter followers outside Terraform
 
-Use the [Xquik REST API](https://docs.xquik.com/api-reference/overview) for X (Twitter) search, timelines & follower exports.
+Use the [Xquik REST API](https://docs.xquik.com/api-reference/overview) to scrape Twitter, scrape tweets & export Twitter followers.
 Use an Xquik SDK for application code.
 
 ## Authenticate
@@ -148,14 +148,15 @@ Report vulnerabilities through [GitHub private reporting](SECURITY.md).
 
 ## Questions
 
-### Do I need an X (Twitter) developer account?
+### Do I need an X API developer account?
 
-No. Public reads need only an Xquik API key.
+No. Public reads need only an Xquik X API key.
 Private reads & account actions need a connected X (Twitter) account.
 
-### Is this the official X API?
+### Is this an X API alternative & Twitter API alternative?
 
-No. Xquik is an independent X (Twitter) API alternative. This provider calls the Xquik REST API.
+Yes. Xquik is an independent X API alternative and cheap Twitter API.
+This Terraform provider calls the Xquik REST API with pay-per-use Twitter API pricing.
 
 ## More Xquik tools
 
