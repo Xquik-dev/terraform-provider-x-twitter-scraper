@@ -170,7 +170,17 @@ A release is the annotated tag `v<version>` plus a GitHub release that holds
 what the Terraform Registry reads. That is 1 zip per platform, the registry
 manifest, the SHA256SUMS file and its binary GPG signature.
 
-Maintainers release from their own machine with `bin/release-local`. It runs
+Push the version tag on `main` to start [Release](.github/workflows/release.yml).
+For a manual run, select `main` and enter the existing tag.
+GoReleaser signs the checksums and uploads the provider and manifest to a draft.
+The workflow compares every uploaded file with the build before publishing.
+
+Set `GPG_PRIVATE_KEY` to the Terraform Registry signing key and `PASSPHRASE` to its passphrase.
+Store both as repository secrets.
+
+### Local releases
+
+Maintainers can still release with `bin/release-local`. It runs
 from a clean `main` that matches `origin/main`, and it takes these steps.
 
 1. Reads the version from `.release-please-manifest.json`
