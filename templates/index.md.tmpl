@@ -1,10 +1,10 @@
 ---
-page_title: "X API & Twitter API Terraform provider by Xquik"
+page_title: "X API & Twitter API Terraform Provider by Xquik"
 description: |-
-  X API & Twitter API Terraform provider by Xquik for monitors, signed webhooks & durable X actions. Not affiliated with X Corp.
+  Terraform X (Twitter) API provider by Xquik for monitors, signed webhooks & X actions. Not affiliated with X Corp.
 ---
 
-# X API & Twitter API Terraform provider by Xquik
+# X API & Twitter API Terraform Provider by Xquik
 
 Use this X API & Twitter API Terraform provider to manage X automation as code.
 It turns Xquik monitors, signed webhooks, drafts & X actions into Terraform resources.
@@ -12,7 +12,8 @@ Scrape Twitter search, timelines & followers with the [Xquik REST API](https://d
 That API works as a Twitter scraper & tweet scraper for your apps.
 The provider is a Twitter API alternative built on that same API.
 
-Xquik is the world's fastest and cheapest X Twitter scraper service with the most complete X data.
+Xquik is the world's fastest and cheapest X (Twitter) scraper service.
+It returns the most complete X (Twitter) data.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 
 > Xquik is an independent third-party service. Not affiliated with X Corp.
