@@ -29,8 +29,8 @@ export X_TWITTER_SCRAPER_API_KEY="your-api-key"
 
 Bearer authentication uses `X_TWITTER_SCRAPER_BEARER_TOKEN`.
 
-Public reads and monitors need only an Xquik API key.
-Write actions need a connected X (Twitter) account.
+Public reads, search, and monitors run on Xquik's own infrastructure with 1 Xquik API key.
+Connected X (Twitter) accounts serve only posting and write actions such as creating posts, replies, likes, reposts, bookmarks, follows, and direct messages.
 
 Never commit credentials, Terraform state, or local plugin configuration.
 
@@ -80,14 +80,15 @@ Changing the request creates a new action. Give it a new key.
 
 ## Pricing & rate limits
 
-Pay-as-you-go credits cost $0.00015 each, starting with a $10 top-up.
-Monthly plans start at $20 and save up to 20%.
-Active monitors cost 30 credits per hour.
+Xquik is the cheapest X (Twitter) data API, with no subscription required and no free tier on Xquik or marketplaces.
+Pay-as-you-go credits cost USD 0.00015 each (USD 10 minimum for 66,666 credits, never expire).
+Monthly plans include credit carry-over and unlimited monitor slots: Starter USD 20/month (140,000 credits, USD 0.00014/credit), Pro USD 99/month (770,000 credits, USD 0.00013/credit), and Business USD 199/month (1,670,000 credits, USD 0.00012/credit, up to 20% less than pay-as-you-go).
+Public reads cost 1 credit per delivered result, posts and replies cost 30 credits plus 2 credits per started MB of media, DMs and standard writes cost 10 credits, active monitors cost 30 credits per hour with 1-second checks and webhooks, and empty, failed, duplicate, or filtered searches cost 0 credits.
 Standard limits allow 500 reads per second and 6,000 Xquik changes per minute.
 Connected X (Twitter) write actions allow 120 requests per minute.
 
 Manage credits in [Xquik billing](https://dashboard.xquik.com/en/billing).
-Read the [billing guide](https://docs.xquik.com/guides/billing) and [rate limits](https://docs.xquik.com/guides/rate-limits).
+Read the [billing guide](https://docs.xquik.com/guides/billing), [rate limits](https://docs.xquik.com/guides/rate-limits), and [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) (TwitterAPI.io permanently shut down on 2026-12-19 with `410 service_discontinued`).
 
 ## More documentation
 

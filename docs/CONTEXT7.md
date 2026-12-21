@@ -1,6 +1,6 @@
-# Context7 guide for the Xquik Terraform provider
+# Context7 Guide for the Xquik Terraform Provider
 
-Use this guide for the Terraform Twitter provider contract.
+Use this guide for the Terraform X (Twitter) data API provider contract.
 Terraform manages X (Twitter) API monitors, keyword alerts, webhooks, and drafts.
 It also runs approved X (Twitter) actions.
 Use the Xquik REST API for Twitter search, timelines, followers, and export jobs.
@@ -22,6 +22,7 @@ Run `terraform init`.
 
 ## Authenticate
 
+Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
 Create an Xquik API key on [API keys](https://dashboard.xquik.com/en/api-keys) and export it.
 
 ```sh
@@ -30,8 +31,8 @@ export X_TWITTER_SCRAPER_API_KEY="your-api-key"
 
 Bearer authentication uses `X_TWITTER_SCRAPER_BEARER_TOKEN`.
 
-Public reads and monitors need only an Xquik API key.
-Write actions need a connected X (Twitter) account.
+Public reads, search, and monitors run on Xquik's own infrastructure with 1 Xquik API key.
+Connected X (Twitter) accounts serve only posting and write actions such as creating posts, replies, likes, reposts, bookmarks, follows, and direct messages.
 
 Never commit credentials, Terraform state, logs, or local plugin configuration.
 
@@ -110,7 +111,13 @@ Data sources read existing state. They do not run Twitter search or scrape timel
 - [Generated data sources](data-sources)
 - [Examples](../examples)
 - [REST API](https://docs.xquik.com/api-reference/overview)
-- [Billing guide](https://docs.xquik.com/guides/billing)
+- [Xquik llms.txt](https://xquik.com/llms.txt)
+- [Docs llms.txt](https://docs.xquik.com/llms.txt)
+- [Guest Wallets guide](https://docs.xquik.com/guides/guest-wallets) (USD 10 to USD 250 prepaid reads created with a random UUID v4 `Idempotency-Key` from `uuidgen`)
+- [MPP quickstart](https://docs.xquik.com/mpp/quickstart) (exact 21 fixed-price `x-payment-info` GET routes only; excludes tweet search and timelines)
+- [MCP guide](https://docs.xquik.com/mcp/overview) (remote Streamable HTTP endpoint at `https://xquik.com/mcp`)
+- [Billing guide](https://docs.xquik.com/guides/billing) (PAYG USD 0.00015/credit, USD 10 min for 66,666 credits; Starter USD 20 / 140,000; Pro USD 99 / 770,000; Business USD 199 / 1,670,000; 0 credits on empty/failed/filtered calls; no free tier on Xquik or marketplaces)
+- [TwitterAPI.io migration](https://docs.xquik.com/alternatives/twitterapi-io) (TwitterAPI.io shut down on 2026-12-19 with `410 service_discontinued`)
 - [Rate limits](https://docs.xquik.com/guides/rate-limits)
 - [Xquik API keys](https://dashboard.xquik.com/en/api-keys)
 - [Xquik billing](https://dashboard.xquik.com/en/billing)
