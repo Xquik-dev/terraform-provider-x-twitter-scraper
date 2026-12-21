@@ -18,7 +18,8 @@ concurrency:
 
 jobs:
   release:
-    if: github.repository == 'Xquik-dev/terraform-provider-x-twitter-scraper' && github.event.deleted != true
+    if: github.repository == 'Xquik-dev/terraform-provider-x-twitter-scraper' && github.ref_type == 'tag' && github.event.deleted != true
+    environment: release
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
@@ -30,7 +31,7 @@ jobs:
         shell: bash
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z][0-9A-Za-z.-]*)?$ ]]
-          [[ "$GITHUB_REF" == "refs/tags/$TAG" || "$GITHUB_REF" == refs/heads/main ]]
+          [[ "$GITHUB_REF" == "refs/tags/$TAG" ]]
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -45,9 +46,7 @@ jobs:
         shell: bash
         run: |
           git merge-base --is-ancestor HEAD origin/main
-          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
-            [[ "$(git rev-parse HEAD)" == "$(git rev-parse "$GITHUB_SHA^{commit}")" ]]
-          fi
+          [[ "$(git rev-parse HEAD)" == "$(git rev-parse "$GITHUB_SHA^{commit}")" ]]
           version=$(jq -er '."."' .release-please-manifest.json)
           [[ "$TAG" == "v$version" ]]
           grep -Fq "PackageVersion = \"$version\"" internal/version.go
@@ -77,8 +76,8 @@ jobs:
         if: steps.release.outputs.publish == 'true'
         id: gpg
         with:
-          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
-          passphrase: ${{ secrets.PASSPHRASE }}
+          gpg_private_key: ${{ secrets.X_TWITTER_SCRAPER_GPG_SIGNING_KEY }}
+          passphrase: ${{ secrets.X_TWITTER_SCRAPER_GPG_SIGNING_PASSWORD }}
           fingerprint: 0DC478C17474B9645C25B46C4900C25E85324F28
 
       - name: Build and upload the draft with GoReleaser

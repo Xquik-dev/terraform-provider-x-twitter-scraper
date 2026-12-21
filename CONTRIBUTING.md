@@ -171,12 +171,13 @@ what the Terraform Registry reads. That is 1 zip per platform, the registry
 manifest, the SHA256SUMS file and its binary GPG signature.
 
 Push the version tag on `main` to start [Release](.github/workflows/release.yml).
-For a manual run, select `main` and enter the existing tag.
+For a manual run, select the tag and enter the same tag as input.
 GoReleaser signs the checksums and uploads the provider and manifest to a draft.
 The workflow compares every uploaded file with the build before publishing.
 
-Set `GPG_PRIVATE_KEY` to the Terraform Registry signing key and `PASSPHRASE` to its passphrase.
-Store both as repository secrets.
+The job requires approval in the `release` environment.
+Store the Terraform Registry signing key in the environment secret `X_TWITTER_SCRAPER_GPG_SIGNING_KEY`.
+Store its passphrase in `X_TWITTER_SCRAPER_GPG_SIGNING_PASSWORD` in the same environment.
 
 ### Local releases
 
