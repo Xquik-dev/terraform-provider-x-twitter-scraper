@@ -70,6 +70,7 @@ Read-Only:
 - `red` (Number)
 
 
+
 <a id="nestedatt--list--custom_banner--salient_rect"></a>
 ### Nested Schema for `list.custom_banner.salient_rect`
 
@@ -79,6 +80,7 @@ Read-Only:
 - `left` (Number) Pixels from the banner's left.
 - `top` (Number) Pixels from the banner's top.
 - `width` (Number) Width of the marked area.
+
 
 
 <a id="nestedatt--list--default_banner"></a>
@@ -112,6 +114,7 @@ Read-Only:
 - `red` (Number)
 
 
+
 <a id="nestedatt--list--default_banner--salient_rect"></a>
 ### Nested Schema for `list.default_banner.salient_rect`
 
@@ -121,6 +124,7 @@ Read-Only:
 - `left` (Number) Pixels from the banner's left.
 - `top` (Number) Pixels from the banner's top.
 - `width` (Number) Width of the marked area.
+
 
 
 <a id="nestedatt--list--owner"></a>
@@ -243,6 +247,7 @@ Read-Only:
 - `user_label_type` (String)
 
 
+
 <a id="nestedatt--list--owner--birthdate"></a>
 ### Nested Schema for `list.owner.birthdate`
 
@@ -294,6 +299,7 @@ Read-Only:
 Available values are "bio", "name", "location" and "url".
 - `value` (String) The digits, with a leading + when the account wrote a country code.
 - `written_as` (String) The account's own spelling of the number.
+
 
 
 <a id="nestedatt--list--owner--highlights_info"></a>
@@ -358,6 +364,7 @@ Read-Only:
 - `to_index` (Number)
 - `url` (String)
 - `url_type` (String)
+
 
 
 <a id="nestedatt--list--owner--work_experience"></a>
