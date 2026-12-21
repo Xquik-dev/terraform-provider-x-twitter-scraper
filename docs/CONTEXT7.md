@@ -1,8 +1,9 @@
 # Context7 Guide for the Xquik Terraform Provider
 
-Use this guide for the provider contract. Terraform manages X API monitors,
-webhooks, content workflows, and approved X actions. Use the REST API for
-Twitter search, timelines, followers, and export jobs.
+Use this guide for the Terraform Twitter provider contract.
+Terraform manages X (Twitter) API monitors, keyword alerts, webhooks, and drafts.
+It also runs approved X (Twitter) actions.
+Use the Xquik REST API for Twitter search, timelines, followers, and export jobs.
 
 ## Install
 
@@ -67,9 +68,9 @@ resource "x-twitter-scraper_x_tweet" "announcement" {
 }
 ```
 
-Give each intended request 1 stable idempotency key. Changing the request
-replaces the resource, so give the new write a new key. The provider waits for
-a terminal state and never retries an uncertain dispatch.
+Give each intended request 1 stable idempotency key.
+Changing the request replaces the resource, so give the new write a new key.
+The provider waits for a terminal state and never retries an uncertain dispatch.
 
 ## Resource map
 
