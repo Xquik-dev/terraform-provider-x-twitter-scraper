@@ -1,4 +1,4 @@
-# Context7 Guide for the Xquik Terraform Provider
+# Context7 guide for the Xquik Terraform provider
 
 Use this guide for the Terraform Twitter provider contract.
 Terraform manages X (Twitter) API monitors, keyword alerts, webhooks, and drafts.
@@ -12,7 +12,7 @@ terraform {
   required_providers {
     x-twitter-scraper = {
       source  = "Xquik-dev/x-twitter-scraper"
-      version = "~> 0.7"
+      version = "~> 0.10"
     }
   }
 }
@@ -22,13 +22,16 @@ Run `terraform init`.
 
 ## Authenticate
 
-Prefer environment variables.
+Create an Xquik API key on [API keys](https://dashboard.xquik.com/en/api-keys) and export it.
 
 ```sh
 export X_TWITTER_SCRAPER_API_KEY="your-api-key"
 ```
 
 Bearer authentication uses `X_TWITTER_SCRAPER_BEARER_TOKEN`.
+
+Public reads and monitors need only an Xquik API key.
+Write actions need a connected X (Twitter) account.
 
 Never commit credentials, Terraform state, logs, or local plugin configuration.
 
@@ -77,8 +80,8 @@ The provider waits for a terminal state and never retries an uncertain dispatch.
 - `compose`, `draft` and `style` for content
 - `monitor`, `monitor_keyword`, `monitor_post` and `webhook` for monitoring
 - `x_tweet` and `x_tweet_delete` for posts
-- `x_tweet_like`, `x_tweet_unlike`, `x_tweet_retweet` and `x_tweet_unretweet` for engagement
-- `x_user_follow`, `x_user_unfollow` and `x_user_remove_follower` for relationships
+- `x_tweet_bookmark`, `x_tweet_unbookmark`, `x_tweet_like`, `x_tweet_unlike`, `x_tweet_retweet` and `x_tweet_unretweet` for engagement
+- `x_user_follow`, `x_user_unfollow`, `x_user_remove_follower`, `x_user_block`, `x_user_unblock`, `x_user_mute` and `x_user_unmute` for relationships
 - `x_dm` and `x_media` for messages and media
 - `x_profile`, `x_profile_avatar` and `x_profile_banner` for profiles
 - `x_community`, `x_community_delete`, `x_community_join` and `x_community_leave` for communities
@@ -94,6 +97,7 @@ Prefix each name with `x-twitter-scraper_` inside Terraform blocks.
 - `monitor`, `monitor_keyword` and `event` for monitoring
 - `draw` for giveaway draws
 - `x_tweet`, `x_user` and `x_account` for X lookups
+- `x_list`, `x_job`, `x_space` and `x_broadcast` for Lists, jobs, Spaces and broadcasts
 - `x_write_action` for write status
 - `support_ticket` for support
 
@@ -106,6 +110,10 @@ Data sources read existing state. They do not run Twitter search or scrape timel
 - [Generated data sources](data-sources)
 - [Examples](../examples)
 - [REST API](https://docs.xquik.com/api-reference/overview)
+- [Billing guide](https://docs.xquik.com/guides/billing)
+- [Rate limits](https://docs.xquik.com/guides/rate-limits)
+- [Xquik API keys](https://dashboard.xquik.com/en/api-keys)
+- [Xquik billing](https://dashboard.xquik.com/en/billing)
 - [OpenAPI](https://xquik.com/openapi.json)
 - [Security policy](../SECURITY.md)
 

@@ -17,10 +17,10 @@
     "Authenticate with provider fields or the documented X_TWITTER_SCRAPER_* environment variables.",
     "Use docs/guides/quickstart.md for Registry installation, authentication, first resources, and validation.",
     "Use docs/index.md for provider schema and supported provider fields.",
-    "Use docs/resources for monitor, webhook, draft, tweet action, profile, style, support, community, media, and follower schemas.",
-    "Use docs/data-sources for account, monitor, tweet, user, draw, event, draft, style, write-action, and support lookups.",
+    "Use docs/resources for monitor, webhook, draft, tweet action, bookmark, block, mute, profile, style, support, community, media, and follower schemas.",
+    "Use docs/data-sources for account, activity, monitor, tweet, user, list, job, space, broadcast, draw, event, draft, style, write-action, and support lookups.",
     "Use examples/provider, examples/resources, and examples/data-sources for copyable Terraform blocks.",
-    "Pin the provider to a compatible 0.7 release and initialize it from the Terraform Registry.",
+    "Pin the provider to a compatible 0.10 release and initialize it from the Terraform Registry.",
     "Never commit API keys, bearer tokens, local credentials, Terraform state files, .terraformrc files, or local provider binaries."
   ],
   "url": "https://context7.com/xquik-dev/terraform-provider-x-twitter-scraper",
