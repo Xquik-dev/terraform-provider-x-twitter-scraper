@@ -1,4 +1,4 @@
-# Terraform Twitter Monitor & X (Twitter) API Provider by Xquik
+# Terraform Twitter Monitor & X (Twitter) API provider by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -156,7 +156,7 @@ Report vulnerabilities through [GitHub private reporting](SECURITY.md).
 ### Do I need an X (Twitter) developer account?
 
 No. Public reads and monitors run on Xquik's infrastructure with only an Xquik API key.
-Connected X (Twitter) accounts power posting and write actions, never public reads.
+Connected X (Twitter) accounts power private reads and write actions, never public reads.
 
 ### Is this an X (Twitter) API alternative?
 
