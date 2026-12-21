@@ -160,7 +160,7 @@ Connected X (Twitter) accounts power posting and write actions, never public rea
 
 ### Is this an X (Twitter) API alternative?
 
-Yes. Xquik is a cheap X (Twitter) API alternative, X (Twitter) compatible via REST.
+Yes. Xquik is an independent, cheap X (Twitter) API alternative with its own REST API.
 Pay-per-use X (Twitter) API pricing starts at $0.00015 per tweet or profile.
 Monthly plans cost up to 20% less.
 See the [billing guide](https://docs.xquik.com/guides/billing) for current plans and limits.
