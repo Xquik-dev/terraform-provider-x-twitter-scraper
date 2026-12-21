@@ -3,7 +3,7 @@
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This Terraform Twitter provider calls the Xquik X (Twitter) data API.
+This Terraform Twitter provider calls the Xquik X (Twitter) data API over the X (Twitter) REST API.
 
 Monitor Twitter accounts, monitor Twitter for keywords & run signed X (Twitter) webhooks as code.
 Provision X (Twitter) monitors, drafts & durable actions as Terraform resources.
@@ -132,7 +132,7 @@ Never commit credentials or Terraform state.
 ### Prepaid Guest Wallets
 
 For accountless REST access, prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) fund from USD 10 to USD 250 with no Xquik signup, at USD 0.00015 per credit.
-In Terraform, the `x-twitter-scraper_guest_wallet` resource creates checkouts.
+In Terraform, the `x-twitter-scraper_guest_wallet` resource creates checkouts and stores `api_key` and `idempotency_key` in Terraform state as sensitive attributes, so use encrypted remote state with strict access controls.
 Outside Terraform, create a hosted checkout after explicit confirmation with a cryptographically random UUID v4 `Idempotency-Key` from `uuidgen`.
 
 ```sh
@@ -145,7 +145,7 @@ XQUIK_GUEST_KEY=$(jq -r '.api_key' <<<"$response")
 checkout_url=$(jq -r '.checkout_url' <<<"$response")
 ```
 
-Store `api_key` and `Idempotency-Key` as secrets, never in logs, source code, or Terraform state.
+Store `api_key` and `Idempotency-Key` as secrets, never in logs or source code, and protect any Terraform state file that manages `x-twitter-scraper_guest_wallet`.
 Share only `checkout_url` to complete payment, then poll `GET https://xquik.com/api/v1/guest-wallets/status` with `Authorization: Bearer $XQUIK_GUEST_KEY` until `usable` is `true`.
 Guest Wallets cover eligible paid-read routes only (tweet search, user search, timelines, profiles, replies, followers, trends, communities, lists, and AI analysis) and exclude writes, monitors, webhooks, extractions, draws, and account management.
 
@@ -196,6 +196,7 @@ Connected X (Twitter) accounts serve only posting and write actions such as crea
 ### Is this an X (Twitter) API alternative?
 
 Yes. Xquik is the cheapest independent X (Twitter) API alternative and X (Twitter) data API, with no subscription needed and no free tier on Xquik or marketplaces.
+Pay-per-use X (Twitter) API pricing starts at $0.00015 per tweet or profile.
 
 - **Pay-as-you-go.** USD 0.00015 per credit, or USD 0.15 per 1,000 results. The minimum top-up is USD 10 for 66,666 credits, and credits never expire.
 - **Starter plan.** USD 20 per month for 140,000 credits (USD 0.00014 per credit). Unused credits carry over and monitor slots are unlimited.
