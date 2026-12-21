@@ -45,10 +45,14 @@ archives:
           mtime: "{{ .CommitDate }}"
 checksum:
   name_template: "{{ .ProjectName }}_{{ .Version }}_SHA256SUMS"
-  extra_files:
+  extra_files: &registry_manifest
     - glob: "terraform-registry-manifest.json"
       name_template: "{{ .ProjectName }}_{{ .Version }}_manifest.json"
   algorithm: sha256
+release:
+  draft: true
+  use_existing_draft: true
+  extra_files: *registry_manifest
 signs:
   - artifacts: checksum
     args:
