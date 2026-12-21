@@ -154,10 +154,10 @@ a space and the absolute path from the spec. List each operation once.
 ]
 ```
 
-The check also compares the `EventType` and `PostEventType` enums in the
-spec with `internal/apienum/enums.go`. The `monitor`, `webhook`, `event` and
-`monitor_post` schemas validate event types against that file. The check
-fails on a value that only 1 side has and on an enum the spec lacks.
+The check also compares `EventType`, `KeywordEventType` and `PostEventType`
+with `internal/apienum/enums.go`. The `monitor`, `monitor_keyword`, `webhook`,
+`event` and `monitor_post` schemas validate against it. The check fails on a
+value that only 1 side has and on an enum the spec lacks.
 
 Run `go generate ./internal/apienum` to rewrite `enums.go` from the spec, then
 run `./scripts/generate-docs`. The generator reads the spec from the same place

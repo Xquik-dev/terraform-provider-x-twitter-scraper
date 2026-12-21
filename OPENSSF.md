@@ -1,4 +1,4 @@
-# OpenSSF Best Practices evidence
+# OpenSSF best practices evidence
 
 The official assessment is [bestpractices.dev project 13729](https://www.bestpractices.dev/projects/13729).
 
@@ -43,7 +43,7 @@ nested-block associations and excludes only unshipped test support and itself.
 
 The current result is 794 of 963 branches, or 82.45%.
 
-## Outstanding Gold blockers
+## Outstanding gold blockers
 
 These criteria require human or organizational evidence.
 
