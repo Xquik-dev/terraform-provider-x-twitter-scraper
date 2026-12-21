@@ -6,7 +6,7 @@
 This Terraform Twitter provider calls the Xquik X (Twitter) REST API.
 
 Monitor Twitter accounts, monitor Twitter for keywords & run signed X (Twitter) webhooks as code.
-Monitor X (Twitter) keywords, X (Twitter) keyword alerts, drafts & durable actions as Terraform resources.
+Provision X (Twitter) monitors, drafts & durable actions as Terraform resources.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -86,7 +86,7 @@ Checked on 2026-12-07. See each number with its date & source on [xquik.com/en/b
 ## Monitor Twitter accounts, keywords & durable X (Twitter) automation
 
 Terraform handles monitoring Twitter accounts, X (Twitter) monitoring & X (Twitter) keyword alerts.
-Every resource calls Xquik's X (Twitter) monitor API and write endpoints.
+Each resource calls a documented Xquik X (Twitter) API endpoint.
 
 | Workflow | Resources |
 | --- | --- |
@@ -116,7 +116,7 @@ Uncertain retries keep the same idempotency key.
 - `x_write_action` for durable write status
 - `support_ticket` for support requests
 
-## Search tweets & export Twitter followers outside Terraform
+## Run Twitter search & export Twitter followers outside Terraform
 
 Use the [Xquik REST API](https://docs.xquik.com/api-reference/overview) to run Twitter search, search tweets & scrape tweets.
 Run X (Twitter) search by date or search tweets by date.
