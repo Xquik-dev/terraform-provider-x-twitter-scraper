@@ -1,6 +1,6 @@
-# Context7 guide for the Xquik Terraform provider
+# Context7 Guide for the Xquik Terraform Provider
 
-Use this guide for the Terraform Twitter provider contract.
+Use this guide for the Terraform X (Twitter) data API provider contract.
 Terraform manages X (Twitter) API monitors, keyword alerts, webhooks, and drafts.
 It also runs approved X (Twitter) actions.
 Use the Xquik REST API for Twitter search, timelines, followers, and export jobs.
@@ -22,6 +22,7 @@ Run `terraform init`.
 
 ## Authenticate
 
+Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
 Create an Xquik API key on [API keys](https://dashboard.xquik.com/en/api-keys) and export it.
 
 ```sh
@@ -110,6 +111,11 @@ Data sources read existing state. They do not run Twitter search or scrape timel
 - [Generated data sources](data-sources)
 - [Examples](../examples)
 - [REST API](https://docs.xquik.com/api-reference/overview)
+- [Xquik llms.txt](https://xquik.com/llms.txt)
+- [Docs llms.txt](https://docs.xquik.com/llms.txt)
+- [Guest Wallets guide](https://docs.xquik.com/guides/guest-wallets)
+- [MPP quickstart](https://docs.xquik.com/mpp/quickstart)
+- [MCP guide](https://docs.xquik.com/mcp/overview)
 - [Billing guide](https://docs.xquik.com/guides/billing)
 - [Rate limits](https://docs.xquik.com/guides/rate-limits)
 - [Xquik API keys](https://dashboard.xquik.com/en/api-keys)

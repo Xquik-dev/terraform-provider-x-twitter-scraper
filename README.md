@@ -1,9 +1,9 @@
-# Terraform Twitter Monitor & X (Twitter) API provider by Xquik
+# Terraform Twitter Monitor & X (Twitter) API Provider by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This Terraform Twitter provider calls the Xquik X (Twitter) REST API.
+This Terraform Twitter provider calls the Xquik X (Twitter) data API.
 
 Monitor Twitter accounts, monitor Twitter for keywords & run signed X (Twitter) webhooks as code.
 Provision X (Twitter) monitors, drafts & durable actions as Terraform resources.
@@ -37,6 +37,7 @@ terraform {
 provider "x-twitter-scraper" {}
 ```
 
+Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
 Create an X (Twitter) API key in the [Xquik dashboard](https://dashboard.xquik.com/en/api-keys) and export it.
 
 ```sh
@@ -126,6 +127,9 @@ Use an X (Twitter) profile scraper SDK to scrape Twitter profiles & export Twitt
 
 Prefer the `X_TWITTER_SCRAPER_API_KEY` environment variable.
 Bearer authentication uses `X_TWITTER_SCRAPER_BEARER_TOKEN`.
+For accountless REST access, prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) start at $10 with no signup, at $0.00015 per result, and the `x-twitter-scraper_guest_wallet` resource creates checkouts.
+For per-call HTTP 402 reads with Tempo USDC, follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
+For MCP clients, connect `https://xquik.com/mcp` per the [MCP guide](https://docs.xquik.com/mcp/overview).
 Never commit credentials or Terraform state.
 
 ## Publish a tweet
@@ -178,6 +182,7 @@ See the [billing guide](https://docs.xquik.com/guides/billing) for current plans
 - X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode) & [Raycast](https://github.com/Xquik-dev/xquik-raycast).
 - [Xquik X API & Twitter scraper](https://xquik.com).
 - [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview) and its [source](https://github.com/Xquik-dev/xquik-docs).
+- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
 
 ## Develop locally
 

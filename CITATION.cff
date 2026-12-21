@@ -1,10 +1,11 @@
 cff-version: 1.2.0
 message: Cite the Xquik X API & Twitter API Terraform provider with this metadata.
-title: Xquik Terraform Twitter Monitor, X API & Twitter API Provider
+title: Xquik Terraform Twitter Monitor & X (Twitter) API Provider
 type: software
 abstract: >-
-  Terraform Twitter provider for Xquik. Manage Twitter monitors, signed
-  Twitter webhooks, drafts & X actions as Terraform resources.
+  Terraform X (Twitter) provider & X (Twitter) data API integration for Xquik.
+  Manage Twitter monitors, signed Twitter webhooks, drafts & Twitter actions
+  as Terraform resources.
 authors:
   - name: Xquik
     website: https://xquik.com
@@ -18,4 +19,5 @@ keywords:
   - Twitter webhook
   - Terraform provider
   - X API
+  - X (Twitter) data API
   - infrastructure as code
