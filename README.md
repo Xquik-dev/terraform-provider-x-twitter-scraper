@@ -1,12 +1,12 @@
-# Terraform Twitter Monitor, X API & Twitter API Provider by Xquik
+# Terraform Twitter Monitor & X (Twitter) API Provider by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This Terraform Twitter provider calls the Xquik REST API.
+This Terraform Twitter provider calls the Xquik X (Twitter) REST API.
 
-Monitor Twitter accounts, monitor Twitter for keywords & run signed Twitter webhooks as code.
-Provision X (Twitter) monitors, drafts & durable actions as Terraform resources.
+Monitor Twitter accounts, monitor Twitter for keywords & run signed X (Twitter) webhooks as code.
+Monitor X (Twitter) keywords, X (Twitter) keyword alerts, drafts & durable actions as Terraform resources.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -37,7 +37,7 @@ terraform {
 provider "x-twitter-scraper" {}
 ```
 
-Create an X API key in the [Xquik dashboard](https://dashboard.xquik.com/en/api-keys) and export it.
+Create an X (Twitter) API key in the [Xquik dashboard](https://dashboard.xquik.com/en/api-keys) and export it.
 
 ```sh
 export X_TWITTER_SCRAPER_API_KEY="your-api-key"
@@ -47,7 +47,9 @@ Then run `terraform init`.
 
 ## Create a Twitter monitor & Twitter webhook
 
-A Twitter monitor watches 1 account. The Twitter webhook receives each HMAC-signed post & reply.
+Use this X (Twitter) monitoring tool to monitor X (Twitter) accounts as code.
+A Twitter monitor watches 1 account or sends X (Twitter) alerts for keywords.
+The Twitter webhook receives each HMAC-signed post & reply from the X (Twitter) webhook API.
 
 ```hcl
 resource "x-twitter-scraper_monitor" "founder" {
@@ -83,6 +85,9 @@ Checked on 2026-12-07. See each number with its date & source on [xquik.com/en/b
 
 ## Monitor Twitter accounts, keywords & durable X (Twitter) automation
 
+Terraform handles monitoring Twitter accounts, X (Twitter) monitoring & X (Twitter) keyword alerts.
+Every resource calls Xquik's X (Twitter) monitor API and write endpoints.
+
 | Workflow | Resources |
 | --- | --- |
 | Compose and refine posts | `compose`, `draft`, `style` |
@@ -111,10 +116,11 @@ Uncertain retries keep the same idempotency key.
 - `x_write_action` for durable write status
 - `support_ticket` for support requests
 
-## Run Twitter search & export Twitter followers outside Terraform
+## Search tweets & export Twitter followers outside Terraform
 
-Use the [Xquik REST API](https://docs.xquik.com/api-reference/overview) to run Twitter search and scrape tweets.
-Scrape Twitter profiles & export Twitter followers with an Xquik SDK.
+Use the [Xquik REST API](https://docs.xquik.com/api-reference/overview) to run Twitter search, search tweets & scrape tweets.
+Run X (Twitter) search by date or search tweets by date.
+Use an X (Twitter) profile scraper SDK to scrape Twitter profiles & export Twitter followers.
 
 ## Authenticate
 
@@ -149,20 +155,22 @@ Report vulnerabilities through [GitHub private reporting](SECURITY.md).
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik API key.
-Private reads & account actions need a connected X (Twitter) account.
+No. Public reads and monitors run on Xquik's infrastructure with only an Xquik API key.
+Connected X (Twitter) accounts power posting and write actions, never public reads.
 
-### Is this an X API alternative & Twitter API alternative?
+### Is this an X (Twitter) API alternative?
 
-Yes. Xquik is an independent X API alternative and cheap Twitter API.
-This Terraform provider calls the Xquik REST API with pay-per-use Twitter API pricing.
+Yes. Xquik is a cheap X (Twitter) API alternative, X (Twitter) compatible via REST.
+Pay-per-use X (Twitter) API pricing starts at $0.00015 per tweet or profile.
+Monthly plans cost up to 20% less.
+See the [billing guide](https://docs.xquik.com/guides/billing) for current plans and limits.
 
 ## More Xquik tools
 
 - [X (Twitter) scraper API & X (Twitter) MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST, MCP & Skill setup.
 - X (Twitter) API SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Python](https://github.com/Xquik-dev/x-twitter-scraper-python), [Go](https://github.com/Xquik-dev/x-twitter-scraper-go) & [Java](https://github.com/Xquik-dev/x-twitter-scraper-java).
 - X (Twitter) API SDKs for [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby), [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp) & [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php).
-- [Twitter CLI & X CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli) for terminal workflows.
+- [X (Twitter) CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli), X (Twitter) terminal tools.
 - [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) with tested examples.
 - X (Twitter) agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) & [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
 - X (Twitter) integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack) & [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik).
