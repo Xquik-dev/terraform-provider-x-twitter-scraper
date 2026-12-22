@@ -233,7 +233,7 @@ Pay-per-use X (Twitter) API pricing starts at $0.00015 per result for delivered,
 - **Pro plan.** USD 99 per month for 770,000 credits (USD 0.000129 per credit, or USD 0.129 per 1,000 results). Unused credits carry over and monitor slots are unlimited.
 - **Business plan.** USD 199 per month for 1,670,000 credits (USD 0.000119 per credit, or USD 0.119 per 1,000 results, up to 20% less than pay-as-you-go). Unused credits carry over and monitor slots are unlimited.
 - **Public reads.** 1 credit per delivered tweet, post, profile, reply, follower, or trends list. X Articles cost 5 credits per call, and AI post analysis costs 2 credits per analyzed post.
-- **Posts and replies.** 30 credits per text post or reply, plus 2 credits per started MB of attached media.
+- **Tweets and replies.** 30 credits per text post or reply, plus 2 credits per started MB of attached media.
 - **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow (plus 10 credits for a fresh X sign-in when needed, refunded if sign-in fails).
 - **Active monitors.** 30 credits per active monitor-hour. Account and keyword monitors check every second, post monitors check every 2 to 4 seconds, and stored events and signed webhooks are included.
 - **Zero-charge guarantee.** 0 credits on empty, failed, duplicate, retried, or filtered searches.
