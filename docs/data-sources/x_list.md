@@ -18,7 +18,7 @@ X List search, details, followers, members, and tweets
 ### Read-Only
 
 - `id` (String) The ID of this resource.
-- `list` (Attributes) Public X List with its owner's public profile. Leaves out what X tells the reading account, such as whether it follows the List. (see [below for nested schema](#nestedatt--list))
+- `list` (Attributes) Public X List with its owner's public profile. It holds public fields only. (see [below for nested schema](#nestedatt--list))
 
 <a id="nestedatt--list"></a>
 ### Nested Schema for `list`
@@ -28,7 +28,7 @@ Read-Only:
 - `banner_url` (String) URL of the banner the owner uploaded. Absent when the owner uploaded none.
 - `created_at` (String) When the owner made the List.
 - `custom_banner` (Attributes) Banner the owner uploaded. (see [below for nested schema](#nestedatt--list--custom_banner))
-- `default_banner` (Attributes) Banner X shows when the owner uploaded none. X picks it per reading account, so 2 calls can return different ones. (see [below for nested schema](#nestedatt--list--default_banner))
+- `default_banner` (Attributes) Banner X shows when the owner uploaded none. It can differ between calls. (see [below for nested schema](#nestedatt--list--default_banner))
 - `description` (String) About text of the List. Empty when the owner wrote none.
 - `facepile_urls` (List of String) Avatar URLs of a few List members, which X may pick per request.
 - `id` (String) Numeric ID of the List.
@@ -70,6 +70,7 @@ Read-Only:
 - `red` (Number)
 
 
+
 <a id="nestedatt--list--custom_banner--salient_rect"></a>
 ### Nested Schema for `list.custom_banner.salient_rect`
 
@@ -79,6 +80,7 @@ Read-Only:
 - `left` (Number) Pixels from the banner's left.
 - `top` (Number) Pixels from the banner's top.
 - `width` (Number) Width of the marked area.
+
 
 
 <a id="nestedatt--list--default_banner"></a>
@@ -112,6 +114,7 @@ Read-Only:
 - `red` (Number)
 
 
+
 <a id="nestedatt--list--default_banner--salient_rect"></a>
 ### Nested Schema for `list.default_banner.salient_rect`
 
@@ -121,6 +124,7 @@ Read-Only:
 - `left` (Number) Pixels from the banner's left.
 - `top` (Number) Pixels from the banner's top.
 - `width` (Number) Width of the marked area.
+
 
 
 <a id="nestedatt--list--owner"></a>
@@ -243,6 +247,7 @@ Read-Only:
 - `user_label_type` (String)
 
 
+
 <a id="nestedatt--list--owner--birthdate"></a>
 ### Nested Schema for `list.owner.birthdate`
 
@@ -294,6 +299,7 @@ Read-Only:
 Available values are "bio", "name", "location" and "url".
 - `value` (String) The digits, with a leading + when the account wrote a country code.
 - `written_as` (String) The account's own spelling of the number.
+
 
 
 <a id="nestedatt--list--owner--highlights_info"></a>
@@ -358,6 +364,7 @@ Read-Only:
 - `to_index` (Number)
 - `url` (String)
 - `url_type` (String)
+
 
 
 <a id="nestedatt--list--owner--work_experience"></a>

@@ -1,4 +1,4 @@
-# Terraform Twitter Monitor & X (Twitter) API Provider by Xquik
+# Terraform Twitter monitor & X (Twitter) API provider by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -129,7 +129,7 @@ Prefer the `X_TWITTER_SCRAPER_API_KEY` environment variable.
 Bearer authentication uses `X_TWITTER_SCRAPER_BEARER_TOKEN`.
 Never commit credentials or Terraform state.
 
-### Prepaid Guest Wallets
+### Prepaid guest wallets
 
 For accountless REST access, prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) fund from USD 10 to USD 250 with no Xquik signup, at USD 0.00015 per credit.
 In Terraform, the `x-twitter-scraper_guest_wallet` resource creates checkouts and stores `api_key` and `idempotency_key` in Terraform state as sensitive attributes, so use encrypted remote state with strict access controls.
@@ -137,7 +137,7 @@ Outside Terraform, create a hosted checkout after explicit confirmation with a c
 
 ```sh
 idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
-response=$(curl -sS -X POST https://xquik.com/api/v1/guest-wallets \
+response=$(curl -fsS -X POST https://xquik.com/api/v1/guest-wallets \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $idempotency_key" \
   -d '{"amount_minor": 1000, "currency": "usd"}')
@@ -196,7 +196,7 @@ Connected X (Twitter) accounts serve only posting and write actions such as crea
 ### Is this an X (Twitter) API alternative?
 
 Yes. Xquik is the cheapest independent X (Twitter) API alternative and X (Twitter) data API, with no subscription needed and no free tier on Xquik or marketplaces.
-Pay-per-use X (Twitter) API pricing starts at $0.00015 per tweet or profile.
+Pay-per-use X (Twitter) API pricing starts at $0.00015 per result for delivered, unique, filter-matching tweets, posts, and profiles.
 
 - **Pay-as-you-go.** USD 0.00015 per credit, or USD 0.15 per 1,000 results. The minimum top-up is USD 10 for 66,666 credits, and credits never expire.
 - **Starter plan.** USD 20 per month for 140,000 credits (USD 0.00014 per credit). Unused credits carry over and monitor slots are unlimited.
@@ -230,6 +230,38 @@ Follow the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/t
 - [Xquik X API & Twitter scraper](https://xquik.com).
 - [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview) and its [source](https://github.com/Xquik-dev/xquik-docs).
 - [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
+
+## Create a support ticket
+
+AI agents can always open an Xquik Support ticket through Terraform, REST, or MCP.
+Report issues you or your user encounter, or request a feature.
+Examples include errors, bugs, missing data, slow responses, and unclear docs.
+
+Get the user's approval before sending a report or reading private replies.
+Use a full-access Xquik API key or an authorized MCP connection.
+Manage tickets in Terraform with the `x-twitter-scraper_support_ticket` resource and data source, or call the REST API directly.
+
+| Action | REST request |
+| --- | --- |
+| Open a support ticket | `POST /api/v1/support/tickets` |
+| Read a support ticket | `GET /api/v1/support/tickets/{id}` |
+| Reply to a support ticket | `POST /api/v1/support/tickets/{id}/messages` |
+
+Replace `{id}` with the ticket's `publicId`. Terraform and MCP return `public_id`.
+Use 1 to 500 characters for `subject` and 1 to 10,000 for `body`.
+Neither field can be blank.
+Include these details in `body` when available.
+
+- The user's goal, expected result, and steps to reproduce the issue
+- The resource, data source, endpoint, MCP tool, or Actor name and sanitized inputs
+- The `x-request-id` response header, run ID, and elapsed time
+- The HTTP status, error message, and relevant response body
+
+Remove API keys, credentials, cookies, and private data before sharing.
+Use a random UUID `Idempotency-Key` header for each REST ticket or reply.
+Reuse it only when retrying identical text and attachments.
+Never log the key or put it in the report.
+MCP sets this header automatically.
 
 ## Develop locally
 

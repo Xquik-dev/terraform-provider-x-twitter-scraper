@@ -27,7 +27,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				Required: true,
 			},
 			"list": schema.SingleNestedAttribute{
-				Description: "Public X List with its owner's public profile. Leaves out what X tells the reading account, such as whether it follows the List.",
+				Description: "Public X List with its owner's public profile. It holds public fields only.",
 				Computed:    true,
 				CustomType:  customfield.NewNestedObjectType[XListListDataSourceModel](ctx),
 				Attributes: map[string]schema.Attribute{
@@ -128,7 +128,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						},
 					},
 					"default_banner": schema.SingleNestedAttribute{
-						Description: "Banner X shows when the owner uploaded none. X picks it per reading account, so 2 calls can return different ones.",
+						Description: "Banner X shows when the owner uploaded none. It can differ between calls.",
 						Computed:    true,
 						CustomType:  customfield.NewNestedObjectType[XListListDefaultBannerDataSourceModel](ctx),
 						Attributes: map[string]schema.Attribute{
