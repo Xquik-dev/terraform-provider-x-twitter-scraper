@@ -1,25 +1,47 @@
 ---
 page_title: "Terraform Twitter Monitor, X API & Twitter API Provider by Xquik"
 description: |-
-  X API & Twitter API Terraform provider by Xquik for Twitter monitors & Twitter webhooks. Not affiliated with X Corp.
+  Cheapest X (Twitter) API Terraform provider by Xquik from USD 0.00015 per result for Twitter monitors, keyword alerts & signed Twitter webhooks. Not affiliated with X Corp.
 ---
 
 # Terraform Twitter Monitor, X API & Twitter API Provider by Xquik
 
-Use this X API & Twitter API Terraform provider to manage X automation as code.
-It turns Xquik monitors, signed webhooks, drafts & X actions into Terraform resources.
-Scrape Twitter search, timelines & followers with the [Xquik REST API](https://docs.xquik.com/api-reference/overview).
-That API works as a Twitter scraper & tweet scraper for your apps.
-The provider is a Twitter API alternative built on that same API.
+Use this X (Twitter) API and Twitter API Terraform provider to manage X automation as code.
+It turns Xquik account monitors, keyword monitors, post monitors, signed webhooks, drafts, and connected-account X actions into Terraform resources.
+Run Twitter search, scrape tweets and posts, read timelines, and export followers with the [Xquik REST API](https://docs.xquik.com/api-reference/overview) alongside Terraform.
+That API works as a Twitter scraper and tweet scraper for your apps, and this provider is a Twitter API alternative built on the same Xquik infrastructure.
 
-Xquik is the world's fastest and cheapest X Twitter scraper service with the most complete X data.
+Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
+Public reads, search, and monitors run on Xquik's own infrastructure with 1 Xquik API key.
+Connected X (Twitter) accounts serve only posting and write actions such as creating posts, replies, likes, reposts, bookmarks, follows, and direct messages.
 
 > Xquik is an independent third-party service. Not affiliated with X Corp.
 > "Twitter" and "X" are trademarks of X Corp.
 
-Start with the [quickstart](guides/quickstart.md) and create a key on [API keys](https://dashboard.xquik.com/en/api-keys).
-See [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) and [rate limits](https://docs.xquik.com/guides/rate-limits).
+## Get started
+
+Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup) and create a key on [API keys](https://dashboard.xquik.com/en/api-keys).
+Follow the [quickstart](guides/quickstart.md) to install version `~> 0.10` from the Terraform Registry.
+
+## Migrate from TwitterAPI.io
+
+TwitterAPI.io permanently shut down on 2026-12-19 and returns HTTP `410` (`service_discontinued`).
+Replace discontinued TwitterAPI.io filter rules, monitors, webhooks, and posting calls with `x-twitter-scraper_monitor`, `x-twitter-scraper_monitor_keyword`, `x-twitter-scraper_monitor_post`, `x-twitter-scraper_webhook`, and `x-twitter-scraper_x_tweet`.
+Follow the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for every REST and SDK route mapping.
+
+## Pricing, limits & accountless access
+
+Xquik is the cheapest X (Twitter) data API, with no subscription needed and no free tier on xquik.com or marketplaces.
+
+- **Pay-as-you-go.** USD 0.00015 per credit (USD 0.15 per 1,000 results), starting at USD 10 for 66,666 credits that never expire.
+- **Monthly plans.** Starter USD 20 per month (140,000 credits, USD 0.000143 per credit), Pro USD 99 per month (770,000 credits, USD 0.000129 per credit), and Business USD 199 per month (1,670,000 credits, USD 0.000119 per credit, up to 20% off pay-as-you-go). Unused monthly credits carry over and monitor slots are unlimited.
+- **Operation rates.** Public reads cost 1 credit per delivered tweet, post, profile, reply, follower, or trends list. AI post analysis costs 2 credits, X Articles cost 5 credits, DMs and standard writes cost 10 credits, posts and replies cost 30 credits plus 2 credits per started media MB, and active monitors cost 30 credits per active monitor-hour (1-second checks for account and keyword monitors, 2 to 4 seconds for post monitors, webhooks included).
+- **Zero-charge guarantee.** Empty searches, failed calls, retries, duplicates, and filtered-out rows cost 0 credits.
+- **Rate limits.** 500 reads per second, 6,000 Xquik changes per minute, and 120 connected X actions per minute.
+- **Accountless & agent access.** Fund prepaid reads with [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) (USD 10 to USD 250) or `x-twitter-scraper_guest_wallet`, pay per lookup on the 21 fixed-price direct [MPP](https://docs.xquik.com/mpp/quickstart) GET routes, or connect AI agents over [remote MCP](https://docs.xquik.com/mcp/overview) at `https://xquik.com/mcp`. Browse [Xquik llms.txt](https://xquik.com/llms.txt) and [docs llms.txt](https://docs.xquik.com/llms.txt), or open tickets with `x-twitter-scraper_support_ticket` and `POST /api/v1/support/tickets`.
+
+See [X (Twitter) API pricing](https://docs.xquik.com/guides/billing), [billing](https://dashboard.xquik.com/en/billing), and [rate limits](https://docs.xquik.com/guides/rate-limits).
 
 {{ if .HasExample -}}
 ## Example usage

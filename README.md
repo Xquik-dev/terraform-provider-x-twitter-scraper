@@ -29,7 +29,7 @@ terraform {
   required_providers {
     x-twitter-scraper = {
       source  = "Xquik-dev/x-twitter-scraper"
-      version = "~> 0.9"
+      version = "~> 0.10"
     }
   }
 }
@@ -92,11 +92,11 @@ Each resource calls a documented Xquik X (Twitter) API endpoint.
 | Workflow | Resources |
 | --- | --- |
 | Compose and refine posts | `compose`, `draft`, `style` |
-| Monitor accounts, keywords and posts | `monitor`, `monitor_keyword`, `monitor_post` |
+| Monitor accounts, keywords, and posts | `monitor`, `monitor_keyword`, `monitor_post` |
 | Deliver signed events | `webhook` |
 | Publish and delete tweets | `x_tweet`, `x_tweet_delete` |
-| Like, unlike, retweet, and undo retweets | `x_tweet_like`, `x_tweet_unlike`, `x_tweet_retweet`, `x_tweet_unretweet` |
-| Follow, unfollow, and remove followers | `x_user_follow`, `x_user_unfollow`, `x_user_remove_follower` |
+| Bookmark, like, and retweet posts | `x_tweet_bookmark`, `x_tweet_unbookmark`, `x_tweet_like`, `x_tweet_unlike`, `x_tweet_retweet`, `x_tweet_unretweet` |
+| Follow, block, mute, and manage followers | `x_user_follow`, `x_user_unfollow`, `x_user_remove_follower`, `x_user_block`, `x_user_unblock`, `x_user_mute`, `x_user_unmute` |
 | Send direct messages and upload media | `x_dm`, `x_media` |
 | Update profiles, avatars, and banners | `x_profile`, `x_profile_avatar`, `x_profile_banner` |
 | Create, delete, join, and leave communities | `x_community`, `x_community_delete`, `x_community_join`, `x_community_leave` |
@@ -110,12 +110,42 @@ Uncertain retries keep the same idempotency key.
 - `account` for account usage and limits
 - `activity` for 1 record of your account's activity log
 - `draft` and `style` for drafts and writing styles
-- `monitor`, `monitor_keyword` and `monitor_post` for account, keyword and post monitors
+- `monitor` and `monitor_keyword` for account and keyword monitors
 - `event` and `draw` for events and giveaway draws
 - `x_tweet`, `x_user` and `x_account` for tweet, user and account lookups
 - `x_list`, `x_job`, `x_space` and `x_broadcast` for X (Twitter) Lists, jobs, Spaces and broadcasts
 - `x_write_action` for durable write status
 - `support_ticket` for support requests
+
+## Migrate from TwitterAPI.io with Terraform
+
+TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
+Migrate TwitterAPI.io filter rules, account monitors, webhooks, and posting workflows to Terraform resources backed by Xquik's own infrastructure.
+Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result, with 0 credits charged on empty calls, retries, failed requests, and filtered-out rows.
+
+| Discontinued TwitterAPI.io workflow | Xquik Terraform resource | REST route |
+| --- | --- | --- |
+| Account stream or watch rule | `x-twitter-scraper_monitor` | `POST /monitors` |
+| Keyword filter rule (`add_rule`) | `x-twitter-scraper_monitor_keyword` | `POST /monitors/keywords` |
+| Single-post reply and metrics watch | `x-twitter-scraper_monitor_post` | `POST /monitors/posts` |
+| Webhook delivery endpoint | `x-twitter-scraper_webhook` | `POST /webhooks` |
+| `POST /twitter/create_tweet_v2` | `x-twitter-scraper_x_tweet` | `POST /x/tweets` |
+
+```hcl
+resource "x-twitter-scraper_monitor_keyword" "migration_alerts" {
+  name        = "Brand alerts"
+  query       = "\"twitter api\" -is:retweet"
+  event_types = ["tweet.new", "tweet.reply"]
+}
+
+resource "x-twitter-scraper_webhook" "migration_sink" {
+  url         = "https://example.com/xquik/webhook"
+  event_types = ["tweet.new", "tweet.reply"]
+}
+```
+
+For tweet search (`GET /x/tweets/search`), timelines (`GET /x/users/{id}/tweets`), and follower exports (`GET /x/users/{id}/followers`), use the Xquik REST API or a typed Xquik SDK alongside Terraform.
+Follow the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for full route mappings.
 
 ## Run Twitter search & export Twitter followers outside Terraform
 
@@ -199,14 +229,14 @@ Yes. Xquik is the cheapest independent X (Twitter) API alternative and X (Twitte
 Pay-per-use X (Twitter) API pricing starts at $0.00015 per result for delivered, unique, filter-matching tweets, posts, and profiles.
 
 - **Pay-as-you-go.** USD 0.00015 per credit, or USD 0.15 per 1,000 results. The minimum top-up is USD 10 for 66,666 credits, and credits never expire.
-- **Starter plan.** USD 20 per month for 140,000 credits (USD 0.00014 per credit). Unused credits carry over and monitor slots are unlimited.
-- **Pro plan.** USD 99 per month for 770,000 credits (USD 0.00013 per credit). Unused credits carry over and monitor slots are unlimited.
-- **Business plan.** USD 199 per month for 1,670,000 credits (USD 0.00012 per credit, up to 20% less than pay-as-you-go). Unused credits carry over and monitor slots are unlimited.
-- **Public reads.** 1 credit per delivered tweet, profile, reply, follower, or trends list. X Articles cost 5 credits per call, and AI analysis costs 2 credits per analyzed post.
+- **Starter plan.** USD 20 per month for 140,000 credits (USD 0.000143 per credit, or USD 0.143 per 1,000 results). Unused credits carry over and monitor slots are unlimited.
+- **Pro plan.** USD 99 per month for 770,000 credits (USD 0.000129 per credit, or USD 0.129 per 1,000 results). Unused credits carry over and monitor slots are unlimited.
+- **Business plan.** USD 199 per month for 1,670,000 credits (USD 0.000119 per credit, or USD 0.119 per 1,000 results, up to 20% less than pay-as-you-go). Unused credits carry over and monitor slots are unlimited.
+- **Public reads.** 1 credit per delivered tweet, post, profile, reply, follower, or trends list. X Articles cost 5 credits per call, and AI post analysis costs 2 credits per analyzed post.
 - **Posts and replies.** 30 credits per text post or reply, plus 2 credits per started MB of attached media.
-- **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow.
-- **Active monitors.** 30 credits per active monitor-hour. 1-second checks, stored events, and signed webhooks are included.
-- **Zero-charge guarantee.** 0 credits on empty, failed, duplicate, or filtered searches.
+- **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow (plus 10 credits for a fresh X sign-in when needed, refunded if sign-in fails).
+- **Active monitors.** 30 credits per active monitor-hour. Account and keyword monitors check every second, post monitors check every 2 to 4 seconds, and stored events and signed webhooks are included.
+- **Zero-charge guarantee.** 0 credits on empty, failed, duplicate, retried, or filtered searches.
 
 See the [billing guide](https://docs.xquik.com/guides/billing) or check [billing](https://dashboard.xquik.com/en/billing) for current plans and limits.
 
@@ -258,10 +288,19 @@ Include these details in `body` when available.
 - The HTTP status, error message, and relevant response body
 
 Remove API keys, credentials, cookies, and private data before sharing.
-Use a random UUID `Idempotency-Key` header for each REST ticket or reply.
+Use a random UUID v4 `Idempotency-Key` header for each REST ticket or reply.
 Reuse it only when retrying identical text and attachments.
 Never log the key or put it in the report.
 MCP sets this header automatically.
+
+```sh
+idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
+curl -fsS -X POST https://xquik.com/api/v1/support/tickets \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: $X_TWITTER_SCRAPER_API_KEY" \
+  -H "Idempotency-Key: $idempotency_key" \
+  -d '{"subject": "Unexpected monitor event payload", "body": "Managed x-twitter-scraper_monitor with sanitized inputs. x-request-id: req_example."}'
+```
 
 ## Develop locally
 
