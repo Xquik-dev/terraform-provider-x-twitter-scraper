@@ -21,6 +21,7 @@ Run `terraform init` inside your Terraform project.
 
 ## Authenticate
 
+Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
 Create an Xquik API key on [API keys](https://dashboard.xquik.com/en/api-keys) and export it.
 
 ```sh
@@ -80,10 +81,10 @@ Changing the request creates a new action. Give it a new key.
 
 ## Pricing & rate limits
 
-Xquik is the cheapest X (Twitter) data API, with no subscription required and no free tier on Xquik or marketplaces.
-Pay-as-you-go credits cost USD 0.00015 each (USD 10 minimum for 66,666 credits, never expire).
-Monthly plans include credit carry-over and unlimited monitor slots: Starter USD 20/month (140,000 credits, USD 0.00014/credit), Pro USD 99/month (770,000 credits, USD 0.00013/credit), and Business USD 199/month (1,670,000 credits, USD 0.00012/credit, up to 20% less than pay-as-you-go).
-Public reads cost 1 credit per delivered result, posts and replies cost 30 credits plus 2 credits per started MB of media, DMs and standard writes cost 10 credits, active monitors cost 30 credits per hour with 1-second checks and webhooks, and empty, failed, duplicate, or filtered searches cost 0 credits.
+Xquik is the cheapest X (Twitter) data API, with no subscription required and no free tier on xquik.com or marketplaces.
+Pay-as-you-go credits cost USD 0.00015 each (USD 0.15 per 1,000 results, USD 10 minimum for 66,666 credits, never expire).
+Monthly plans include credit carry-over and unlimited monitor slots: Starter USD 20 per month (140,000 credits, USD 0.000143 per credit), Pro USD 99 per month (770,000 credits, USD 0.000129 per credit), and Business USD 199 per month (1,670,000 credits, USD 0.000119 per credit, up to 20% less than pay-as-you-go).
+Public reads cost 1 credit per delivered result, AI post analysis costs 2 credits, X Articles cost 5 credits, DMs and standard writes cost 10 credits, posts and replies cost 30 credits plus 2 credits per started MB of media, active monitors cost 30 credits per active monitor-hour (1-second checks for account and keyword monitors, 2 to 4 seconds for post monitors, webhooks included), and empty, failed, duplicate, retried, or filtered searches cost 0 credits.
 Standard limits allow 500 reads per second and 6,000 Xquik changes per minute.
 Connected X (Twitter) write actions allow 120 requests per minute.
 

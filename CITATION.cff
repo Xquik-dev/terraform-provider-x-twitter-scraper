@@ -3,9 +3,11 @@ message: Cite the Xquik X API & Twitter API Terraform provider with this metadat
 title: Xquik Terraform Twitter Monitor & X (Twitter) API Provider
 type: software
 abstract: >-
-  Terraform X (Twitter) provider and X (Twitter) data API integration for Xquik.
-  Manage Twitter monitors, signed Twitter webhooks, tweet and post drafts, and
-  X (Twitter) actions as Terraform resources.
+  Cheapest Terraform X (Twitter) provider and X (Twitter) data API integration
+  for Xquik from USD 0.00015 per result. Replace TwitterAPI.io rules to manage
+  Twitter monitors, keyword alerts, signed Twitter webhooks, tweet and post
+  drafts, and X (Twitter) actions as Terraform resources. Not affiliated with X
+  Corp.
 authors:
   - name: Xquik
     website: https://xquik.com
@@ -16,9 +18,14 @@ keywords:
   - Xquik
   - Terraform Twitter
   - Twitter monitor
+  - Twitter keyword alerts
   - Twitter webhook
+  - Twitter automation
   - Terraform provider
   - X API
   - X (Twitter) data API
   - TwitterAPI.io alternative
+  - scrape tweets
+  - Twitter MCP
+  - Guest Wallets
   - infrastructure as code
