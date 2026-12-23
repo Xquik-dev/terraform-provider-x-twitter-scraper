@@ -1,7 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.11.0 (2026-12-24)
 
+This release expands the `account`, `monitor`, `monitor_post`, `monitor_keyword`, `event`, `x_tweet`, and profile schemas with the latest Xquik API fields and builds on the updated Go SDK. It requires Go 1.27.5 to build and adds updated HTTP redirect handling and path ID validation. Provider blocks that set a custom `base_url` starting with `http://xquik.com` or `https://www.xquik.com` must switch to `https://xquik.com/api/v1`.
+
+* A provider block with a custom `base_url` starting with `http://xquik.com` or `https://www.xquik.com` must use `https://xquik.com/api/v1`, since requests to those addresses return HTTP 401. The default `base_url` is not affected.
+* On a redirect to another scheme, host, or port, the provider sends the redirected request without the headers tied to the configured address. Requests with a body return an error on HTTP 307 and 308 redirects to another address.
+* Path IDs of `.` or `..` return an error before a request is sent.
 * `account` shows subscription status, billing dates and whether automatic top-ups stopped.
 * `monitor` accepts account labels and reports all 3 pause reasons. New account monitors start active.
 * `monitor_post` returns the author's badge, media, baseline counts and changes since tracking began.
