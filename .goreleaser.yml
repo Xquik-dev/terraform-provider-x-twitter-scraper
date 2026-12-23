@@ -52,6 +52,7 @@ checksum:
 release:
   draft: true
   use_existing_draft: true
+  replace_existing_artifacts: true
   extra_files: *registry_manifest
 signs:
   - artifacts: checksum
