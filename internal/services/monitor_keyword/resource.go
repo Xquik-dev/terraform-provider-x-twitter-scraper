@@ -13,6 +13,7 @@ import (
 	"net/http"
 
 	"github.com/Xquik-dev/terraform-provider-x-twitter-scraper/internal/apijson"
+	"github.com/Xquik-dev/terraform-provider-x-twitter-scraper/internal/customvalidator"
 	"github.com/Xquik-dev/terraform-provider-x-twitter-scraper/internal/importpath"
 	"github.com/Xquik-dev/terraform-provider-x-twitter-scraper/internal/logging"
 	"github.com/Xquik-dev/x-twitter-scraper-go"
@@ -22,6 +23,7 @@ import (
 )
 
 var _ resource.ResourceWithConfigure = (*MonitorKeywordResource)(nil)
+var _ resource.ResourceWithModifyPlan = (*MonitorKeywordResource)(nil)
 var _ resource.ResourceWithImportState = (*MonitorKeywordResource)(nil)
 
 func NewResource() resource.Resource {
@@ -199,6 +201,10 @@ func (r *MonitorKeywordResource) Delete(ctx context.Context, req resource.Delete
 	if err != nil {
 		resp.Diagnostics.AddError("failed to make http request", err.Error())
 	}
+}
+
+func (r *MonitorKeywordResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	customvalidator.NewMonitorIsActive(ctx, req, resp)
 }
 
 func (r *MonitorKeywordResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {

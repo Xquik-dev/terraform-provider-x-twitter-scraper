@@ -11,7 +11,10 @@ import (
 	"unicode/utf16"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/path"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
 var singleSpacedWords = regexp.MustCompile(`^[^\t-\r\p{Z}\x{feff}]+(?: [^\t-\r\p{Z}\x{feff}]+)*$`)
@@ -20,6 +23,17 @@ func MonitorText(maxLength int) []validator.String {
 	return []validator.String{
 		utf16LengthBetween{min: 1, max: maxLength},
 		stringvalidator.RegexMatches(singleSpacedWords, "must separate words with 1 plain space and have no other whitespace"),
+	}
+}
+
+func NewMonitorIsActive(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	if req.Plan.Raw.IsNull() || !req.State.Raw.IsNull() {
+		return
+	}
+	var active types.Bool
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("is_active"), &active)...)
+	if active.Equal(types.BoolValue(false)) {
+		resp.Diagnostics.AddAttributeError(path.Root("is_active"), "New monitors start active", "Set is_active to false only on an existing monitor.")
 	}
 }
 
