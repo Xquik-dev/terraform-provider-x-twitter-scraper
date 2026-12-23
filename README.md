@@ -29,7 +29,7 @@ terraform {
   required_providers {
     x-twitter-scraper = {
       source  = "Xquik-dev/x-twitter-scraper"
-      version = "~> 0.10"
+      version = "~> 0.11"
     }
   }
 }

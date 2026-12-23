@@ -33,7 +33,7 @@ func NewMonitorIsActive(ctx context.Context, req resource.ModifyPlanRequest, res
 	var active types.Bool
 	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("is_active"), &active)...)
 	if active.Equal(types.BoolValue(false)) {
-		resp.Diagnostics.AddAttributeError(path.Root("is_active"), "New monitors start active", "Set is_active to false only on an existing monitor.")
+		resp.Diagnostics.AddAttributeError(path.Root("is_active"), "New or replaced monitors must start active", "Set is_active to false only on an existing monitor that stays in place. To change username or query on a paused monitor, set is_active to true or omit it, apply, then set is_active back to false and apply again.")
 	}
 }
 
