@@ -26,25 +26,26 @@ func TestPlanRefusesANewPausedMonitor(t *testing.T) {
 		if !ok {
 			t.Fatalf("%s schema is not an object", name)
 		}
-		values := func(active any) tftypes.Value {
+		values := func(active tftypes.Value) tftypes.Value {
 			attributes := map[string]tftypes.Value{}
 			for attribute, attributeType := range objectType.AttributeTypes {
 				attributes[attribute] = tftypes.NewValue(attributeType, nil)
 			}
-			attributes["is_active"] = tftypes.NewValue(tftypes.Bool, active)
+			attributes["is_active"] = active
 			return tftypes.NewValue(objectType, attributes)
 		}
 		missing := tftypes.NewValue(objectType, nil)
+		off, on, unset := tftypes.NewValue(tftypes.Bool, false), tftypes.NewValue(tftypes.Bool, true), tftypes.NewValue(tftypes.Bool, nil)
 		for _, test := range []struct {
 			name        string
 			state, plan tftypes.Value
 			refused     bool
 		}{
-			{"new and paused", missing, values(false), true},
-			{"new and active", missing, values(true), false},
-			{"new without is_active", missing, values(nil), false},
-			{"existing and paused", values(true), values(false), false},
-			{"removed", values(false), missing, false},
+			{"new and paused", missing, values(off), true},
+			{"new and active", missing, values(on), false},
+			{"new without is_active", missing, values(unset), false},
+			{"existing and paused", values(on), values(off), false},
+			{"removed", values(off), missing, false},
 		} {
 			modifier, ok := monitorResource.(resource.ResourceWithModifyPlan)
 			if !ok {
