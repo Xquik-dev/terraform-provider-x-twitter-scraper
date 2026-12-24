@@ -116,7 +116,7 @@ Data sources read existing state. They do not run Twitter search or scrape timel
 - [Guest Wallets guide](https://docs.xquik.com/guides/guest-wallets) (USD 10 to USD 250 prepaid reads created with a random UUID v4 `Idempotency-Key` from `uuidgen`)
 - [MPP quickstart](https://docs.xquik.com/mpp/quickstart) (exact 21 fixed-price `x-payment-info` GET routes only; excludes tweet search and timelines)
 - [MCP guide](https://docs.xquik.com/mcp/overview) (remote Streamable HTTP endpoint at `https://xquik.com/mcp`)
-- [Billing guide](https://docs.xquik.com/guides/billing) (PAYG USD 0.00015 per credit, USD 10 min for 66,666 credits; Starter USD 20 for 140,000 at USD 0.000143; Pro USD 99 for 770,000 at USD 0.000129; Business USD 199 for 1,670,000 at USD 0.000119; 0 credits on empty, failed, duplicate, retried, or filtered calls; no free tier on xquik.com or marketplaces)
+- [Billing guide](https://docs.xquik.com/guides/billing) (PAYG USD 0.00015 per credit, USD 10 min for 66,666 credits; Starter USD 20 for 140,000 at USD 0.000143; Pro USD 99 for 770,000 at USD 0.000129; Business USD 199 for 1,670,000 at USD 0.00012; 0 credits on empty, failed, duplicate, retried, or filtered calls; no free tier on xquik.com or marketplaces)
 - [TwitterAPI.io migration](https://docs.xquik.com/alternatives/twitterapi-io) (TwitterAPI.io shut down on 2026-12-19 with `410 service_discontinued`)
 - [Rate limits](https://docs.xquik.com/guides/rate-limits)
 - [Xquik API keys](https://dashboard.xquik.com/en/api-keys)
