@@ -25,7 +25,7 @@ var _ resource.ResourceWithConfigValidators = (*MonitorResource)(nil)
 
 func ResourceSchema(ctx context.Context) schema.Schema {
 	return schema.Schema{
-		MarkdownDescription: "X account monitoring with 1-second checks",
+		MarkdownDescription: "X account monitoring that checks every second",
 		Attributes: map[string]schema.Attribute{
 			"name": schema.StringAttribute{Description: "Use 1 to 80 characters. Remove name to clear the label.", Optional: true, Validators: customvalidator.MonitorText(80)},
 			"id": schema.StringAttribute{
