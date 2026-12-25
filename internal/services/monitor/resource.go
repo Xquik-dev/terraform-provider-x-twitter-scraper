@@ -13,6 +13,7 @@ import (
 	"net/http"
 
 	"github.com/Xquik-dev/terraform-provider-x-twitter-scraper/internal/apijson"
+	"github.com/Xquik-dev/terraform-provider-x-twitter-scraper/internal/customvalidator"
 	"github.com/Xquik-dev/terraform-provider-x-twitter-scraper/internal/importpath"
 	"github.com/Xquik-dev/terraform-provider-x-twitter-scraper/internal/logging"
 	"github.com/Xquik-dev/x-twitter-scraper-go"
@@ -209,6 +210,7 @@ func (r *MonitorResource) ImportState(ctx context.Context, req resource.ImportSt
 }
 
 func (r *MonitorResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	customvalidator.NewMonitorIsActive(ctx, req, resp)
 	if req.State.Raw.IsNull() {
 		resp.Diagnostics.AddWarning(
 			"Resource Destruction Considerations",

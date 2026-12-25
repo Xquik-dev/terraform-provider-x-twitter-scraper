@@ -22,7 +22,7 @@ Connected X (Twitter) accounts serve only posting and write actions such as crea
 ## Get started
 
 Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup) and create a key on [API keys](https://dashboard.xquik.com/en/api-keys).
-Follow the [quickstart](guides/quickstart.md) to install version `~> 0.10` from the Terraform Registry.
+Follow the [quickstart](guides/quickstart.md) to install version `~> 0.11` from the Terraform Registry.
 
 ## Migrate from TwitterAPI.io
 

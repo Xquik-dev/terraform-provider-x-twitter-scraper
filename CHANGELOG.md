@@ -1,7 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.11.0 (2026-12-24)
 
+This release expands the `account`, `monitor`, `monitor_post`, `monitor_keyword`, `event`, `x_tweet`, and profile schemas with the latest Xquik API fields and builds on Go SDK `0.26.0` (Go 1.27.5 required to build). New account and keyword monitors must start active. Terraform now refuses a new account monitor (`monitor`) with `is_active = false`, a new keyword monitor (`monitor_keyword`) with `is_active = false`, or a paused monitor that Terraform must replace because its `username` or `query` changed. The check runs in the plan, so Terraform refuses the change before it removes the old monitor. Existing monitors can still be paused. As in 0.10.0, removing a keyword or post monitor deletes it in Xquik. Removing an account monitor only drops it from Terraform state, and changing its username creates a new monitor while leaving the old one active in Xquik. To change `username` or `query` on a paused monitor, set `is_active = true` or omit it, apply, then set `is_active = false` and apply again. This release also updates HTTP redirect handling and path ID validation, and provider blocks that set a custom `base_url` starting with `http://xquik.com` or `https://www.xquik.com` must switch to `https://xquik.com/api/v1`.
+
+* A provider block with a custom `base_url` starting with `http://xquik.com` or `https://www.xquik.com` must use `https://xquik.com/api/v1`, since requests to those addresses return HTTP 401. The default `base_url` is not affected.
+* On a redirect to another scheme, host, or port, the provider sends the redirected request without the headers tied to the configured address. Requests with a body return an error on HTTP 307 and 308 redirects to another address.
+* Path IDs of `.` or `..` return an error before a request is sent.
 * `account` shows subscription status, billing dates and whether automatic top-ups stopped.
 * `monitor` accepts account labels and reports all 3 pause reasons. New account monitors start active.
 * `monitor_post` returns the author's badge, media, baseline counts and changes since tracking began.
@@ -11,7 +16,7 @@
 * The `event` data source returns the monitor label and type, account ID, keyword query and monitor ID, and the monitored post and author details when present.
 * The `monitor_keyword` resource and data source expose the label and pause details. Remove `name` from the configuration to clear the label.
 * Keyword monitors accept the ten supported tweet events. Terraform flags profile events, duplicate events and invalid query or label lengths before sending a request.
-* Terraform rejects `is_active = false` on new keyword monitors because the API always starts them active. You can still pause existing monitors.
+* Terraform refuses a new `monitor` or `monitor_keyword` with `is_active = false` in the plan, including a paused monitor that Terraform must replace because its `username` (account monitor) or `query` (keyword monitor) changed. Because the check runs in the plan, Terraform refuses the change before it removes the old monitor. Existing monitors can still be paused. As in 0.10.0, removing a keyword monitor (`monitor_keyword`) or post monitor (`monitor_post`) deletes it in Xquik. Removing an account monitor (`monitor`) only drops it from Terraform state so it stays active and billed in Xquik. Changing its `username` creates a new monitor and drops the old one from Terraform state, so both stay active and billed until you delete the old one in the dashboard or with `DELETE /api/v1/monitors/{id}`. To change `username` or `query` on a paused monitor, set `is_active = true` or omit it, apply, then set `is_active = false` and apply again.
 * Builds require Go 1.27.5 and use `golang.org/x/net` 0.64.0 to fix eight audit findings.
 
 ## 0.10.0 (2026-11-18)
