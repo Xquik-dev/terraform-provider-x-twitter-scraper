@@ -22,7 +22,7 @@ var _ datasource.DataSourceWithConfigValidators = (*MonitorDataSource)(nil)
 
 func DataSourceSchema(ctx context.Context) schema.Schema {
 	return schema.Schema{
-		MarkdownDescription: "X account monitoring with 1-second checks",
+		MarkdownDescription: "X account monitoring that checks every second",
 		Attributes: map[string]schema.Attribute{
 			"name": schema.StringAttribute{Description: "Label that events carry as monitorName.", Computed: true},
 			"id": schema.StringAttribute{
