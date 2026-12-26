@@ -49,7 +49,7 @@ Read-Only:
 - `credits_per_active_monitor_day` (String) Rounded daily estimate for 1 active monitor.
 - `credits_per_active_monitor_hour` (String) Hourly credits charged for 1 active monitor.
 - `events_included` (Boolean) Webhook and event deliveries are included in monitor billing.
-- `instant_check_interval_seconds` (Number) Active monitors check every 1 second.
+- `instant_check_interval_seconds` (Number) Active monitors check every second.
 - `unlimited_slots` (Boolean) Monitor slot count is unlimited.
 
 
