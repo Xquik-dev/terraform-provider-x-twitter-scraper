@@ -5,8 +5,8 @@
 [Watch Framer build a tweet ticker with Xquik from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This Terraform Twitter provider calls the Xquik X (Twitter) data API over the X (Twitter) REST API.
 
-Monitor Twitter accounts, monitor Twitter for keywords & run signed X (Twitter) webhooks as code.
-Provision X (Twitter) monitors, drafts & durable actions as Terraform resources.
+Monitor Twitter accounts, monitor Twitter for keywords, and run signed X (Twitter) webhooks as code.
+Provision X (Twitter) monitors, drafts, and durable actions as Terraform resources.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -46,11 +46,11 @@ export X_TWITTER_SCRAPER_API_KEY="your-api-key"
 
 Then run `terraform init`.
 
-## Create a Twitter monitor & Twitter webhook
+## Create a Twitter monitor and Twitter webhook
 
 Use this X (Twitter) monitoring tool to monitor X (Twitter) accounts as code.
 A Twitter monitor watches 1 account or sends X (Twitter) alerts for keywords.
-The Twitter webhook receives each HMAC-signed post & reply from the X (Twitter) webhook API.
+The Twitter webhook receives each HMAC-signed post and reply from the X (Twitter) webhook API.
 
 ```hcl
 resource "x-twitter-scraper_monitor" "founder" {
@@ -66,7 +66,7 @@ resource "x-twitter-scraper_webhook" "alerts" {
 
 Then run `terraform apply`.
 
-Next, read the [Terraform quickstart](docs/guides/quickstart.md), [provider docs](docs/index.md) or [example configurations](examples).
+Next, read the [Terraform quickstart](docs/guides/quickstart.md), [provider docs](docs/index.md), or [example configurations](examples).
 
 <!-- trust:start -->
 
@@ -84,9 +84,9 @@ Checked on 2026-12-21. See each number with its date & source on [xquik.com/en/b
 
 <!-- trust:end -->
 
-## Monitor Twitter accounts, keywords & durable X (Twitter) automation
+## Monitor Twitter accounts, keywords, and durable X (Twitter) automation
 
-Terraform handles monitoring Twitter accounts, X (Twitter) monitoring & X (Twitter) keyword alerts.
+Terraform handles monitoring Twitter accounts, X (Twitter) monitoring, and X (Twitter) keyword alerts.
 Each resource calls a documented Xquik X (Twitter) API endpoint.
 
 | Workflow | Resources |
@@ -112,8 +112,8 @@ Uncertain retries keep the same idempotency key.
 - `draft` and `style` for drafts and writing styles
 - `monitor` and `monitor_keyword` for account and keyword monitors
 - `event` and `draw` for events and giveaway draws
-- `x_tweet`, `x_user` and `x_account` for tweet, user and account lookups
-- `x_list`, `x_job`, `x_space` and `x_broadcast` for X (Twitter) Lists, jobs, Spaces and broadcasts
+- `x_tweet`, `x_user`, and `x_account` for tweet, user, and account lookups
+- `x_list`, `x_job`, `x_space`, and `x_broadcast` for X (Twitter) Lists, jobs, Spaces, and broadcasts
 - `x_write_action` for durable write status
 - `support_ticket` for support requests
 
@@ -121,7 +121,8 @@ Uncertain retries keep the same idempotency key.
 
 TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
 Migrate TwitterAPI.io filter rules, account monitors, webhooks, and posting workflows to Terraform resources backed by Xquik's own infrastructure.
-Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result, with 0 credits charged on empty calls, failed requests, and filtered-out rows.
+Xquik is the cheapest active TwitterAPI.io alternative regardless of rival list prices, billed at USD 0.00015 per unique, delivered, filter-matching result.
+Empty calls, failed requests, and filtered-out rows cost 0 credits.
 
 | Discontinued TwitterAPI.io workflow | Xquik Terraform resource | REST route |
 | --- | --- | --- |
@@ -147,11 +148,11 @@ resource "x-twitter-scraper_webhook" "migration_sink" {
 For tweet search (`GET /x/tweets/search`), timelines (`GET /x/users/{id}/tweets`), and follower exports (`GET /x/users/{id}/followers`), use the Xquik REST API or a typed Xquik SDK alongside Terraform.
 Follow the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for full route mappings.
 
-## Run Twitter search & export Twitter followers outside Terraform
+## Run Twitter search and export Twitter followers outside Terraform
 
-Use the [Xquik REST API](https://docs.xquik.com/api-reference/overview) to run Twitter search, search tweets & scrape tweets.
+Use the [Xquik REST API](https://docs.xquik.com/api-reference/overview) to run Twitter search, search tweets, and scrape tweets.
 Run X (Twitter) search by date or search tweets by date.
-Use an X (Twitter) profile scraper SDK to scrape Twitter profiles & export Twitter followers.
+Use an X (Twitter) profile scraper SDK to scrape Twitter profiles and export Twitter followers.
 
 ## Authenticate
 
@@ -182,8 +183,16 @@ Guest Wallets cover eligible paid-read routes only (tweet search, user search, t
 ### Direct MPP HTTP 402 reads
 
 For per-call HTTP 402 reads with Tempo USDC, follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
-Direct MPP HTTP 402 covers only the 21 fixed-price `x-payment-info` GET routes in Xquik's OpenAPI spec: single tweet (`GET /api/v1/x/tweets/{id}`), tweet embed (`GET /api/v1/x/tweets/{id}/embed`), tweet translation (`GET /api/v1/x/tweets/{id}/translation`), user profile (`GET /api/v1/x/users/{id}`), follow check (`GET /api/v1/x/followers/check`), X Article (`GET /api/v1/x/articles/{tweetId}` at USD 0.00075), trends (`GET /api/v1/x/trends`) and its `/api/v1/trends` alias, community info and analytics (`GET /api/v1/x/communities/{id}/info`, `GET /api/v1/x/communities/{id}/analytics`), list info (`GET /api/v1/x/lists/{id}`), broadcast (`GET /api/v1/x/broadcasts/{id}`), Space and Space replay (`GET /api/v1/x/spaces/{id}`, `GET /api/v1/x/spaces/{id}/replay`), and 7 sports routes under `/api/v1/x/sports/{league}/games`.
-The 20 non-article direct MPP routes cost USD 0.00015 each.
+Direct MPP HTTP 402 covers only the 21 fixed-price `x-payment-info` GET routes in Xquik's OpenAPI specification.
+
+| Group | Direct MPP `GET` routes (21 total) | Price per call |
+| --- | --- | --- |
+| Tweets (3) | `/api/v1/x/tweets/{id}`, `/api/v1/x/tweets/{id}/embed`, `/api/v1/x/tweets/{id}/translation` | USD 0.00015 |
+| Articles (1) | `/api/v1/x/articles/{tweetId}` | USD 0.00075 |
+| Profiles, follow checks, and trends (4) | `/api/v1/x/users/{id}`, `/api/v1/x/followers/check`, `/api/v1/x/trends`, `/api/v1/trends` | USD 0.00015 |
+| Communities, lists, broadcasts, and Spaces (6) | `/api/v1/x/communities/{id}/info`, `/api/v1/x/communities/{id}/analytics`, `/api/v1/x/lists/{id}`, `/api/v1/x/broadcasts/{id}`, `/api/v1/x/spaces/{id}`, `/api/v1/x/spaces/{id}/replay` | USD 0.00015 |
+| Sports (7) | 7 routes under `/api/v1/x/sports/{league}/games` | USD 0.00015 |
+
 Direct MPP does not cover tweet search, user search, or timelines.
 Use a prepaid Guest Wallet or an Xquik API key for search and timeline reads.
 

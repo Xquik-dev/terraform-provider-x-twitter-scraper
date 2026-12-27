@@ -1,6 +1,6 @@
 # Terraform provider quickstart for Xquik
 
-Manage X API & Twitter API monitors, signed webhooks, and write actions with Terraform.
+Manage X API and Twitter API monitors, signed webhooks, and write actions with Terraform.
 
 Use the [REST API](https://docs.xquik.com/api-reference/overview) for Twitter search and timeline extraction.
 
@@ -79,12 +79,20 @@ resource "x-twitter-scraper_x_tweet" "announcement" {
 
 Changing the request creates a new action. Give it a new key.
 
-## Pricing & rate limits
+## Pricing and rate limits
 
-Xquik is the cheapest X (Twitter) data API, with no subscription required and no free tier on xquik.com or marketplaces.
-Pay-as-you-go credits cost USD 0.00015 per result (USD 10 minimum for 66,666 credits, never expire).
-Monthly plans include credit carry-over and unlimited monitor slots: Starter USD 20 per month (140,000 credits, USD 0.000143 per credit), Pro USD 99 per month (770,000 credits, USD 0.000129 per credit), and Business USD 199 per month (1,670,000 credits, USD 0.00012 per credit, up to 20% less than pay-as-you-go).
-Public reads cost 1 credit per delivered result, AI post analysis costs 2 credits, X Articles cost 5 credits, and DMs and standard writes cost 10 credits. Posts and replies cost 30 credits plus 2 credits per started MB of media. Active monitors cost 30 credits per active monitor-hour. Account and keyword monitors check every second, post monitors check every 2 to 4 seconds, and webhooks are included. Empty, failed, duplicate, retried, or filtered searches cost 0 credits.
+Xquik is the cheapest X (Twitter) data API regardless of rival list prices, billed per unique, delivered, filter-matching result.
+You need no subscription, and xquik.com and marketplaces carry no free tier.
+Pay-as-you-go credits cost USD 0.00015 per result, with a USD 10 minimum for 66,666 credits that never expire.
+Monthly plans include credit carry-over and unlimited monitor slots.
+Starter is USD 20 per month (140,000 credits, USD 0.000143 per credit), Pro is USD 99 per month (770,000 credits, USD 0.000129 per credit), and Business is USD 199 per month (1,670,000 credits, USD 0.00012 per credit, up to 20% less than pay-as-you-go).
+Public reads cost 1 credit per delivered result, live trend reads cost 1 credit per request however many trends they return, AI post analysis costs 2 credits, X Articles cost 5 credits, and DMs and standard writes cost 10 credits.
+Posts and replies cost 30 credits plus 2 credits per started MB of media.
+Active monitors cost 30 credits per active monitor-hour.
+Active account monitors check every 1 to 3 seconds for accounts that posted within 2 hours and about every 10 seconds for quieter accounts.
+Post monitors check every 2 to 4 seconds, and keyword searches can take an hour or more between checks.
+Webhooks are included.
+Empty, failed, duplicate, or filtered searches cost 0 credits.
 Standard limits allow 500 reads per second and 6,000 Xquik changes per minute.
 Connected X (Twitter) write actions allow 120 requests per minute.
 

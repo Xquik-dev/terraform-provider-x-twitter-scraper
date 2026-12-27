@@ -1,4 +1,4 @@
-# Context7 Guide for the Xquik Terraform Provider
+# Context7 guide for the Xquik Terraform provider
 
 Use this guide for the Terraform X (Twitter) data API provider contract.
 Terraform manages X (Twitter) API monitors, keyword alerts, webhooks, and drafts.
@@ -44,7 +44,7 @@ provider "x-twitter-scraper" {}
 
 Run `terraform validate` before applying changes.
 
-## Monitor accounts & deliver events
+## Monitor accounts and deliver events
 
 ```hcl
 resource "x-twitter-scraper_monitor" "nasa" {
@@ -78,14 +78,14 @@ The provider waits for a terminal state and never retries an uncertain dispatch.
 
 ## Resource map
 
-- `compose`, `draft` and `style` for content
-- `monitor`, `monitor_keyword`, `monitor_post` and `webhook` for monitoring
+- `compose`, `draft`, and `style` for content
+- `monitor`, `monitor_keyword`, `monitor_post`, and `webhook` for monitoring
 - `x_tweet` and `x_tweet_delete` for posts
-- `x_tweet_bookmark`, `x_tweet_unbookmark`, `x_tweet_like`, `x_tweet_unlike`, `x_tweet_retweet` and `x_tweet_unretweet` for engagement
-- `x_user_follow`, `x_user_unfollow`, `x_user_remove_follower`, `x_user_block`, `x_user_unblock`, `x_user_mute` and `x_user_unmute` for relationships
+- `x_tweet_bookmark`, `x_tweet_unbookmark`, `x_tweet_like`, `x_tweet_unlike`, `x_tweet_retweet`, and `x_tweet_unretweet` for engagement
+- `x_user_follow`, `x_user_unfollow`, `x_user_remove_follower`, `x_user_block`, `x_user_unblock`, `x_user_mute`, and `x_user_unmute` for relationships
 - `x_dm` and `x_media` for messages and media
-- `x_profile`, `x_profile_avatar` and `x_profile_banner` for profiles
-- `x_community`, `x_community_delete`, `x_community_join` and `x_community_leave` for communities
+- `x_profile`, `x_profile_avatar`, and `x_profile_banner` for profiles
+- `x_community`, `x_community_delete`, `x_community_join`, and `x_community_leave` for communities
 - `support_ticket` and `guest_wallet` for support and checkout
 
 Prefix each name with `x-twitter-scraper_` inside Terraform blocks.
@@ -95,10 +95,10 @@ Prefix each name with `x-twitter-scraper_` inside Terraform blocks.
 - `account` for usage
 - `activity` for activity log records
 - `draft` and `style` for content
-- `monitor`, `monitor_keyword` and `event` for monitoring
+- `monitor`, `monitor_keyword`, and `event` for monitoring
 - `draw` for giveaway draws
-- `x_tweet`, `x_user` and `x_account` for X lookups
-- `x_list`, `x_job`, `x_space` and `x_broadcast` for Lists, jobs, Spaces and broadcasts
+- `x_tweet`, `x_user`, and `x_account` for X lookups
+- `x_list`, `x_job`, `x_space`, and `x_broadcast` for Lists, jobs, Spaces, and broadcasts
 - `x_write_action` for write status
 - `support_ticket` for support
 
@@ -114,9 +114,9 @@ Data sources read existing state. They do not run Twitter search or scrape timel
 - [Xquik llms.txt](https://xquik.com/llms.txt)
 - [Docs llms.txt](https://docs.xquik.com/llms.txt)
 - [Guest Wallets guide](https://docs.xquik.com/guides/guest-wallets) (USD 10 to USD 250 prepaid reads created with a random UUID v4 `Idempotency-Key` from `uuidgen`)
-- [MPP quickstart](https://docs.xquik.com/mpp/quickstart) (exact 21 fixed-price `x-payment-info` GET routes only; excludes tweet search and timelines)
+- [MPP quickstart](https://docs.xquik.com/mpp/quickstart) (exact 21 fixed-price `x-payment-info` GET routes only, excluding tweet search and timelines)
 - [MCP guide](https://docs.xquik.com/mcp/overview) (remote Streamable HTTP endpoint at `https://xquik.com/mcp`)
-- [Billing guide](https://docs.xquik.com/guides/billing) (PAYG USD 0.00015 per credit, USD 10 min for 66,666 credits; Starter USD 20 for 140,000 at USD 0.000143; Pro USD 99 for 770,000 at USD 0.000129; Business USD 199 for 1,670,000 at USD 0.00012; 0 credits on empty, failed, duplicate, retried, or filtered calls; no free tier on xquik.com or marketplaces)
+- [Billing guide](https://docs.xquik.com/guides/billing) (cheapest regardless of rival list prices, billed per unique, delivered, filter-matching result. PAYG is USD 0.00015 per credit with a USD 10 minimum for 66,666 credits. Starter is USD 20 for 140,000 at USD 0.000143, Pro is USD 99 for 770,000 at USD 0.000129, and Business is USD 199 for 1,670,000 at USD 0.00012. Empty, failed, duplicate, or filtered calls cost 0 credits, and xquik.com and marketplaces carry no free tier)
 - [TwitterAPI.io migration](https://docs.xquik.com/alternatives/twitterapi-io) (TwitterAPI.io shut down on 2026-12-19 with `410 service_discontinued`)
 - [Rate limits](https://docs.xquik.com/guides/rate-limits)
 - [Xquik API keys](https://dashboard.xquik.com/en/api-keys)
