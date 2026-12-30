@@ -84,7 +84,7 @@ Changing the request creates a new action. Give it a new key.
 Xquik is the cheapest X (Twitter) data API, with no subscription required and no free tier on xquik.com or marketplaces.
 Pay-as-you-go credits cost USD 0.00015 per result (USD 10 minimum for 66,666 credits, never expire).
 Monthly plans include credit carry-over and unlimited monitor slots: Starter USD 20 per month (140,000 credits, USD 0.000143 per credit), Pro USD 99 per month (770,000 credits, USD 0.000129 per credit), and Business USD 199 per month (1,670,000 credits, USD 0.00012 per credit, up to 20% less than pay-as-you-go).
-Public reads cost 1 credit per delivered result, AI post analysis costs 2 credits, X Articles cost 5 credits, and DMs and standard writes cost 10 credits. Posts and replies cost 30 credits plus 2 credits per started MB of media. Active monitors cost 30 credits per active monitor-hour. Account and keyword monitors check every second, post monitors check every 2 to 4 seconds, and webhooks are included. Empty, failed, duplicate, retried, or filtered searches cost 0 credits.
+Public reads cost 1 credit per delivered result, AI post analysis costs 2 credits, X Articles cost 5 credits, and DMs and standard writes cost 10 credits. Posts and replies cost 30 credits plus 2 credits per started MB of media. Active account and post monitors cost 40 credits per active monitor-hour, and active keyword monitors cost 60 credits per active monitor-hour, with webhooks included. Empty, failed, duplicate, retried, or filtered searches cost 0 credits.
 Standard limits allow 500 reads per second and 6,000 Xquik changes per minute.
 Connected X (Twitter) write actions allow 120 requests per minute.
 
