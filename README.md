@@ -235,7 +235,7 @@ Pay-per-use X (Twitter) API pricing starts at $0.00015 per result for delivered,
 - **Public reads.** 1 credit per delivered tweet, post, profile, reply, follower, or trends list. X Articles cost 5 credits per call, and AI post analysis costs 2 credits per analyzed post.
 - **Tweets and replies.** 30 credits per text post or reply, plus 2 credits per started MB of attached media.
 - **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow (plus 10 credits for a fresh X sign-in when needed, refunded if sign-in fails).
-- **Active monitors.** 30 credits per active monitor-hour. Account and keyword monitors check every second, post monitors check every 2 to 4 seconds, and stored events and signed webhooks are included.
+- **Active monitors.** 40 credits per active monitor-hour for account and post monitors, and 60 credits per active monitor-hour for keyword monitors. Stored events and signed webhooks are included.
 - **Zero-charge guarantee.** 0 credits on empty, failed, duplicate, retried, or filtered searches.
 
 See the [billing guide](https://docs.xquik.com/guides/billing) or check [billing](https://dashboard.xquik.com/en/billing) for current plans and limits.
