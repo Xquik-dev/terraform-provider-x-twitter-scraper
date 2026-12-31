@@ -95,7 +95,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 					},
 					"instant_check_interval_seconds": schema.Int64Attribute{
-						Description: "Active monitors check every second.",
+						Description: "Target minimum check interval in seconds for active account monitors.",
 						Computed:    true,
 					},
 					"unlimited_slots": schema.BoolAttribute{
