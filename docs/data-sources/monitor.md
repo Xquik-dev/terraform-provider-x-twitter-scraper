@@ -3,12 +3,12 @@
 page_title: "x-twitter-scraper_monitor Data Source - X Twitter Scraper"
 subcategory: ""
 description: |-
-  X account monitoring that checks every second
+  Watch public posts and profile changes for an X account.
 ---
 
 # x-twitter-scraper_monitor (Data Source)
 
-X account monitoring that checks every second
+Watch public posts and profile changes for an X account.
 
 
 
