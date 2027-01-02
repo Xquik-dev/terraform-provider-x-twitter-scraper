@@ -75,23 +75,42 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				CustomType: customfield.NewNestedObjectType[AccountMonitorBillingDataSourceModel](ctx),
 				Attributes: map[string]schema.Attribute{
 					"active_daily_estimate": schema.StringAttribute{
-						Description: "Estimated daily credits for currently active monitors.",
+						Description: "Daily credits for active monitors.",
 						Computed:    true,
 					},
 					"active_hourly_burn": schema.StringAttribute{
-						Description: "Credits charged each hour for currently active monitors.",
+						Description: "Credits charged each hour for active monitors.",
 						Computed:    true,
 					},
 					"credits_per_active_monitor_day": schema.StringAttribute{
-						Description: "Rounded daily estimate for 1 active monitor.",
+						Description: "Highest daily credit rate across monitor kinds. Use creditsPerMonitorHour for each kind.",
 						Computed:    true,
 					},
 					"credits_per_active_monitor_hour": schema.StringAttribute{
-						Description: "Hourly credits charged for 1 active monitor.",
+						Description: "Highest hourly credit rate across monitor kinds. Use creditsPerMonitorHour for each kind.",
 						Computed:    true,
 					},
+					"credits_per_monitor_hour": schema.SingleNestedAttribute{
+						Description: "Hourly credits charged for 1 active monitor of each kind. It is a monitor's only charge.",
+						Computed:    true,
+						CustomType:  customfield.NewNestedObjectType[AccountMonitorBillingCreditsPerMonitorHourDataModel](ctx),
+						Attributes: map[string]schema.Attribute{
+							"account": schema.StringAttribute{
+								Description: "Hourly credits charged for 1 active account monitor.",
+								Computed:    true,
+							},
+							"keyword": schema.StringAttribute{
+								Description: "Hourly credits charged for 1 active keyword monitor.",
+								Computed:    true,
+							},
+							"post": schema.StringAttribute{
+								Description: "Hourly credits charged for 1 active post monitor.",
+								Computed:    true,
+							},
+						},
+					},
 					"events_included": schema.BoolAttribute{
-						Description: "Webhook and event deliveries are included in monitor billing.",
+						Description: "Monitor billing includes webhook and event deliveries.",
 						Computed:    true,
 					},
 					"instant_check_interval_seconds": schema.Int64Attribute{

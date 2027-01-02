@@ -211,23 +211,25 @@
     ]
   },
   {
-    "reason": "One-off actions that no resource covers, such as running a draw, analyzing a style, replying to a ticket, testing or resuming a webhook, downloading media and deleting a DM. They leave no object for Terraform to read back. The Stainless generator config skips Terraform for webhooks.create_telegram_link.",
+    "reason": "One-off actions that no resource covers, such as running a draw, analyzing a style, replying to a ticket, testing, resuming or replaying a webhook, downloading media and deleting a DM. They leave no object for Terraform to read back. The Stainless generator config skips Terraform for webhooks.create_telegram_link.",
     "operations": [
       "POST /api/v1/draws",
       "POST /api/v1/styles",
       "POST /api/v1/support/tickets/{id}/messages",
       "POST /api/v1/webhooks/{id}/test",
       "POST /api/v1/webhooks/{id}/resume",
+      "POST /api/v1/webhooks/{id}/replay",
       "POST /api/v1/webhooks/telegram",
       "POST /api/v1/x/media/download",
       "DELETE /api/v1/x/dm/{userId}/messages/{messageId}"
     ]
   },
   {
-    "reason": "Updates account settings. The account is a read-only data source, so no resource sends these updates.",
+    "reason": "Updates or clears account settings. The account is a read-only data source, so no resource sends these updates.",
     "operations": [
       "PATCH /api/v1/account",
-      "PUT /api/v1/account/x-identity"
+      "PUT /api/v1/account/x-identity",
+      "DELETE /api/v1/account/x-identity"
     ]
   },
   {

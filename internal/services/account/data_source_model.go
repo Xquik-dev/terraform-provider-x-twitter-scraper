@@ -30,13 +30,20 @@ type AccountCreditInfoDataSourceModel struct {
 }
 
 type AccountMonitorBillingDataSourceModel struct {
-	ActiveDailyEstimate         types.String `tfsdk:"active_daily_estimate" json:"activeDailyEstimate" api:"computed"`
-	ActiveHourlyBurn            types.String `tfsdk:"active_hourly_burn" json:"activeHourlyBurn" api:"computed"`
-	CreditsPerActiveMonitorDay  types.String `tfsdk:"credits_per_active_monitor_day" json:"creditsPerActiveMonitorDay" api:"computed"`
-	CreditsPerActiveMonitorHour types.String `tfsdk:"credits_per_active_monitor_hour" json:"creditsPerActiveMonitorHour" api:"computed"`
-	EventsIncluded              types.Bool   `tfsdk:"events_included" json:"eventsIncluded" api:"computed"`
-	InstantCheckIntervalSeconds types.Int64  `tfsdk:"instant_check_interval_seconds" json:"instantCheckIntervalSeconds" api:"computed"`
-	UnlimitedSlots              types.Bool   `tfsdk:"unlimited_slots" json:"unlimitedSlots" api:"computed"`
+	ActiveDailyEstimate         types.String                                                                  `tfsdk:"active_daily_estimate" json:"activeDailyEstimate" api:"computed"`
+	ActiveHourlyBurn            types.String                                                                  `tfsdk:"active_hourly_burn" json:"activeHourlyBurn" api:"computed"`
+	CreditsPerActiveMonitorDay  types.String                                                                  `tfsdk:"credits_per_active_monitor_day" json:"creditsPerActiveMonitorDay" api:"computed"`
+	CreditsPerActiveMonitorHour types.String                                                                  `tfsdk:"credits_per_active_monitor_hour" json:"creditsPerActiveMonitorHour" api:"computed"`
+	CreditsPerMonitorHour       customfield.NestedObject[AccountMonitorBillingCreditsPerMonitorHourDataModel] `tfsdk:"credits_per_monitor_hour" json:"creditsPerMonitorHour" api:"computed"`
+	EventsIncluded              types.Bool                                                                    `tfsdk:"events_included" json:"eventsIncluded" api:"computed"`
+	InstantCheckIntervalSeconds types.Int64                                                                   `tfsdk:"instant_check_interval_seconds" json:"instantCheckIntervalSeconds" api:"computed"`
+	UnlimitedSlots              types.Bool                                                                    `tfsdk:"unlimited_slots" json:"unlimitedSlots" api:"computed"`
+}
+
+type AccountMonitorBillingCreditsPerMonitorHourDataModel struct {
+	Account types.String `tfsdk:"account" json:"account" api:"computed"`
+	Keyword types.String `tfsdk:"keyword" json:"keyword" api:"computed"`
+	Post    types.String `tfsdk:"post" json:"post" api:"computed"`
 }
 
 type SubscriptionModel struct {
