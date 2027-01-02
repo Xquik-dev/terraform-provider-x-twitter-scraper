@@ -44,13 +44,23 @@ Read-Only:
 
 Read-Only:
 
-- `active_daily_estimate` (String) Estimated daily credits for currently active monitors.
-- `active_hourly_burn` (String) Credits charged each hour for currently active monitors.
-- `credits_per_active_monitor_day` (String) Rounded daily estimate for 1 active monitor.
-- `credits_per_active_monitor_hour` (String) Hourly credits charged for 1 active monitor.
-- `events_included` (Boolean) Webhook and event deliveries are included in monitor billing.
+- `active_daily_estimate` (String) Daily credits for active monitors.
+- `active_hourly_burn` (String) Credits charged each hour for active monitors.
+- `credits_per_active_monitor_day` (String) Highest daily credit rate across monitor kinds. Use creditsPerMonitorHour for each kind.
+- `credits_per_active_monitor_hour` (String) Highest hourly credit rate across monitor kinds. Use creditsPerMonitorHour for each kind.
+- `credits_per_monitor_hour` (Attributes) Hourly credits charged for 1 active monitor of each kind. It is a monitor's only charge. (see [below for nested schema](#nestedatt--monitor_billing--credits_per_monitor_hour))
+- `events_included` (Boolean) Monitor billing includes webhook and event deliveries.
 - `instant_check_interval_seconds` (Number) Target minimum check interval in seconds for active account monitors.
 - `unlimited_slots` (Boolean) Monitor slot count is unlimited.
+
+<a id="nestedatt--monitor_billing--credits_per_monitor_hour"></a>
+### Nested Schema for `monitor_billing.credits_per_monitor_hour`
+
+Read-Only:
+
+- `account` (String) Hourly credits charged for 1 active account monitor.
+- `keyword` (String) Hourly credits charged for 1 active keyword monitor.
+- `post` (String) Hourly credits charged for 1 active post monitor.
 
 
 <a id="nestedatt--subscription"></a>

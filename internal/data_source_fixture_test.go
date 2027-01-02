@@ -39,9 +39,17 @@ func TestDataSourcesReadTheSpecExamples(t *testing.T) {
 		want     map[string]stateWant
 	}{
 		{"x-twitter-scraper_account", "", "/api/v1/account", "account.json", map[string]stateWant{
-			"subscription.status": wantText("active"), "subscription.tier": wantText("pro"),
-			"subscription.current_period_end": wantText("2026-10-01T00:00:00Z"),
-			"credit_info.auto_topup_stopped":  wantBool(false),
+			"subscription.status":                              wantText("active"),
+			"subscription.tier":                                wantText("pro"),
+			"subscription.current_period_end":                  wantText("2026-10-01T00:00:00Z"),
+			"credit_info.auto_topup_stopped":                   wantBool(false),
+			"monitor_billing.active_daily_estimate":            wantText("3360"),
+			"monitor_billing.active_hourly_burn":               wantText("140"),
+			"monitor_billing.credits_per_active_monitor_day":   wantText("1440"),
+			"monitor_billing.credits_per_active_monitor_hour":  wantText("60"),
+			"monitor_billing.credits_per_monitor_hour.account": wantText("40"),
+			"monitor_billing.credits_per_monitor_hour.keyword": wantText("60"),
+			"monitor_billing.credits_per_monitor_hour.post":    wantText("40"),
 		}},
 		{"x-twitter-scraper_monitor", "12", "/api/v1/monitors/12", "monitor.json", map[string]stateWant{
 			"name": wantText("Launch"), "paused_reason": wantText("x_account_protected"),
