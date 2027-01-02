@@ -93,7 +93,9 @@ Active account monitors check every 1 to 3 seconds for accounts that posted with
 Post monitors check every 2 to 4 seconds, and keyword searches can take an hour or more between checks.
 Webhooks are included.
 Empty, failed, duplicate, or filtered searches cost 0 credits.
-Standard X (Twitter) API rate limits allow 500 reads per second and 6,000 changes per minute per account, including connected X write actions.
+Standard X (Twitter) API rate limits allow 500 GET, HEAD, and OPTIONS read requests per second per account across all API keys.
+Resource changes and connected X write actions have no separate Xquik account rate limit.
+X still enforces its own write limits.
 Requests over a limit return HTTP `429` with code `rate_limit_exceeded` and a `Retry-After` header.
 
 Manage credits in [Xquik billing](https://dashboard.xquik.com/en/billing).
